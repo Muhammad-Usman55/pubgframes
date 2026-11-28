@@ -210,14 +210,24 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {adSenseClientId && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adSenseClientId}`}
-            crossOrigin="anonymous"
-          />
+          <>
+            <script
+              async
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adSenseClientId}`}
+              crossOrigin="anonymous"
+            />
+            <script
+              async
+              custom-element="amp-auto-ads"
+              src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"
+            />
+          </>
         )}
       </head>
       <body className="bg-[#eef0f3] text-[#0b0c0e] antialiased min-h-dvh flex flex-col font-sans selection:bg-[#1f2de6] selection:text-white">
+        {adSenseClientId && (
+          <amp-auto-ads type="adsense" data-ad-client={adSenseClientId}></amp-auto-ads>
+        )}
         <Suspense fallback={null}>
           <GoogleAnalyticsTracker
             gaId={gaMeasurementId}
