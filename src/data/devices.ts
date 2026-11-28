@@ -45,6 +45,7 @@ import { SAUDI_REGIONAL_BRANDS_DEVICES } from './saudiRegionalBrandsDevices';
 import { SAUDI_KSA_RETAIL_DEVICES } from './saudiKsaRetailDevices';
 import { UAE_REGIONAL_BRANDS_DEVICES } from './uaeRegionalBrandsDevices';
 import { UAE_MARKET_RETAIL_DEVICES } from './uaeMarketRetailDevices';
+import { GLOBAL_EXPANDED_2026_DEVICES } from './globalExpanded2026Devices';
 
 const RAW_DEVICES: DeviceInfo[] = [
   // --- POCO ---
@@ -1322,7 +1323,10 @@ const RAW_DEVICES: DeviceInfo[] = [
 
   // --- UAE & DUBAI REGIONAL BRANDS & RETAIL/CARRIER LINEUPS ---
   ...UAE_REGIONAL_BRANDS_DEVICES,
-  ...UAE_MARKET_RETAIL_DEVICES
+  ...UAE_MARKET_RETAIL_DEVICES,
+
+  // --- EXPANDED 2025-2026 GLOBAL FLAGSHIPS, GAMING PHONES & TABLETS ---
+  ...GLOBAL_EXPANDED_2026_DEVICES
 ];
 
 // De-duplicate devices by brandSlug + slug and ensure unique IDs across static generation & UI lists
