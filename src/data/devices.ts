@@ -48,6 +48,7 @@ import { UAE_MARKET_RETAIL_DEVICES } from './uaeMarketRetailDevices';
 import { GLOBAL_EXPANDED_2026_DEVICES } from './globalExpanded2026Devices';
 import { IPAD_CATALOG_DEVICES } from './ipadCatalogDevices';
 import { GLOBAL_TABLETS_EXPANDED } from './globalTabletsExpanded';
+import { GLOBAL_REMAINING_PHONES } from './globalRemainingPhones';
 
 const RAW_DEVICES: DeviceInfo[] = [
   // --- POCO ---
@@ -1334,7 +1335,10 @@ const RAW_DEVICES: DeviceInfo[] = [
   ...IPAD_CATALOG_DEVICES,
 
   // --- MULTI-BRAND ANDROID, HARMONYOS & GAMING TABLETS CATALOG ---
-  ...GLOBAL_TABLETS_EXPANDED
+  ...GLOBAL_TABLETS_EXPANDED,
+
+  // --- REMAINING POPULAR GLOBAL FLAGSHIP, MID-RANGE & BUDGET PHONES ---
+  ...GLOBAL_REMAINING_PHONES
 ];
 
 // De-duplicate devices by brandSlug + slug and ensure unique IDs across static generation & UI lists
