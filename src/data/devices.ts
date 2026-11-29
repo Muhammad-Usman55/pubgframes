@@ -46,6 +46,7 @@ import { SAUDI_KSA_RETAIL_DEVICES } from './saudiKsaRetailDevices';
 import { UAE_REGIONAL_BRANDS_DEVICES } from './uaeRegionalBrandsDevices';
 import { UAE_MARKET_RETAIL_DEVICES } from './uaeMarketRetailDevices';
 import { GLOBAL_EXPANDED_2026_DEVICES } from './globalExpanded2026Devices';
+import { IPAD_CATALOG_DEVICES } from './ipadCatalogDevices';
 
 const RAW_DEVICES: DeviceInfo[] = [
   // --- POCO ---
@@ -1326,7 +1327,10 @@ const RAW_DEVICES: DeviceInfo[] = [
   ...UAE_MARKET_RETAIL_DEVICES,
 
   // --- EXPANDED 2025-2026 GLOBAL FLAGSHIPS, GAMING PHONES & TABLETS ---
-  ...GLOBAL_EXPANDED_2026_DEVICES
+  ...GLOBAL_EXPANDED_2026_DEVICES,
+
+  // --- COMPLETE APPLE IPAD CATALOG (IPAD 1-12, MINI 1-8, AIR 1-M4, PRO A9X-M5) ---
+  ...IPAD_CATALOG_DEVICES
 ];
 
 // De-duplicate devices by brandSlug + slug and ensure unique IDs across static generation & UI lists
