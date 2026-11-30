@@ -42,4 +42,34 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://pubgframes.vercel.app/guides/best-ipads-and-tablets-for-pubg-mobile</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pubgframes.vercel.app/guides/fix-pubg-mobile-stuck-at-60-fps-on-120hz-phone</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pubgframes.vercel.app/guides/4-finger-claw-hud-and-competitive-settings-guide</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pubgframes.vercel.app/guides/reduce-ping-desync-and-packet-loss-pubg-mobile</loc>
+    <lastmod>2026-11-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pubgframes.vercel.app/guides/best-pubg-color-style-anti-aliasing-and-audio-settings</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
