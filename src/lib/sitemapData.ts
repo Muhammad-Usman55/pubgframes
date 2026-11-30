@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { DEVICES_DATA } from '@/data/devices';
 import { GUIDES_DATA } from '@/data/guides';
 
-export const CATALOG_LAST_MODIFIED_DATE = '2026-11-25';
+export const CATALOG_LAST_MODIFIED_DATE = '2026-11-30';
 const CATALOG_LAST_MODIFIED = new Date(`${CATALOG_LAST_MODIFIED_DATE}T00:00:00.000Z`);
 
 function escapeXml(value: string): string {
