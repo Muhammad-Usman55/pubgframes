@@ -15192,4 +15192,34 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://pubgframes.vercel.app/guides/phones-that-never-drop-fps-in-pubg-mobile</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pubgframes.vercel.app/guides/how-to-buy-the-best-phone-for-pubg-mobile-checklist</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pubgframes.vercel.app/guides/best-budget-and-midrange-phones-for-pubg-mobile</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pubgframes.vercel.app/guides/used-iphone-vs-new-android-for-pubg-mobile-which-to-buy</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pubgframes.vercel.app/guides/best-phones-for-pubg-scrims-competitive-and-screen-recording</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

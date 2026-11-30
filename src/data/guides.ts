@@ -457,6 +457,176 @@ export const GUIDES_DATA: GuideArticle[] = [
         ]
       }
     ]
+  },
+  {
+    id: 'guide-zero-fps-drop-phones-pubg',
+    slug: 'phones-that-never-drop-fps-in-pubg-mobile',
+    title: 'Which Phones Never Drop FPS in PUBG Mobile? Zero-Throttling Guide (2026)',
+    subtitle: 'Why some flagships maintain rock-solid 90 or 120 FPS after 45 minutes while thinner phones stumble during final-zone gunfights.',
+    excerpt: 'Discover the smartphones engineered to prevent thermal FPS drops in PUBG Mobile, from active-fan REDMAGIC gaming beasts to large vapor-chamber flagships like iQOO 13, ROG Phone 9 Pro, and OnePlus 13.',
+    readTime: '7 min read',
+    category: 'Hardware',
+    publishedDate: '2026-11-25',
+    author: {
+      name: 'Usman Khan',
+      role: 'Hardware Benchmarking Lead'
+    },
+    featured: false,
+    content: [
+      {
+        sectionTitle: 'Why Peak FPS Alone Doesn’t Prevent Mid-Match Drops',
+        paragraphs: [
+          'Almost every modern flagship can start an Erangel match at 90 or 120 FPS. Real frame-rate drops appear 15 to 25 minutes later when accumulated battery and SoC heat crosses thermal thresholds, forcing the operating system to step down GPU clocks just as multiple squads push the final circle.',
+          'Phones that genuinely resist FPS drops combine 3nm/4nm TSMC chip efficiency (Snapdragon 8 Elite, Snapdragon 8 Gen 3, or Apple A17/A18 Pro), oversized vapor chambers, bypass charging, and aggressive thermal dissipation.'
+        ],
+        bulletPoints: [
+          'Zero-Drop Active Cooling Kings: REDMAGIC 10 Pro (Global) with ICE X 23,000 RPM fan & 12,000mm² VC, and REDMAGIC 9S Pro (Global)',
+          'Esports Marathon Flagships: Asus ROG Phone 9 Pro (GameCool 9) & iQOO 13 5G (7,000mm² Double-Drive 3D Ice-Dome VC)',
+          'Non-Gaming Flagships With Huge Coolers: OnePlus 13 (9,925mm² Dual VC) & Realme GT 7 Pro (11,480mm² Dual-layer Iceberg VC)',
+          'Best Cool Value 120 FPS Runners: OnePlus 13R (9,925mm² Dual VC), Realme GT 6T (10,014mm² Dual VC), and POCO F6 (4,800mm² Iceloop)'
+        ],
+        proTip: 'Bypass charging lets power feed the motherboard directly instead of heating the lithium battery while you play — check our device pages for bypass support on ROG, REDMAGIC, iQOO, and Infinix GT series.'
+      },
+      {
+        sectionTitle: 'Which Phones Are Most Likely to Drop FPS (Even With Fast Chips)',
+        paragraphs: [
+          'Slim camera-centric phones or older foundry chips without wide copper/vapor-chamber heat spreaders warm rapidly in 30°C+ rooms. Likewise, running at 100% auto-brightness outdoors stacks OLED panel heat directly onto the processor.',
+          'Before blaming PUBG Mobile servers, check each phone’s cooling system, thermal curve, and gyro type on PUBGFrames Compare to separate burst-only phones from true marathon performers.'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'guide-complete-pubg-phone-buying-checklist',
+    slug: 'how-to-buy-the-best-phone-for-pubg-mobile-checklist',
+    title: 'PUBG Mobile Phone Buying Checklist: 7 Things to Check Before You Buy',
+    subtitle: 'Avoid marketing traps like "120Hz display" phones stuck at 40 FPS or Virtual Gyro delays with this practical buyer’s inspection guide.',
+    excerpt: 'Essential 7-point hardware checklist before buying a phone for PUBG Mobile: Hardware Gyro verification, official 90/120 FPS whitelist, cooling size, UFS storage, and battery longevity.',
+    readTime: '6 min read',
+    category: 'Hardware',
+    publishedDate: '2026-11-24',
+    author: {
+      name: 'Usman Khan',
+      role: 'Hardware Benchmarking Lead'
+    },
+    featured: false,
+    content: [
+      {
+        sectionTitle: 'The 7 Hardware Rules Smart PUBG Buyers Verify First',
+        paragraphs: [
+          'Retail box stickers highlight megapixels and screen refresh rates, rarely showing whether PUBG Mobile actually unlocks 60, 90, or 120 FPS or uses a true physical gyroscope.',
+          'Running down this checklist before purchasing prevents buyer’s remorse in every price bracket:'
+        ],
+        bulletPoints: [
+          '1. Genuine Hardware Gyroscope: Confirm "Hardware Gyro" (or "Ultra Fast Hardware Gyro") — models with Software Gyro (such as budget Snapdragon 4 Gen 2 variants like POCO M6 Pro 5G) suffer aim drift and input lag',
+          '2. Official FPS Whitelist vs Display Hz: A 120Hz screen paired with an entry-level Helio G85/Snapdragon 685 chip still caps at 40 FPS in PUBG Mobile',
+          '3. TSMC 3nm/4nm SoC Node: Look for Snapdragon 8 Elite, 8 Gen 3, 8s Gen 3, 7+ Gen 3, or Dimensity 8300/8400/9400 for cooler sustained frame times',
+          '4. Vapor Chamber / Cooling Rating: Aim for dedicated multi-layer graphite or 4,500mm²+ vapor chambers if you play 1-hour+ sessions',
+          '5. Storage Speed (UFS 3.1 / 4.0) & 8GB+ RAM: Prevents asset-streaming hitches when hot-dropping into Pochinki or crowded final zones',
+          '6. High Touch Sampling Rate (240Hz+): Keeps 4-finger claw crouch, peek, and tap-fire inputs responsive',
+          '7. Battery Capacity & Bypass Charging: 5,000–6,500mAh cells paired with bypass power keep frame pacing steady across marathon rank pushes'
+        ],
+        proTip: 'Type the exact model name (watch regional variants like 4G vs 5G or China vs Global) into PUBGFrames FPS Checker before paying in-store — identically named 4G and 5G phones often use completely different processors.'
+      }
+    ]
+  },
+  {
+    id: 'guide-best-budget-midrange-pubg-phones',
+    slug: 'best-budget-and-midrange-phones-for-pubg-mobile',
+    title: 'Best Budget & Mid-Range Phones for PUBG Mobile: Value 60, 90 & 120 FPS Picks',
+    subtitle: 'Top tested smartphones if you don’t want to overspend on an Ultra flagship while still getting stable Smooth 60, 90, or 120 FPS gameplay.',
+    excerpt: 'Ranked budget and mid-range phones for PUBG Mobile across 60 FPS, 90 FPS, and value 120 FPS tiers including POCO X7 Pro, Infinix GT 20 Pro, iQOO Neo 10, and OnePlus 13R.',
+    readTime: '6 min read',
+    category: 'Hardware',
+    publishedDate: '2026-11-23',
+    author: {
+      name: 'Usman Khan',
+      role: 'Hardware Benchmarking Lead'
+    },
+    featured: false,
+    content: [
+      {
+        sectionTitle: 'Best Picks by Target Frame Rate Tier',
+        paragraphs: [
+          'You do not need a $1,200 Ultra phone to push Conqueror cleanly. Modern upper mid-range processors have brought native 90 FPS and 120 FPS performance to half the flagship price.',
+          'Below are standout verified picks from our database organized by real-world FPS tier:'
+        ],
+        bulletPoints: [
+          'Best Budget 60 FPS With Hardware Gyro: iQOO Z9 5G (Dimensity 7200), POCO X6 5G (Snapdragon 7s Gen 2), Redmi Note 14 Pro 5G (Dimensity 7300 Ultra), and entry pick POCO M6 Pro 4G (Helio G99 Ultra)',
+          'Best Value 90 FPS Sweet Spot: POCO X6 Pro 5G (Dimensity 8300 Ultra + 5,000mm² LiquidCool VC), Realme Narzo 70 Turbo 5G (Dimensity 7300 Energy), and Tecno Camon 30 Pro 5G (Dimensity 8200 Ultimate)',
+          'Best Mid-Range 120 FPS Performers: POCO X7 Pro 5G (Dimensity 8400 Ultra), Infinix GT 20 Pro (Dimensity 8200 Ultimate + Pixelworks X5 Turbo), OnePlus Nord 4 5G (Snapdragon 7+ Gen 3), and POCO F6 (Snapdragon 8s Gen 3)',
+          'Best Flagship-Killer Sustained 120 FPS: OnePlus 13R & iQOO Neo 10 (Snapdragon 8 Gen 3 with large vapor chambers)'
+        ],
+        proTip: 'Skip expensive "Pro+ camera" mid-rangers with slow midrange chips if PUBG Mobile is your #1 priority — gaming-tuned models like POCO X/F series, iQOO Z/Neo, and Infinix GT put money into chipset speed and cooling instead.'
+      },
+      {
+        sectionTitle: 'Smart Trade-Offs When Shopping on a Budget',
+        paragraphs: [
+          'Under tight budgets, prioritize a consistent 60 FPS + Hardware Gyro phone over an unverified budget device claiming high peak specs without proper heat dissipation.',
+          'Always verify the regional variant (Global vs India vs China) on PUBGFrames, since battery capacities and chipsets occasionally differ by market.'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'guide-used-iphone-vs-new-android-pubg',
+    slug: 'used-iphone-vs-new-android-for-pubg-mobile-which-to-buy',
+    title: 'Used iPhone vs New Android for PUBG Mobile: Which Should You Buy in 2026?',
+    subtitle: 'Should your budget go toward a pre-owned iPhone 13 Pro / 14 Pro Max or a brand-new 120 FPS Android gaming phone like POCO X7 Pro or OnePlus 13R?',
+    excerpt: 'Honest comparison of second-hand iPhones (XR, 12, 13, 13 Pro Max) against new mid-range 90/120 FPS Android phones — covering battery health throttling, display Hz, and resale.',
+    readTime: '7 min read',
+    category: 'Competitive',
+    publishedDate: '2026-11-21',
+    author: {
+      name: 'Ali Raza',
+      role: 'Esports Performance Analyst'
+    },
+    featured: false,
+    content: [
+      {
+        sectionTitle: '60 FPS Non-Pro iPhones vs 120 FPS New Androids',
+        paragraphs: [
+          'A very common dilemma for PUBG Mobile buyers is choosing between an older used iPhone (such as iPhone XR, iPhone 12, or iPhone 13) and a brand-new Android phone at the same price.',
+          'Keep one critical hardware divide in mind: standard non-Pro iPhones (iPhone XR, 12, 13) use 60Hz displays and cap at 60 FPS. Only ProMotion iPhone Pro models (iPhone 13 Pro / Pro Max, 14 Pro, 15 Pro, 16 Pro) unlock 120 FPS — whereas new mid-range Androids like POCO X7 Pro 5G, Infinix GT 20 Pro, and OnePlus 13R deliver native 90 or 120 FPS out of the box with fresh batteries.'
+        ],
+        bulletPoints: [
+          'Choose a Used iPhone 13 Pro Max / 14 Pro Max / 15 Pro Max ONLY if: Battery Health is 87%+ (no "Service" warning), display is original OEM OLED, and you value iOS gyro smoothness & strong resale',
+          'Choose a New Android (OnePlus 13R, iQOO Neo 10, POCO X7 Pro 5G, Realme GT 6T) if: You want 120 FPS on a brand-new warranty, big 5,500–6,000mAh batteries, fast charging, and large vapor chambers',
+          'Skip Aging Used iPhone XR / iPhone 12 if priced near new 90 FPS Androids: Worn 75–80% lithium cells cause sudden peak-current FPS dips and screen dimming in warm rooms'
+        ],
+        proTip: 'If inspecting a pre-owned iPhone in person, check Settings -> Battery -> Battery Health AND play 15 minutes of Arena Training in-hand. Aftermarket replacement LCDs ruin touch response and overheat quickly.'
+      }
+    ]
+  },
+  {
+    id: 'guide-best-pubg-phones-for-esports-streaming',
+    slug: 'best-phones-for-pubg-scrims-competitive-and-screen-recording',
+    title: 'Best Phones for PUBG Scrims, Competitive Grind & Lag-Free Screen Recording',
+    subtitle: 'Why stacked 25-player endgame zones plus 1080p60/120fps gameplay recording separate true esports flagships from everyday phones.',
+    excerpt: 'Recommended PUBG Mobile smartphones built for tournament scrim lobbies, smoke-heavy final zones, and smooth internal screen recording or capture-card streaming.',
+    readTime: '6 min read',
+    category: 'Competitive',
+    publishedDate: '2026-11-20',
+    author: {
+      name: 'Ali Raza',
+      role: 'Esports Performance Analyst'
+    },
+    featured: false,
+    content: [
+      {
+        sectionTitle: 'What Breaks Mid-Range Phones in Scrim Lobbies & Recording',
+        paragraphs: [
+          'Classic public lobbies spread fights across the map, whereas competitive scrims pack 25 to 35 players, overlapping smoke grenades, and vehicles into the final circles. Turning on internal 1080p60 screen recording or Discord voice simultaneously adds continuous hardware video-encoder heat.',
+          'For zero lag while competing and recording together, prioritize 12GB–16GB RAM, UFS 4.0 storage, and top-tier thermal headroom:'
+        ],
+        bulletPoints: [
+          'Ultimate Tournament & Recording Powerhouses: Asus ROG Phone 9 Pro & REDMAGIC 10 Pro (Global) — built-in cooling + shoulder triggers + bypass charging',
+          'Top Everyday Flagships for Content Creators: iPhone 16 Pro Max (Apple A18 Pro clean encoder) & Galaxy S25 Ultra (Dual-Loop Vapor Chamber)',
+          'High-Value Scrim Performers: iQOO 13 5G, OnePlus 13, and Realme GT 7 Pro — all running Snapdragon 8 Elite with large multi-layer vapor chambers'
+        ],
+        proTip: 'When recording scrim VODs directly on-device, set recording resolution to 1080p 60fps instead of native 1440p/4K and disable floating FPS/performance widgets that trigger Android compositor overhead.'
+      }
+    ]
   }
 ];
 
