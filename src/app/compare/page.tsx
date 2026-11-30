@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, Suspense, useRef, useEffect, useDeferredValue } from 'react';
+import { useState, useMemo, Suspense, useRef, useEffect, useDeferredValue, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { DEVICES_DATA, ALL_BRANDS } from '@/data/devices';
 import { searchDevicesWithFuzzy, prewarmDeviceSearchIndex } from '@/utils/fuzzySearch';
@@ -226,20 +226,40 @@ function SearchableDeviceSelect({
   );
 }
 
-function CompareContent() {
+function CompareQuerySync({
+  onParamsLoaded
+}: {
+  onParamsLoaded: (p1: string | null, p2: string | null) => void;
+}) {
   const searchParams = useSearchParams();
   const phone1Param = searchParams.get('phone1');
   const phone2Param = searchParams.get('phone2');
 
-  const initialPhone1 =
-    DEVICES_DATA.find((d) => d.id === phone1Param || d.slug === phone1Param) || DEVICES_DATA[0];
-  const initialPhone2 =
-    DEVICES_DATA.find((d) => d.id === phone2Param || d.slug === phone2Param) || DEVICES_DATA[1];
+  useEffect(() => {
+    if (phone1Param || phone2Param) {
+      onParamsLoaded(phone1Param, phone2Param);
+    }
+  }, [phone1Param, phone2Param, onParamsLoaded]);
 
-  const [deviceA, setDeviceA] = useState<DeviceInfo>(initialPhone1);
-  const [deviceB, setDeviceB] = useState<DeviceInfo>(initialPhone2);
+  return null;
+}
+
+function CompareContent() {
+  const [deviceA, setDeviceA] = useState<DeviceInfo>(DEVICES_DATA[0]);
+  const [deviceB, setDeviceB] = useState<DeviceInfo>(DEVICES_DATA[1]);
   const [copiedLink, setCopiedLink] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleQuerySync = useCallback((p1: string | null, p2: string | null) => {
+    if (p1) {
+      const match1 = DEVICES_DATA.find((d) => d.id === p1 || d.slug === p1);
+      if (match1) setDeviceA(match1);
+    }
+    if (p2) {
+      const match2 = DEVICES_DATA.find((d) => d.id === p2 || d.slug === p2);
+      if (match2) setDeviceB(match2);
+    }
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -284,6 +304,9 @@ function CompareContent() {
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
+      <Suspense fallback={null}>
+        <CompareQuerySync onParamsLoaded={handleQuerySync} />
+      </Suspense>
       <div className="space-y-3">
         <h1 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
           Compare PUBG Mobile Gaming Performance
@@ -496,9 +519,5 @@ function CompareContent() {
 }
 
 export default function ComparePage() {
-  return (
-    <Suspense fallback={<div className="max-w-[1440px] mx-auto p-12 text-center text-[#525866]">Loading comparison...</div>}>
-      <CompareContent />
-    </Suspense>
-  );
+  return <CompareContent />;
 }

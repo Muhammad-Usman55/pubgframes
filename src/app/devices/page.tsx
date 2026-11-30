@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useDeferredValue } from 'react';
 import Link from 'next/link';
-import { DEVICES_DATA, ALL_BRANDS } from '@/data/devices';
+import { DEVICES_DATA, ALL_BRANDS, getBrandDirectory } from '@/data/devices';
 import { DeviceInfo } from '@/types/device';
 import { scoreDeviceRelevance, prewarmDeviceSearchIndex } from '@/utils/fuzzySearch';
 import { formatDeviceName } from '@/utils/formatDeviceName';
@@ -368,6 +368,29 @@ export default function DevicesCatalogPage() {
           </button>
         </div>
       )}
+
+      {/* Crawlable Complete Brand Hub Directory */}
+      <section className="p-5 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#0b0c0e]">
+            Browse All {getBrandDirectory().length} Smartphone &amp; Tablet Brands
+          </h2>
+          <p className="text-sm sm:text-base text-[#3d4350]">
+            Open any manufacturer directory to view every tested PUBG Mobile model, chipset, and FPS breakdown.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {getBrandDirectory().map((entry) => (
+            <Link
+              key={entry.brandSlug}
+              href={`/devices/${entry.brandSlug}`}
+              className="px-3 py-1.5 rounded-md bg-[#f6f7f9] hover:bg-[#eef0f3] border border-[#e2e5ea] text-sm font-medium text-[#0b0c0e] transition-colors"
+            >
+              {entry.brand} <span className="text-[#525866] tabular-nums">({entry.count})</span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

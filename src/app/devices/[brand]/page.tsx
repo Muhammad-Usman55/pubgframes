@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DEVICES_DATA, getDevicesByBrand } from '@/data/devices';
+import { DEVICES_DATA, getDevicesByBrand, getBrandDirectory } from '@/data/devices';
+import { formatDeviceName } from '@/utils/formatDeviceName';
 import { ChevronRight } from 'lucide-react';
 
 interface BrandPageProps {
@@ -17,12 +18,13 @@ export async function generateMetadata({ params }: BrandPageProps): Promise<Meta
   const { brand } = await params;
   const brandDevices = getDevicesByBrand(brand);
   const brandName = brandDevices.length > 0 ? brandDevices[0].brand : brand.toUpperCase();
+  const canonicalSlug = brandDevices.length > 0 ? brandDevices[0].brandSlug : brand.toLowerCase();
 
   return {
     title: `Best ${brandName} Phones for PUBG Mobile (60, 90 & 120 FPS)`,
     description: `Complete list of ${brandName} smartphones tested for PUBG Mobile gaming performance. Check real-world FPS, thermal stability, and recommended graphics modes.`,
     alternates: {
-      canonical: `/devices/${brand}`
+      canonical: `/devices/${canonicalSlug}`
     }
   };
 }
@@ -36,6 +38,16 @@ export default async function BrandCatalogPage({ params }: BrandPageProps) {
   }
 
   const brandName = devices[0].brand;
+  const canonicalBrandSlug = devices[0].brandSlug;
+  const brandDirectory = getBrandDirectory();
+  const currentIndex = brandDirectory.findIndex((entry) => entry.brandSlug === canonicalBrandSlug);
+  const otherBrands =
+    brandDirectory.length <= 1
+      ? []
+      : Array.from({ length: Math.min(12, brandDirectory.length - 1) }, (_, offset) => {
+          const idx = ((currentIndex >= 0 ? currentIndex : 0) + offset + 1) % brandDirectory.length;
+          return brandDirectory[idx];
+        }).filter((entry) => entry.brandSlug !== canonicalBrandSlug);
 
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
@@ -88,7 +100,7 @@ export default async function BrandCatalogPage({ params }: BrandPageProps) {
                 <div>
                   <h2 className="text-lg font-semibold text-[#0b0c0e] leading-snug">
                     <Link href={`/devices/${device.brandSlug}/${device.slug}`} className="hover:text-[#1f2de6]">
-                      {device.model}
+                      {formatDeviceName(device.brand, device.model)}
                     </Link>
                   </h2>
                   <p className="text-[14px] text-[#525866] mt-0.5 truncate">{device.chipset}</p>
@@ -130,6 +142,28 @@ export default async function BrandCatalogPage({ params }: BrandPageProps) {
           );
         })}
       </div>
+
+      {otherBrands.length > 0 && (
+        <section className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold text-[#0b0c0e]">Explore Other Brands</h2>
+            <Link href="/devices" className="text-[14px] font-medium text-[#1f2de6] hover:underline">
+              All {brandDirectory.length} brands
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {otherBrands.map((entry) => (
+              <Link
+                key={entry.brandSlug}
+                href={`/devices/${entry.brandSlug}`}
+                className="px-3 py-1.5 rounded-md bg-[#f6f7f9] hover:bg-[#eef0f3] border border-[#e2e5ea] text-[14px] font-medium text-[#0b0c0e] transition-colors"
+              >
+                {entry.brand} <span className="text-[#525866] tabular-nums">({entry.count})</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

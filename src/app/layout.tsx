@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: '%s | PUBGFrames'
   },
   description:
-    'Look up verified PUBG Mobile frame rates, graphics presets, thermal heat behavior, and gyroscope hardware ratings across 1,630+ smartphones and tablets.',
+    'Look up verified PUBG Mobile frame rates, graphics presets, thermal heat behavior, and gyroscope hardware ratings across 2,380+ smartphones and tablets.',
   keywords: [
     'PUBG FPS Checker',
     'PUBG Mobile FPS Calculator',
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     siteName: 'PUBGFrames',
     title: 'PUBGFrames — Check Your Phone’s PUBG Frame Rate',
     description:
-      'Verified PUBG Mobile FPS limits, graphics modes, and thermal comparisons across 1,630+ phones.',
+      'Verified PUBG Mobile FPS limits, graphics modes, and thermal comparisons across 2,380+ phones and tablets.',
     images: [
       {
         url: '/hero-reference.jpg',
@@ -136,7 +136,7 @@ export default function RootLayout({
         url: siteUrl,
         name: 'PUBGFrames',
         description:
-          'PUBG Mobile frame rate and smartphone gaming hardware database for 1,630+ phones and tablets',
+          'PUBG Mobile frame rate and smartphone gaming hardware database for 2,380+ phones and tablets',
         publisher: {
           '@type': 'Organization',
           '@id': `${siteUrl}/#organization`,

@@ -1425,6 +1425,33 @@ export function getDevicesByBrand(brand: string): DeviceInfo[] {
   });
 }
 
+export interface BrandDirectoryEntry {
+  brand: string;
+  brandSlug: string;
+  count: number;
+}
+
+const BRAND_DIRECTORY: BrandDirectoryEntry[] = Array.from(
+  DEVICES_DATA.reduce((map, d) => {
+    const slug = d.brandSlug?.trim();
+    if (!slug || !/^[a-z0-9-]+$/i.test(slug)) return map;
+    const existing = map.get(slug);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      map.set(slug, { brand: d.brand, brandSlug: slug, count: 1 });
+    }
+    return map;
+  }, new Map<string, BrandDirectoryEntry>())
+)
+  .map(([, entry]) => entry)
+  .sort((a, b) => a.brand.localeCompare(b.brand));
+
+/** Returns all unique indexable brand hubs with device counts for crawlable directory linking. */
+export function getBrandDirectory(): BrandDirectoryEntry[] {
+  return BRAND_DIRECTORY;
+}
+
 export function searchDevices(query: string): DeviceInfo[] {
   return searchDevicesWithFuzzy(DEVICES_DATA, query);
 }
