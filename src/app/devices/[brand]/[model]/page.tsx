@@ -149,6 +149,7 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
             <div className="flex items-center gap-2.5">
               <Link
                 href={`/compare?phone1=${device.id}`}
+                rel="nofollow"
                 className="px-4 py-2.5 rounded-md bg-[#ffffff] border border-[#d6dbe3] hover:border-[#0b0c0e] text-[14px] font-medium text-[#0b0c0e]"
               >
                 Compare

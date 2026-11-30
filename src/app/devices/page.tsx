@@ -320,6 +320,7 @@ export default function DevicesCatalogPage() {
               <div className="pt-2 flex items-center justify-between text-base">
                 <Link
                   href={`/compare?phone1=${device.id}`}
+                  rel="nofollow"
                   className="text-[#3d4350] hover:text-[#0b0c0e] font-medium"
                 >
                   Compare

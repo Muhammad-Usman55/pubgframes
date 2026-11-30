@@ -114,6 +114,7 @@ export default async function BrandCatalogPage({ params }: BrandPageProps) {
               <div className="pt-3 flex items-center justify-between text-[14px]">
                 <Link
                   href={`/compare?phone1=${device.id}`}
+                  rel="nofollow"
                   className="text-[#525866] hover:text-[#0b0c0e] font-medium"
                 >
                   Compare
