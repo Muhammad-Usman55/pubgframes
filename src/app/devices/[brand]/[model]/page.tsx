@@ -2,10 +2,12 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DEVICES_DATA, getDeviceBySlug } from '@/data/devices';
+import { buildDevicePageInsights } from '@/lib/devicePageInsights';
 import { getSiteUrl } from '@/lib/siteConfig';
+import { formatDeviceName } from '@/utils/formatDeviceName';
 import { GraphicsTier } from '@/types/device';
 import { AdBanner } from '@/components/AdBanner';
-import { Check, X as CloseIcon, ChevronRight, AlertTriangle } from 'lucide-react';
+import { Check, X as CloseIcon, ChevronRight, AlertTriangle, ArrowUpRight } from 'lucide-react';
 
 interface DeviceDetailProps {
   params: Promise<{ brand: string; model: string }>;
@@ -24,15 +26,18 @@ export async function generateMetadata({ params }: DeviceDetailProps): Promise<M
   if (!device) return { title: 'Device Not Found' };
 
   const siteUrl = getSiteUrl();
+  const displayName = formatDeviceName(device.brand, device.model);
+  const fpsHeadline = device.maxSupportedFps === 0 ? 'Compatibility' : `${device.maxSupportedFps} FPS`;
+
   return {
-    title: `${device.brand} ${device.model} PUBG Mobile FPS & Performance Review`,
-    description: `Does ${device.brand} ${device.model} support 90 FPS or 120 FPS in PUBG Mobile? Read full benchmark tests, thermal throttling analysis, and recommended competitive graphics settings.`,
+    title: `${displayName} PUBG Mobile ${fpsHeadline} & Performance Review`,
+    description: `Does ${displayName} support 90 FPS or 120 FPS in PUBG Mobile? Read full ${device.chipset} benchmark tests, thermal throttling analysis, recommended settings, and FAQ.`,
     alternates: {
       canonical: `${siteUrl}/devices/${device.brandSlug}/${device.slug}`
     },
     openGraph: {
-      title: `${device.brand} ${device.model} PUBG Mobile FPS Review`,
-      description: `Verified ${device.maxSupportedFps} FPS benchmark, thermal throttling data, and competitive graphics modes for ${device.brand} ${device.model}.`,
+      title: `${displayName} PUBG Mobile FPS Review`,
+      description: `Verified ${device.maxSupportedFps} FPS benchmark, thermal throttling data, and competitive graphics modes for ${displayName}.`,
       url: `${siteUrl}/devices/${device.brandSlug}/${device.slug}`
     }
   };
@@ -49,6 +54,7 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
   const siteUrl = getSiteUrl();
   const tiers: GraphicsTier[] = ['Smooth', 'Balanced', 'HD', 'HDR', 'Ultra HD'];
   const isUnsupported = device.isUnsupportedHardware || device.maxSupportedFps === 0;
+  const insights = buildDevicePageInsights(device, DEVICES_DATA);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -59,14 +65,14 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
           { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
           { '@type': 'ListItem', position: 2, name: 'Devices', item: `${siteUrl}/devices` },
           { '@type': 'ListItem', position: 3, name: device.brand, item: `${siteUrl}/devices/${device.brandSlug}` },
-          { '@type': 'ListItem', position: 4, name: device.model, item: `${siteUrl}/devices/${device.brandSlug}/${device.slug}` }
+          { '@type': 'ListItem', position: 4, name: insights.displayName, item: `${siteUrl}/devices/${device.brandSlug}/${device.slug}` }
         ]
       },
       {
         '@type': 'Product',
-        name: `${device.brand} ${device.model}`,
-        description: `${device.brand} ${device.model} PUBG Mobile gaming performance benchmark. Supports up to ${device.maxSupportedFps} FPS with ${device.chipset}.`,
-        category: 'Smartphone',
+        name: insights.displayName,
+        description: `${insights.displayName} PUBG Mobile gaming performance benchmark. Supports up to ${device.maxSupportedFps} FPS with ${device.chipset}.`,
+        category: insights.productCategory,
         brand: { '@type': 'Brand', name: device.brand },
         review: {
           '@type': 'Review',
@@ -80,6 +86,17 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
           datePublished: device.benchmarkDate,
           reviewBody: device.verdict
         }
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: insights.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer
+          }
+        }))
       }
     ]
   };
@@ -126,7 +143,7 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
             </div>
 
             <h1 className="text-[28px] sm:text-[48px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
-              {device.brand} {device.model}
+              {insights.displayName} PUBG Mobile FPS Review
             </h1>
 
             <p className="text-sm sm:text-base text-[#3d4350] font-medium">
@@ -172,7 +189,7 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
           <div className="space-y-1">
             <h2 className="text-lg font-semibold">Hardware Unsupported for PUBG Mobile</h2>
             <p className="text-[15px] leading-relaxed">
-              {device.brand} {device.model} does not meet the minimum 64-bit ARMv8 architecture and 3GB+ RAM baseline required to launch and play PUBG Mobile reliably.
+              {insights.displayName} does not meet the minimum 64-bit ARMv8 architecture and 3GB+ RAM baseline required to launch and play PUBG Mobile reliably.
             </p>
           </div>
         </div>
@@ -336,6 +353,150 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
           </div>
         </div>
       </div>
+
+      {/* Recommended Settings & Detailed Performance Analysis */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <section className="lg:col-span-5 p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-5">
+          <div className="space-y-1">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#0b0c0e]">
+              Recommended PUBG Settings for {insights.displayName}
+            </h2>
+            <p className="text-[14px] text-[#525866]">
+              Competitive configuration tuned for stable frame pacing and lower heat.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            {insights.recommendedSettings.map((item) => (
+              <div key={item.label} className="p-4 rounded bg-[#f6f7f9] space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[13px] text-[#525866]">{item.label}</span>
+                  <span className="text-[14px] font-semibold text-[#0b0c0e] tabular-nums">{item.value}</span>
+                </div>
+                <p className="text-[13px] text-[#3d4350] leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="lg:col-span-7 p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-4">
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#0b0c0e]">
+            {insights.displayName} Gaming Performance & Thermal Analysis
+          </h2>
+          <div className="space-y-4 text-[15px] sm:text-[16px] text-[#272b33] leading-relaxed">
+            {insights.analysisParagraphs.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
+          </div>
+
+          <div className="pt-4 border-t border-[#e2e5ea] space-y-3">
+            <h3 className="text-base font-semibold text-[#0b0c0e]">Helpful Optimization Guides</h3>
+            <div className="grid grid-cols-1 gap-2.5">
+              {insights.recommendedGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/guides/${guide.slug}`}
+                  className="p-3.5 rounded bg-[#f6f7f9] hover:bg-[#eef0f3] transition-colors flex items-center justify-between gap-3"
+                >
+                  <div className="space-y-0.5">
+                    <span className="text-[12px] font-medium text-[#1f2de6]">
+                      {guide.category} &middot; {guide.readTime}
+                    </span>
+                    <div className="text-[14px] font-semibold text-[#0b0c0e] leading-snug">
+                      {guide.title}
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#525866] shrink-0" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Frequently Asked Questions */}
+      <section className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-5">
+        <h2 className="text-xl sm:text-2xl font-semibold text-[#0b0c0e]">
+          {insights.displayName} PUBG Mobile FAQ
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {insights.faqs.map((faq) => (
+            <div key={faq.question} className="p-5 rounded bg-[#f6f7f9] space-y-2">
+              <h3 className="text-[15px] font-semibold text-[#0b0c0e] leading-snug">
+                {faq.question}
+              </h3>
+              <p className="text-[14px] text-[#3d4350] leading-relaxed">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Related Devices Internal Linking */}
+      {(insights.sameBrandPeers.length > 0 || insights.sameTierPeers.length > 0) && (
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {insights.sameBrandPeers.length > 0 && (
+            <div className="p-6 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-lg font-semibold text-[#0b0c0e]">
+                  More {device.brand} Devices
+                </h2>
+                <Link href={`/devices/${device.brandSlug}`} className="text-[14px] font-medium text-[#1f2de6] hover:underline">
+                  View all
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {insights.sameBrandPeers.map((peer) => {
+                  const peerName = formatDeviceName(peer.brand, peer.model);
+                  return (
+                    <Link
+                      key={peer.id}
+                      href={`/devices/${peer.brandSlug}/${peer.slug}`}
+                      className="p-3.5 rounded bg-[#f6f7f9] hover:bg-[#eef0f3] transition-colors space-y-1"
+                    >
+                      <div className="text-[14px] font-semibold text-[#0b0c0e] truncate">{peerName}</div>
+                      <div className="text-[13px] text-[#525866] tabular-nums">
+                        {peer.maxSupportedFps === 0 ? 'Unsupported' : `${peer.maxSupportedFps} FPS Max`} &middot; {peer.overallGamingRating}/10
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {insights.sameTierPeers.length > 0 && (
+            <div className="p-6 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-lg font-semibold text-[#0b0c0e]">
+                  Similar {device.maxSupportedFps === 0 ? 'Entry' : `${device.maxSupportedFps} FPS`} Alternatives
+                </h2>
+                <Link href="/devices" className="text-[14px] font-medium text-[#1f2de6] hover:underline">
+                  All devices
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {insights.sameTierPeers.map((peer) => {
+                  const peerName = formatDeviceName(peer.brand, peer.model);
+                  return (
+                    <Link
+                      key={peer.id}
+                      href={`/devices/${peer.brandSlug}/${peer.slug}`}
+                      className="p-3.5 rounded bg-[#f6f7f9] hover:bg-[#eef0f3] transition-colors space-y-1"
+                    >
+                      <div className="text-[14px] font-semibold text-[#0b0c0e] truncate">{peerName}</div>
+                      <div className="text-[13px] text-[#525866] truncate">
+                        {peer.chipset}
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 }
