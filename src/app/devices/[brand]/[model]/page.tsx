@@ -21,8 +21,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: DeviceDetailProps): Promise<Metadata> {
-  const { model } = await params;
-  const device = getDeviceBySlug(model);
+  const { brand, model } = await params;
+  const device = getDeviceBySlug(model, brand);
   if (!device) return { title: 'Device Not Found' };
 
   const siteUrl = getSiteUrl();
@@ -44,8 +44,8 @@ export async function generateMetadata({ params }: DeviceDetailProps): Promise<M
 }
 
 export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
-  const { model } = await params;
-  const device = getDeviceBySlug(model);
+  const { brand, model } = await params;
+  const device = getDeviceBySlug(model, brand);
 
   if (!device) {
     notFound();

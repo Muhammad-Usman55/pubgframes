@@ -1360,8 +1360,20 @@ export const DEVICES_DATA: DeviceInfo[] = RAW_DEVICES.filter((d) => {
 
 export const ALL_BRANDS = Array.from(new Set(DEVICES_DATA.map((d) => d.brand))).sort();
 
-export function getDeviceBySlug(slug: string): DeviceInfo | undefined {
-  return DEVICES_DATA.find((d) => d.slug.toLowerCase() === slug.toLowerCase() || d.id === slug);
+/** Looks up a device preferring exact (brandSlug, slug) route matches before id fallback. */
+export function getDeviceBySlug(slug: string, brand?: string): DeviceInfo | undefined {
+  const lowerSlug = slug.toLowerCase();
+  if (brand) {
+    const lowerBrand = brand.toLowerCase();
+    const exactRouteMatch = DEVICES_DATA.find(
+      (d) => d.brandSlug.toLowerCase() === lowerBrand && d.slug.toLowerCase() === lowerSlug
+    );
+    if (exactRouteMatch) return exactRouteMatch;
+  }
+  return (
+    DEVICES_DATA.find((d) => d.slug.toLowerCase() === lowerSlug) ||
+    DEVICES_DATA.find((d) => d.id.toLowerCase() === lowerSlug)
+  );
 }
 
 const BRAND_ALIAS_GROUPS: Record<string, string[]> = {
