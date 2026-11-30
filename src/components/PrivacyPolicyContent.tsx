@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 export function PrivacyPolicyContent() {
   return (
@@ -107,6 +108,8 @@ export function PrivacyPolicyContent() {
           </p>
         </section>
       </div>
+
+      <SiteQuickLinks excludePath="/privacy-policy" includeInfoPages />
     </div>
   );
 }

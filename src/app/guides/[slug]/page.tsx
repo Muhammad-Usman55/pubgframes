@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GUIDES_DATA, getGuideBySlug } from '@/data/guides';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { Clock, Calendar, ChevronRight, Check } from 'lucide-react';
 
 interface GuideArticleProps {
@@ -39,6 +40,15 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
   if (!guide) {
     notFound();
   }
+
+  const currentIdx = GUIDES_DATA.findIndex((g) => g.slug === guide.slug);
+  const relatedGuides =
+    GUIDES_DATA.length <= 1
+      ? []
+      : Array.from({ length: Math.min(3, GUIDES_DATA.length - 1) }, (_, offset) => {
+          const idx = ((currentIdx >= 0 ? currentIdx : 0) + offset + 1) % GUIDES_DATA.length;
+          return GUIDES_DATA[idx];
+        });
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -147,13 +157,56 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
             Look up frame rate limits and heat ratings for your exact device model.
           </p>
         </div>
-        <Link
-          href="/fps-checker"
-          className="px-5 py-3 rounded-md bg-[#1f2de6] hover:bg-[#1723bf] text-white font-medium text-[15px] shrink-0"
-        >
-          Open FPS Checker
-        </Link>
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <Link
+            href="/fps-checker"
+            className="px-5 py-3 rounded-md bg-[#1f2de6] hover:bg-[#1723bf] text-white font-medium text-[15px]"
+          >
+            Open FPS Checker
+          </Link>
+          <Link
+            href="/devices"
+            className="px-4 py-3 rounded-md bg-[#1e222b] hover:bg-[#2a2f3b] text-white font-medium text-[15px]"
+          >
+            All Devices
+          </Link>
+          <Link
+            href="/compare"
+            className="px-4 py-3 rounded-md bg-[#1e222b] hover:bg-[#2a2f3b] text-white font-medium text-[15px]"
+          >
+            Compare
+          </Link>
+        </div>
       </div>
+
+      {relatedGuides.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xl font-semibold text-[#0b0c0e]">Related Guides</h2>
+            <Link href="/guides" className="text-[14px] font-medium text-[#1f2de6] hover:underline">
+              All {GUIDES_DATA.length} guides
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {relatedGuides.map((rel) => (
+              <Link
+                key={rel.id}
+                href={`/guides/${rel.slug}`}
+                className="p-5 rounded-lg bg-[#ffffff] border border-[#e2e5ea] hover:border-[#c5cbd4] transition-colors space-y-2"
+              >
+                <span className="inline-block px-2 py-0.5 rounded bg-[#eef0f3] text-[12px] font-medium text-[#0b0c0e]">
+                  {rel.category} &middot; {rel.readTime}
+                </span>
+                <div className="text-[15px] font-semibold text-[#0b0c0e] leading-snug">
+                  {rel.title}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <SiteQuickLinks includePopularBrands includeInfoPages />
     </article>
   );
 }

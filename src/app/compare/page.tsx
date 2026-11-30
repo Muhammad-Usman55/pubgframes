@@ -12,6 +12,7 @@ import { ArrowLeftRight, Share2, Check, Search, Smartphone, X } from 'lucide-rea
 import { soundEffects } from '@/utils/soundEffects';
 import Link from 'next/link';
 import { AdBanner } from '@/components/AdBanner';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 const GRAPHICS_TIERS: GraphicsTier[] = ['Smooth', 'Balanced', 'HD', 'HDR', 'Ultra HD'];
 
@@ -514,6 +515,8 @@ function CompareContent() {
       </div>
 
       <AdBanner format="leaderboard" slot="pubgframes_compare_bottom" />
+
+      <SiteQuickLinks excludePath="/compare" includePopularBrands includeInfoPages />
     </div>
   );
 }

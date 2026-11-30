@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 export const metadata: Metadata = {
   title: 'Terms of Service — PUBGFrames',
@@ -66,6 +67,8 @@ export default function TermsPage() {
           </p>
         </section>
       </div>
+
+      <SiteQuickLinks excludePath="/terms" includeInfoPages />
     </div>
   );
 }

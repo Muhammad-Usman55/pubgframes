@@ -32,6 +32,20 @@ export const CtaBanner = () => {
           >
             Browse devices
           </Link>
+          <Link
+            href="/compare"
+            onClick={() => soundEffects.playClick()}
+            className="text-white font-medium text-base px-3 py-3 underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors duration-150"
+          >
+            Compare phones
+          </Link>
+          <Link
+            href="/guides"
+            onClick={() => soundEffects.playClick()}
+            className="text-white font-medium text-base px-3 py-3 underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors duration-150"
+          >
+            Read guides
+          </Link>
         </div>
       </div>
     </section>

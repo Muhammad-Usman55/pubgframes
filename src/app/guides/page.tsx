@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { GUIDES_DATA } from '@/data/guides';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { Clock } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -101,6 +102,8 @@ export default function GuidesPage() {
           </article>
         ))}
       </div>
+
+      <SiteQuickLinks excludePath="/guides" includePopularBrands includeInfoPages />
     </div>
   );
 }

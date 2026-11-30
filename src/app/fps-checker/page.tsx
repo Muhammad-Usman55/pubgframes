@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { FpsCheckerWidget } from '@/components/FpsCheckerWidget';
 import { GraphicsComparisonSection } from '@/components/GraphicsComparisonSection';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 export const metadata: Metadata = {
   title: 'PUBG Mobile FPS Checker & Calculator (60, 90, 120 FPS)',
@@ -52,6 +53,10 @@ export default function FpsCheckerPage() {
       </section>
 
       <GraphicsComparisonSection />
+
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <SiteQuickLinks excludePath="/fps-checker" includePopularBrands includeInfoPages />
+      </div>
     </div>
   );
 }

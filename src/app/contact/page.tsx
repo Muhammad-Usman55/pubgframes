@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { soundEffects } from '@/utils/soundEffects';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -182,6 +183,8 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
+
+      <SiteQuickLinks excludePath="/contact" includeInfoPages includePopularBrands />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 export const metadata: Metadata = {
   title: 'Cookie Policy — PUBGFrames',
@@ -79,6 +80,8 @@ export default function CookiePolicyPage() {
           </p>
         </section>
       </div>
+
+      <SiteQuickLinks excludePath="/cookie-policy" includeInfoPages />
     </div>
   );
 }

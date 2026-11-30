@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { DEVICES_DATA } from '@/data/devices';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 export const metadata: Metadata = {
   title: 'About PUBGFrames — Smartphone Gaming Performance Reference',
@@ -82,6 +83,8 @@ export default function AboutPage() {
           Read performance guides
         </Link>
       </div>
+
+      <SiteQuickLinks excludePath="/about" includeInfoPages includePopularBrands />
     </div>
   );
 }

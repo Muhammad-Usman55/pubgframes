@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 export const metadata: Metadata = {
   title: 'Fair Use & Benchmark Disclaimer — PUBGFrames',
@@ -46,6 +47,8 @@ export default function DisclaimerPage() {
           </p>
         </section>
       </div>
+
+      <SiteQuickLinks excludePath="/disclaimer" includeInfoPages />
     </div>
   );
 }
