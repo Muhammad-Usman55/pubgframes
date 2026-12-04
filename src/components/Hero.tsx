@@ -40,7 +40,7 @@ export const Hero = () => {
             className="text-base sm:text-xl text-[#0b0c0e] leading-[1.45] max-w-[46ch] animate-hero-line"
             style={{ animationDelay: '35ms' }}
           >
-            Explore PUBG Mobile profiles plus hardware-based FPS estimates for Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Fortnite Mobile, Genshin Impact &amp; more across {totalCount} smartphones and tablets.
+            Explore Verified PUBG Mobile FPS profiles plus Hardware-Based FPS for Call of Duty Mobile, Free Fire, Mobile Legends: Bang Bang, Wild Rift, Pokémon UNITE, Genshin Impact &amp; more across {totalCount} smartphones and tablets.
           </p>
 
           <div
@@ -120,7 +120,7 @@ export const Hero = () => {
             />
           </figure>
           <p className="text-base text-[#3d4350] max-w-none">
-            Tested across Smooth, Balanced, HD, HDR, and Ultra HD presets. No GFX tools or account logins needed.
+            Verified PUBG Mobile presets plus Hardware-Based FPS across 12 more competitive games. No GFX tools or account logins needed.
           </p>
         </div>
       </div>

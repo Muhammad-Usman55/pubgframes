@@ -1,41 +1,86 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import { DEVICES_DATA } from '@/data/devices';
+import { GAMES } from '@/lib/games';
+import { getSiteUrl } from '@/lib/siteConfig';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
+const title = 'About PUBGFrames — Smartphone Gaming Performance Reference';
+const description =
+  'Learn how PUBGFrames tests and documents Verified PUBG Mobile FPS profiles, Hardware-Based FPS across 13 mobile games, thermal throttling, and editorial standards.';
+
 export const metadata: Metadata = {
-  title: 'About PUBGFrames — Smartphone Gaming Performance Reference',
-  description:
-    'Learn how PUBGFrames tests and documents PUBG Mobile FPS estimates, thermal throttling, editorial standards, and hardware benchmarks across 2,380+ smartphones and tablets.',
+  title,
+  description,
   alternates: {
     canonical: '/about'
+  },
+  openGraph: {
+    title,
+    description,
+    url: '/about'
+  },
+  twitter: {
+    title,
+    description
   }
 };
 
 export default function AboutPage() {
+  const siteUrl = getSiteUrl();
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'About', item: `${siteUrl}/about` }
+        ]
+      },
+      {
+        '@type': 'AboutPage',
+        name: title,
+        url: `${siteUrl}/about`,
+        description,
+        dateModified: '2026-12-04'
+      }
+    ]
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <div className="space-y-3">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-[#525866]">
+          <Link href="/" className="hover:text-[#0b0c0e]">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-[#0b0c0e] font-medium">About</span>
+        </nav>
         <h1 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
           About PUBGFrames
         </h1>
         <p className="text-[17px] text-[#3d4350] leading-relaxed max-w-[58ch]">
-          PUBGFrames is an independent mobile gaming performance publication built by mobile hardware analysts and competitive PUBG Mobile players. Our goal is simple: give players honest frame-rate limits, thermal throttling expectations, and hardware comparisons before buying a phone or queuing into ranked matches.
+          PUBGFrames is an independent mobile gaming performance publication covering Verified PUBG Mobile FPS profiles alongside Hardware-Based FPS across {GAMES.length} top competitive titles. Our goal is simple: give players honest frame-rate limits, thermal throttling expectations, and side-by-side hardware comparisons before buying a phone or queuing into ranked matches.
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div className="p-6 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-2.5">
-          <h2 className="text-lg font-semibold text-[#0b0c0e]">Realistic FPS ratings</h2>
+          <h2 className="text-lg font-semibold text-[#0b0c0e]">Transparent Verified &amp; Hardware-Based labels</h2>
           <p className="text-[15px] text-[#3d4350] leading-relaxed">
-            Every frame rate across our {DEVICES_DATA.length.toLocaleString()} indexed phones reflects verified client preset caps, GPU architecture limits, and real combat frame stability instead of synthetic peak claims.
+            Across our {DEVICES_DATA.length.toLocaleString()} indexed phones, PUBG Mobile reflects verified preset caps and stability profiles, while titles such as COD Mobile, Free Fire, Mobile Legends, Wild Rift, and Pokémon UNITE are clearly labeled Hardware-Based FPS modeled from SoC, GPU, RAM, and display refresh rates.
           </p>
         </div>
 
         <div className="p-6 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-2.5">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">Sustained heat matters</h2>
           <p className="text-[15px] text-[#3d4350] leading-relaxed">
-            Holding 90 FPS on the spawn island is easy; holding it after 25 minutes in final circles is harder. We track vapor chamber cooling, battery draw, and thermal throttling curves across long sessions.
+            Holding 90 FPS in the lobby is easy; holding it after 25 minutes in final circles or late-game teamfights is harder. We track vapor chamber cooling, battery draw, and thermal throttling curves across long sessions.
           </p>
         </div>
       </div>

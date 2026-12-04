@@ -1,11 +1,26 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
+const title = 'Fair Use & Benchmark Disclaimer — PUBGFrames';
+const description =
+  'Official legal disclaimer, multi-game trademark notices, and Verified vs. Hardware-Based FPS accuracy statements for PUBGFrames.';
+
 export const metadata: Metadata = {
-  title: 'Fair Use & Benchmark Disclaimer — PUBGFrames',
-  description: 'Official legal disclaimer, trademark notices, and benchmark accuracy statements for PUBGFrames.',
+  title,
+  description,
   alternates: {
     canonical: '/disclaimer'
+  },
+  openGraph: {
+    title,
+    description,
+    url: '/disclaimer'
+  },
+  twitter: {
+    title,
+    description
   }
 };
 
@@ -13,37 +28,36 @@ export default function DisclaimerPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
       <div className="space-y-2">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-[#525866]">
+          <Link href="/" className="hover:text-[#0b0c0e]">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-[#0b0c0e] font-medium">Disclaimer</span>
+        </nav>
         <h1 className="text-[32px] sm:text-[42px] font-semibold tracking-[-0.025em] text-[#0b0c0e]">
-          Disclaimer & Fair Use Notice
+          Disclaimer &amp; Fair Use Notice
         </h1>
-        <p className="text-[14px] text-[#525866]">Updated November 2026</p>
+        <p className="text-[14px] text-[#525866]">Updated December 2026</p>
       </div>
 
       <div className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-6 text-[15px] text-[#272b33] leading-relaxed">
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">1. Independent platform statement</h2>
           <p>
-            PUBGFrames is an independent smartphone gaming performance information platform. PUBGFrames is not affiliated, associated, authorized, endorsed by, or in any way officially connected with PUBG Mobile, Krafton, Inc., Tencent Games, Proxima Beta Pte. Limited, or Level Infinite.
-          </p>
-          <p>
-            The official PUBG Mobile website can be found at{' '}
-            <a href="https://www.pubgmobile.com" target="_blank" rel="noreferrer" className="text-[#1f2de6] hover:underline">
-              https://www.pubgmobile.com
-            </a>.
+            PUBGFrames is an independent smartphone gaming performance information platform. PUBGFrames is not affiliated, associated, authorized, endorsed by, or in any way officially connected with Krafton, Tencent Games, Level Infinite, Activision, Garena, NetEase Games, MoreFun Studios, Axlebolt, Critical Force, Epic Games, HoYoverse, Moonton, Riot Games, or The Pokémon Company.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">2. Trademarks</h2>
           <p>
-            PUBG, PUBG Mobile, and PLAYERUNKNOWN’S BATTLEGROUNDS are registered trademarks of Krafton, Inc. and/or Tencent Games. All smartphone and chipset trademarks belong to their respective owners and are used strictly for product identification and hardware comparison.
+            All referenced game titles (including PUBG Mobile, Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite Mobile, Genshin Impact, Honkai Star Rail, Mobile Legends: Bang Bang, League of Legends: Wild Rift, and Pokémon UNITE), smartphone models, and chipset names are registered trademarks of their respective owners and are used strictly for product identification and hardware comparison.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-semibold text-[#0b0c0e]">3. Benchmark estimate accuracy</h2>
+          <h2 className="text-lg font-semibold text-[#0b0c0e]">3. Verified &amp; Hardware-Based FPS accuracy</h2>
           <p>
-            All FPS ranges, thermal evaluations, and battery draw estimates are based on verified technical hardware profiles and community logs. Real-world frame delivery depends on ambient room temperature, background processes, OS updates, and future game patches.
+            PUBG Mobile device profiles reflect cataloged hardware verification logs and preset whitelists, while additional game pages display Hardware-Based FPS modeled from chipset throughput, RAM capacity, and display refresh rate. Real-world frame delivery depends on ambient room temperature, background processes, OS updates, and official game client caps.
           </p>
         </section>
       </div>

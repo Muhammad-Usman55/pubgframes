@@ -1,21 +1,27 @@
 import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 export function PrivacyPolicyContent() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
       <div className="space-y-2">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-[#525866]">
+          <Link href="/" className="hover:text-[#0b0c0e]">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-[#0b0c0e] font-medium">Privacy Policy</span>
+        </nav>
         <h1 className="text-[32px] sm:text-[42px] font-semibold tracking-[-0.025em] text-[#0b0c0e]">
           Privacy Policy
         </h1>
-        <p className="text-[14px] text-[#525866]">Last Updated: November 2026</p>
+        <p className="text-[14px] text-[#525866]">Last Updated: December 2026</p>
       </div>
 
       <div className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-6 text-[15px] text-[#272b33] leading-relaxed">
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">1. Information we collect &amp; zero game credentials</h2>
           <p>
-            PUBGFrames operates as an informational smartphone gaming performance reference. We never ask for, access, store, or process your PUBG Mobile Player ID, account password, payment information, or third-party game logins.
+            PUBGFrames operates as an informational smartphone gaming performance reference across PUBG Mobile and 12 additional mobile games. We never ask for, access, store, or process any game Player ID, account password, payment information, or third-party game logins.
           </p>
           <p>
             When you use our benchmark submission or contact form, we store only the details you voluntarily provide (name, email address, device model, and message) solely to review your request and respond.

@@ -21,6 +21,15 @@ export const Navbar = () => {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
   const handleToggleSound = () => {
     const newState = soundEffects.toggleSound();
     setSoundActive(newState);
@@ -68,6 +77,7 @@ export const Navbar = () => {
                 key={link.href}
                 href={link.href}
                 onClick={() => soundEffects.playClick()}
+                aria-current={active ? 'page' : undefined}
                 className={`px-3.5 py-2 rounded-md text-base font-medium whitespace-nowrap transition-colors duration-150 ${
                   active
                     ? 'bg-[#e2e5ea] text-[#0b0c0e]'
@@ -124,6 +134,7 @@ export const Navbar = () => {
             }}
             className="p-2 rounded-md bg-[#e2e5ea] text-[#0b0c0e] cursor-pointer"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -161,7 +172,17 @@ export const Navbar = () => {
             }}
             className="block px-4 py-3 rounded-md text-base font-medium text-[#3d4350] hover:bg-[#eef0f3] hover:text-[#0b0c0e]"
           >
-            About & Methodology
+            About &amp; Methodology
+          </Link>
+          <Link
+            href="/contact"
+            onClick={() => {
+              soundEffects.playClick();
+              setMobileMenuOpen(false);
+            }}
+            className="block px-4 py-3 rounded-md text-base font-medium text-[#3d4350] hover:bg-[#eef0f3] hover:text-[#0b0c0e]"
+          >
+            Contact &amp; Submissions
           </Link>
         </div>
       )}

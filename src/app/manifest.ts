@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'PUBGFrames — Mobile Gaming FPS & Hardware Database',
     short_name: 'PUBGFrames',
     description:
-      'Look up PUBG Mobile FPS limits plus Call of Duty Mobile and Free Fire hardware-based FPS estimates across 2,380+ smartphones and tablets.',
+      'Look up Verified PUBG Mobile FPS profiles plus Hardware-Based FPS across Call of Duty Mobile, Free Fire, Mobile Legends, Wild Rift, Pokémon UNITE & 2,380+ phones.',
     start_url: '/',
     display: 'standalone',
     background_color: '#eef0f3',

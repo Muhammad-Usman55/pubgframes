@@ -9,7 +9,7 @@ import { DeviceInfo } from '@/types/device';
 import { scoreDeviceRelevance, prewarmDeviceSearchIndex } from '@/utils/fuzzySearch';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 import { trackSearchQuery } from '@/lib/analytics';
-import { Search, X } from 'lucide-react';
+import { Search, X, ChevronRight } from 'lucide-react';
 import { AdBanner } from '@/components/AdBanner';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
@@ -177,6 +177,11 @@ export default function DevicesCatalogPage() {
 
       {/* Header */}
       <div className="space-y-3">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-[#525866]">
+          <Link href="/" className="hover:text-[#0b0c0e]">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-[#0b0c0e] font-medium">Devices</span>
+        </nav>
         <h1 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
           Smartphone Gaming Performance Database
         </h1>

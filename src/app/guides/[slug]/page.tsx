@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { GUIDES_DATA, getGuideBySlug } from '@/data/guides';
 import { GAMES } from '@/lib/games';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
+import { AdBanner } from '@/components/AdBanner';
+import { getSiteUrl } from '@/lib/siteConfig';
 import { Clock, Calendar, ChevronRight, Check } from 'lucide-react';
 
 interface GuideArticleProps {
@@ -28,8 +30,13 @@ export async function generateMetadata({ params }: GuideArticleProps): Promise<M
     openGraph: {
       title: guide.title,
       description: guide.excerpt,
+      url: `/guides/${guide.slug}`,
       type: 'article',
       publishedTime: guide.publishedDate
+    },
+    twitter: {
+      title: `${guide.title} — PUBGFrames`,
+      description: guide.excerpt
     }
   };
 }
@@ -51,28 +58,46 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
           return GUIDES_DATA[idx];
         });
 
+  const siteUrl = getSiteUrl();
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: guide.title,
-    description: guide.excerpt,
-    datePublished: guide.publishedDate,
-    author: {
-      '@type': 'Person',
-      name: guide.author.name,
-      jobTitle: guide.author.role
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'PUBGFrames'
-    }
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Guides', item: `${siteUrl}/guides` },
+          { '@type': 'ListItem', position: 3, name: guide.title, item: `${siteUrl}/guides/${guide.slug}` }
+        ]
+      },
+      {
+        '@type': 'Article',
+        headline: guide.title,
+        description: guide.excerpt,
+        datePublished: guide.publishedDate,
+        author: {
+          '@type': 'Person',
+          name: guide.author.name,
+          jobTitle: guide.author.role
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'PUBGFrames',
+          logo: {
+            '@type': 'ImageObject',
+            url: `${siteUrl}/icon.svg`
+          }
+        },
+        mainEntityOfPage: `${siteUrl}/guides/${guide.slug}`
+      }
+    ]
   };
 
   return (
     <article className="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[14px] text-[#525866]">
@@ -150,6 +175,8 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
           </section>
         ))}
       </div>
+
+      <AdBanner format="in-feed" slot="pubgframes_guide_mid" />
 
       <div className="p-6 sm:p-8 rounded-lg bg-[#111317] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>

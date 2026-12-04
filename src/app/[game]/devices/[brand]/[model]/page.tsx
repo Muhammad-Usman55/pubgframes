@@ -77,7 +77,20 @@ export default async function DevicePage({ params }: Props) {
         '@type': 'Product',
         name: `${name} (${game.name})`,
         description: `${name} ${game.name} hardware specifications and FPS expectations powered by ${device.chipset}.`,
-        brand: { '@type': 'Brand', name: device.brand }
+        category: 'Smartphone',
+        brand: { '@type': 'Brand', name: device.brand },
+        review: {
+          '@type': 'Review',
+          reviewRating: {
+            '@type': 'Rating',
+            ratingValue: device.overallGamingRating.toString(),
+            bestRating: '10',
+            worstRating: '1'
+          },
+          author: { '@type': 'Organization', name: 'PUBGFrames' },
+          datePublished: device.benchmarkDate,
+          reviewBody: insights.summaryVerdict
+        }
       },
       {
         '@type': 'FAQPage',

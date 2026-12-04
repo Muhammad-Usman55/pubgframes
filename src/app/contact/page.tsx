@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import Link from 'next/link';
+import { CheckCircle2, ChevronRight } from 'lucide-react';
 import { soundEffects } from '@/utils/soundEffects';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
@@ -55,8 +56,13 @@ export default function ContactPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
       <div className="space-y-2">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-[#525866]">
+          <Link href="/" className="hover:text-[#0b0c0e]">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-[#0b0c0e] font-medium">Contact</span>
+        </nav>
         <h1 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
-          Contact & Benchmark Submissions
+          Contact &amp; Benchmark Submissions
         </h1>
         <p className="text-[16px] sm:text-[18px] text-[#525866] max-w-[54ch]">
           Notice an outdated FPS cap or want us to add a newly launched phone model? Send your device findings below.
@@ -88,8 +94,9 @@ export default function ContactPage() {
                 </div>
               )}
               <div>
-                <label className="block text-[#0b0c0e] font-medium mb-1.5 text-[14px]">Your name</label>
+                <label htmlFor="contact-name" className="block text-[#0b0c0e] font-medium mb-1.5 text-[14px]">Your name</label>
                 <input
+                  id="contact-name"
                   type="text"
                   required
                   placeholder="e.g. Usman Khan"
@@ -100,8 +107,9 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-[#0b0c0e] font-medium mb-1.5 text-[14px]">Email address</label>
+                <label htmlFor="contact-email" className="block text-[#0b0c0e] font-medium mb-1.5 text-[14px]">Email address</label>
                 <input
+                  id="contact-email"
                   type="email"
                   required
                   placeholder="name@example.com"
@@ -113,8 +121,9 @@ export default function ContactPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[#0b0c0e] font-medium mb-1.5 text-[14px]">Topic</label>
+                  <label htmlFor="contact-topic" className="block text-[#0b0c0e] font-medium mb-1.5 text-[14px]">Topic</label>
                   <select
+                    id="contact-topic"
                     value={formData.topic}
                     onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
                     className="w-full p-3 rounded-md bg-[#f6f7f9] border border-[#d6dbe3] text-[#0b0c0e] font-medium focus:outline-none focus:border-[#1f2de6]"
@@ -127,8 +136,9 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[#0b0c0e] font-medium mb-1.5 text-[14px]">Phone model (optional)</label>
+                  <label htmlFor="contact-device" className="block text-[#0b0c0e] font-medium mb-1.5 text-[14px]">Phone model (optional)</label>
                   <input
+                    id="contact-device"
                     type="text"
                     placeholder="e.g. Redmi Note 12 Pro"
                     value={formData.deviceModel}
@@ -139,11 +149,12 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-[#0b0c0e] font-medium mb-1.5 text-[14px]">Details</label>
+                <label htmlFor="contact-message" className="block text-[#0b0c0e] font-medium mb-1.5 text-[14px]">Details</label>
                 <textarea
+                  id="contact-message"
                   required
                   rows={4}
-                  placeholder="Share observed FPS mode, software version, and match behavior..."
+                  placeholder="Share game title, observed FPS preset, OS version, and match behavior..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full p-3 rounded-md bg-[#f6f7f9] border border-[#d6dbe3] text-[#0b0c0e] placeholder-[#6b7280] focus:outline-none focus:border-[#1f2de6] resize-none"

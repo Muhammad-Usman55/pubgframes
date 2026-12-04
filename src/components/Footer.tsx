@@ -63,7 +63,7 @@ export const Footer = () => {
               <li><Link href="/devices/samsung/galaxy-s24-ultra" className="hover:text-white transition-colors duration-150">Galaxy S24 Ultra</Link></li>
               <li><Link href="/devices/apple/iphone-16-pro-max" className="hover:text-white transition-colors duration-150">iPhone 16 Pro Max</Link></li>
               <li><Link href="/devices/poco/poco-x6-pro-5g" className="hover:text-white transition-colors duration-150">POCO X6 Pro 5G</Link></li>
-              <li><Link href="/devices/redmi/redmi-note-12" className="hover:text-white transition-colors duration-150">Redmi Note 12</Link></li>
+              <li><Link href="/devices/redmi/redmi-note-12-4g" className="hover:text-white transition-colors duration-150">Redmi Note 12</Link></li>
               <li><Link href="/devices/iqoo/iqoo-13-5g" className="hover:text-white transition-colors duration-150">iQOO 13 5G</Link></li>
             </ul>
           </div>
@@ -72,13 +72,14 @@ export const Footer = () => {
         {/* Independent Platform Notice */}
         <div className="p-5 rounded-lg bg-[#1a1d24] text-base text-[#c5cbd4] leading-relaxed">
           <p className="max-w-none">
-            <strong className="text-white font-medium">Independent Reference Notice:</strong> PUBGFrames is an independent performance reference site and is not affiliated with, endorsed by, or connected to Krafton, Inc., Tencent Games, or Level Infinite. PUBG Mobile is a trademark of Krafton, Inc. All device trademarks belong to their respective manufacturers.
+            <strong className="text-white font-medium">Independent Reference Notice:</strong> PUBGFrames is an independent mobile gaming performance reference covering PUBG Mobile, Call of Duty Mobile, Free Fire, Mobile Legends, Wild Rift, Pokémon UNITE, Genshin Impact, and more. Not affiliated with or endorsed by Krafton, Tencent, Activision, Garena, Moonton, Riot Games, HoYoverse, Epic Games, or The Pokémon Company. All device trademarks belong to their respective manufacturers.
           </p>
         </div>
 
         {/* Bottom row */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#c5cbd4]">
           <div className="flex flex-wrap items-center gap-5">
+            <Link href="/about" className="hover:text-white transition-colors duration-150">About</Link>
             <Link href="/devices" className="hover:text-white transition-colors duration-150">Database</Link>
             <Link href="/compare" className="hover:text-white transition-colors duration-150">Compare</Link>
             <Link href="/guides" className="hover:text-white transition-colors duration-150">Performance Guides</Link>

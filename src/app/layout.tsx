@@ -5,6 +5,7 @@ import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { CookieConsentBanner } from '@/components/CookieConsentBanner';
 import { MotionObserver } from '@/components/MotionObserver';
 import { TelemetryTracker } from '@/components/TelemetryTracker';
 import { GoogleAnalyticsTracker } from '@/components/GoogleAnalyticsTracker';
@@ -32,11 +33,11 @@ const googleTagId = getGoogleTagId();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'PUBGFrames — Check Your Phone’s PUBG Frame Rate',
+    default: 'PUBGFrames — Mobile Game FPS Checker & Hardware Database',
     template: '%s | PUBGFrames'
   },
   description:
-    'Look up verified PUBG Mobile frame rates, graphics presets, thermal heat behavior, and gyroscope hardware ratings across 2,380+ smartphones and tablets.',
+    'Look up Verified PUBG Mobile FPS profiles plus Hardware-Based FPS across Call of Duty Mobile, Free Fire, Mobile Legends, Wild Rift, Pokémon UNITE & 2,380+ phones.',
   keywords: [
     'PUBG FPS Checker',
     'PUBG Mobile FPS Calculator',
@@ -66,23 +67,23 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName: 'PUBGFrames',
-    title: 'PUBGFrames — Check Your Phone’s PUBG Frame Rate',
+    title: 'PUBGFrames — Mobile Game FPS Checker & Hardware Database',
     description:
-      'Verified PUBG Mobile FPS limits, graphics modes, and thermal comparisons across 2,380+ phones and tablets.',
+      'Verified PUBG Mobile FPS profiles plus Hardware-Based FPS across 13 mobile games and 2,380+ phones and tablets.',
     images: [
       {
         url: '/hero-reference.jpg',
         width: 1200,
         height: 630,
-        alt: 'PUBGFrames PUBG Mobile FPS Estimator'
+        alt: 'PUBGFrames Mobile Gaming FPS Database'
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PUBGFrames — Check Your Phone’s PUBG Frame Rate',
+    title: 'PUBGFrames — Mobile Game FPS Checker & Hardware Database',
     description:
-      'Verified FPS limits, graphics modes, and thermal comparisons for PUBG Mobile.',
+      'Verified PUBG FPS profiles plus Hardware-Based FPS across 13 mobile games and 2,380+ devices.',
     images: ['/hero-reference.jpg']
   },
   icons: {
@@ -188,14 +189,13 @@ export default function RootLayout({
         {(googleTagId || gaMeasurementId) && (
           <>
             <script
-              async
-              src={`https://www.googletagmanager.com/gtm.js?id=${googleTagId || gaMeasurementId}`}
-            />
-            <script
               dangerouslySetInnerHTML={{
                 __html: [
                   'window.dataLayer = window.dataLayer || [];',
                   'function gtag(){dataLayer.push(arguments);}',
+                  googleTagId && googleTagId.startsWith('GTM-')
+                    ? "window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});"
+                    : '',
                   "gtag('js', new Date());",
                   gaMeasurementId
                     ? `gtag('config', '${gaMeasurementId}', { anonymize_ip: true });`
@@ -205,6 +205,18 @@ export default function RootLayout({
                   .join('\n')
               }}
             />
+            {googleTagId && (
+              <script
+                async
+                src={`https://www.googletagmanager.com/${googleTagId.startsWith('GTM-') ? 'gtm.js' : 'gtag/js'}?id=${googleTagId}`}
+              />
+            )}
+            {gaMeasurementId && gaMeasurementId !== googleTagId && (
+              <script
+                async
+                src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              />
+            )}
           </>
         )}
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -213,27 +225,17 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/favicon.ico" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
         />
         {adSenseClientId && (
-          <>
-            <script
-              async
-              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adSenseClientId}`}
-              crossOrigin="anonymous"
-            />
-            <script
-              async
-              custom-element="amp-auto-ads"
-              src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"
-            />
-          </>
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adSenseClientId}`}
+            crossOrigin="anonymous"
+          />
         )}
       </head>
       <body className="bg-[#eef0f3] text-[#0b0c0e] antialiased min-h-dvh flex flex-col font-sans selection:bg-[#1f2de6] selection:text-white">
-        {adSenseClientId && (
-          <amp-auto-ads type="adsense" data-ad-client={adSenseClientId}></amp-auto-ads>
-        )}
         <Suspense fallback={null}>
           <GoogleAnalyticsTracker
             gaId={gaMeasurementId}
@@ -246,6 +248,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <MobileBottomNav />
+        <CookieConsentBanner />
       </body>
     </html>
   );

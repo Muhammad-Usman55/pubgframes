@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DEVICES_DATA, getDevicesByBrand, getBrandDirectory } from '@/data/devices';
+import { getSiteUrl } from '@/lib/siteConfig';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 import { GameLinks } from '@/components/GameLinks';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
@@ -22,11 +23,23 @@ export async function generateMetadata({ params }: BrandPageProps): Promise<Meta
   const brandName = brandDevices.length > 0 ? brandDevices[0].brand : brand.toUpperCase();
   const canonicalSlug = brandDevices.length > 0 ? brandDevices[0].brandSlug : brand.toLowerCase();
 
+  const title = `Best ${brandName} Phones for PUBG Mobile (60, 90 & 120 FPS)`;
+  const description = `Complete list of ${brandName} smartphones tested for PUBG Mobile gaming performance. Check real-world FPS, thermal stability, and recommended graphics modes.`;
+
   return {
-    title: `Best ${brandName} Phones for PUBG Mobile (60, 90 & 120 FPS)`,
-    description: `Complete list of ${brandName} smartphones tested for PUBG Mobile gaming performance. Check real-world FPS, thermal stability, and recommended graphics modes.`,
+    title,
+    description,
     alternates: {
       canonical: `/devices/${canonicalSlug}`
+    },
+    openGraph: {
+      title,
+      description,
+      url: `/devices/${canonicalSlug}`
+    },
+    twitter: {
+      title,
+      description
     }
   };
 }
@@ -51,8 +64,33 @@ export default async function BrandCatalogPage({ params }: BrandPageProps) {
           return brandDirectory[idx];
         }).filter((entry) => entry.brandSlug !== canonicalBrandSlug);
 
+  const siteUrl = getSiteUrl();
+  const brandJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Devices', item: `${siteUrl}/devices` },
+          { '@type': 'ListItem', position: 3, name: brandName, item: `${siteUrl}/devices/${canonicalBrandSlug}` }
+        ]
+      },
+      {
+        '@type': 'CollectionPage',
+        name: `${brandName} Phones for PUBG Mobile`,
+        url: `${siteUrl}/devices/${canonicalBrandSlug}`,
+        description: `Complete catalog of ${devices.length} ${brandName} devices tested for PUBG Mobile frame rates and thermal performance.`
+      }
+    ]
+  };
+
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(brandJsonLd).replace(/</g, '\\u003c') }}
+      />
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[14px] text-[#525866]">
         <Link href="/" className="hover:text-[#0b0c0e]">Home</Link>
         <ChevronRight className="w-4 h-4" />

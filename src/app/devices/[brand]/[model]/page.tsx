@@ -42,6 +42,10 @@ export async function generateMetadata({ params }: DeviceDetailProps): Promise<M
       title: `${displayName} PUBG Mobile FPS Review`,
       description: `Verified ${device.maxSupportedFps} FPS benchmark, thermal throttling data, and competitive graphics modes for ${displayName}.`,
       url: `${siteUrl}/devices/${device.brandSlug}/${device.slug}`
+    },
+    twitter: {
+      title: `${displayName} PUBG Mobile ${fpsHeadline} & Performance Review`,
+      description: `Verified ${device.maxSupportedFps} FPS benchmark, thermal throttling data, and competitive graphics modes for ${displayName}.`
     }
   };
 }
@@ -108,7 +112,7 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
     <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Breadcrumbs */}

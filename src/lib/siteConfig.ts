@@ -6,11 +6,32 @@ function readConfigEnv(name: string): string {
 
 const DEFAULT_ADSENSE_CLIENT_ID = 'ca-pub-1672363375576063';
 
+const ADSENSE_SLOT_ENV_MAP: Record<string, string> = {
+  pubgframes_home_top: 'NEXT_PUBLIC_ADSENSE_SLOT_HOME_TOP',
+  pubgframes_home_mid: 'NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID',
+  pubgframes_compare_bottom: 'NEXT_PUBLIC_ADSENSE_SLOT_COMPARE',
+  pubgframes_devices_catalog: 'NEXT_PUBLIC_ADSENSE_SLOT_DEVICES',
+  pubgframes_guide_mid: 'NEXT_PUBLIC_ADSENSE_SLOT_GUIDE',
+  pubgframes_device_default: 'NEXT_PUBLIC_ADSENSE_SLOT_DEVICE'
+};
+
 export function getAdSenseClientId(): string | null {
   const rawAdSenseId =
     (process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '').trim().replace(/^['"]|['"]$/g, '') ||
     readConfigEnv('NEXT_PUBLIC_ADSENSE_CLIENT_ID');
   return /^ca-pub-\d{10,20}$/.test(rawAdSenseId) ? rawAdSenseId : DEFAULT_ADSENSE_CLIENT_ID;
+}
+
+/** Resolves a numeric AdSense unit slot from explicit numeric IDs or configured env vars. */
+export function resolveAdSenseSlot(slot?: string): string | null {
+  if (!slot) return null;
+  if (/^\d+$/.test(slot)) return slot;
+
+  const exactEnvKey = ADSENSE_SLOT_ENV_MAP[slot];
+  const candidate =
+    (exactEnvKey ? readConfigEnv(exactEnvKey) : '') ||
+    readConfigEnv(ADSENSE_SLOT_ENV_MAP.pubgframes_device_default);
+  return /^\d+$/.test(candidate) ? candidate : null;
 }
 
 const DEFAULT_GA_MEASUREMENT_ID = 'G-FEZB4X2HVC';

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { getAdSenseClientId } from '@/lib/siteConfig';
+import { getAdSenseClientId, resolveAdSenseSlot } from '@/lib/siteConfig';
 
 interface AdBannerProps {
   slot?: string;
@@ -21,7 +21,8 @@ export const AdBanner: React.FC<AdBannerProps> = ({
   className = ''
 }) => {
   const adsenseClientId = getAdSenseClientId();
-  const isProductionAd = Boolean(adsenseClientId && slot && /^\d+$/.test(slot));
+  const resolvedSlot = resolveAdSenseSlot(slot);
+  const isProductionAd = Boolean(adsenseClientId && resolvedSlot);
 
   useEffect(() => {
     if (isProductionAd && typeof window !== 'undefined') {
@@ -33,7 +34,7 @@ export const AdBanner: React.FC<AdBannerProps> = ({
     }
   }, [isProductionAd]);
 
-  if (!isProductionAd || !adsenseClientId) {
+  if (!isProductionAd || !adsenseClientId || !resolvedSlot) {
     return null;
   }
 
@@ -53,7 +54,7 @@ export const AdBanner: React.FC<AdBannerProps> = ({
         className="adsbygoogle"
         style={{ display: 'block', width: '100%' }}
         data-ad-client={adsenseClientId}
-        data-ad-slot={slot}
+        data-ad-slot={resolvedSlot}
         data-ad-format={format === 'rectangle' ? 'rectangle' : 'auto'}
         data-full-width-responsive="true"
       />

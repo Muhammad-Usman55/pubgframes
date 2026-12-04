@@ -8,7 +8,7 @@ import { formatDeviceName } from '@/utils/formatDeviceName';
 import { trackSearchQuery } from '@/lib/analytics';
 import { DeviceInfo, GraphicsTier } from '@/types/device';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, CartesianGrid } from 'recharts';
-import { ArrowLeftRight, Share2, Check, Search, Smartphone, X } from 'lucide-react';
+import { ArrowLeftRight, Share2, Check, Search, Smartphone, X, ChevronRight } from 'lucide-react';
 import { soundEffects } from '@/utils/soundEffects';
 import Link from 'next/link';
 import { AdBanner } from '@/components/AdBanner';
@@ -319,6 +319,11 @@ function CompareContent() {
         <CompareQuerySync onParamsLoaded={handleQuerySync} />
       </Suspense>
       <div className="space-y-3">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-[#525866]">
+          <Link href="/" className="hover:text-[#0b0c0e]">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-[#0b0c0e] font-medium">Compare Phones</span>
+        </nav>
         <h1 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
           Compare PUBG Mobile Gaming Performance
         </h1>
@@ -556,6 +561,30 @@ function CompareContent() {
       </div>
 
       <AdBanner format="leaderboard" slot="pubgframes_compare_bottom" />
+
+      <section className="rounded-lg bg-[#ffffff] border border-[#e2e5ea] p-6 sm:p-8 space-y-5">
+        <h2 className="text-xl font-semibold text-[#0b0c0e]">What matters most when comparing gaming phones</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-[15px] text-[#3d4350] leading-relaxed">
+          <div className="space-y-1.5">
+            <h3 className="font-semibold text-[#0b0c0e]">1. Sustained thermal stability</h3>
+            <p>
+              Peak AnTuTu scores show burst speed, while vapor chamber size and frame stability reveal whether 90 or 120 FPS holds after 25 minutes of combat.
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <h3 className="font-semibold text-[#0b0c0e]">2. Display Hz vs. FPS cap</h3>
+            <p>
+              A 120Hz or 144Hz screen still needs official whitelist support and GPU headroom in each title to render beyond 60 FPS smoothly.
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <h3 className="font-semibold text-[#0b0c0e]">3. Hardware gyroscope &amp; battery draw</h3>
+            <p>
+              Dedicated MEMS gyroscopes prevent recoil sweep lag, while hourly battery draw shows how long a charge lasts per ranked session.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <SiteQuickLinks excludePath="/compare" includePopularBrands includeInfoPages />
     </div>

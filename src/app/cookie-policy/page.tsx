@@ -1,13 +1,26 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
+const title = 'Cookie Policy — PUBGFrames';
+const description =
+  'Learn how PUBGFrames, Google Analytics 4, and Google AdSense partners use cookies and how to manage or opt out of cookie storage.';
+
 export const metadata: Metadata = {
-  title: 'Cookie Policy — PUBGFrames',
-  description:
-    'Learn how PUBGFrames, Google Analytics 4, and Google AdSense partners use cookies and how to manage or opt out of cookie storage.',
+  title,
+  description,
   alternates: {
     canonical: '/cookie-policy'
+  },
+  openGraph: {
+    title,
+    description,
+    url: '/cookie-policy'
+  },
+  twitter: {
+    title,
+    description
   }
 };
 
@@ -15,10 +28,15 @@ export default function CookiePolicyPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
       <div className="space-y-2">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-[#525866]">
+          <Link href="/" className="hover:text-[#0b0c0e]">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-[#0b0c0e] font-medium">Cookie Policy</span>
+        </nav>
         <h1 className="text-[32px] sm:text-[42px] font-semibold tracking-[-0.025em] text-[#0b0c0e]">
           Cookie Policy
         </h1>
-        <p className="text-[14px] text-[#525866]">Last Updated: November 2026</p>
+        <p className="text-[14px] text-[#525866]">Last Updated: December 2026</p>
       </div>
 
       <div className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-6 text-[15px] text-[#272b33] leading-relaxed">
