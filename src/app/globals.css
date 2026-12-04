@@ -114,17 +114,6 @@ p {
   animation: line-rise 260ms var(--ease-expo) both;
 }
 
-.js .reveal-on-scroll {
-  transform: translate3d(0, 10px, 0);
-  transition: transform 280ms var(--ease-out);
-  will-change: transform;
-}
-
-.js .reveal-on-scroll.is-visible {
-  transform: translate3d(0, 0, 0);
-  will-change: auto;
-}
-
 .device-card-perf {
   content-visibility: auto;
   contain-intrinsic-size: auto 220px;
@@ -137,10 +126,8 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-hero-line,
-  .js .reveal-on-scroll {
+  .animate-hero-line {
     animation: none;
-    transition: none;
     transform: none;
   }
 }
