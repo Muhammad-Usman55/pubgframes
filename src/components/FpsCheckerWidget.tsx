@@ -23,14 +23,23 @@ const QUICK_PICK_SLUGS = [
   'infinix-gt-20-pro'
 ];
 
-export const FpsCheckerWidget = ({ initialGame = 'pubg-mobile', initialDevice, embedded = false }: {
+export const FpsCheckerWidget = ({
+  initialGame = 'pubg-mobile',
+  initialDevice,
+  embedded = false,
+  initialVisibleGames
+}: {
   initialGame?: GameSlug;
   initialDevice?: DeviceInfo;
   embedded?: boolean;
+  initialVisibleGames?: number;
 }) => {
   const [selectedGame, setSelectedGame] = useState<GameSlug>(initialGame);
   const game = getGame(selectedGame)!;
   const isPubg = selectedGame === 'pubg-mobile';
+  const [showAllGames, setShowAllGames] = useState(
+    !(typeof initialVisibleGames === 'number' && initialVisibleGames > 0 && initialVisibleGames < GAMES.length)
+  );
   const [selectedDevice, setSelectedDevice] = useState<DeviceInfo | null>(initialDevice || null);
   const selectedGraphics: GraphicsTier = 'Smooth';
   const [searchQuery, setSearchQuery] = useState('');
@@ -214,7 +223,15 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
               Select game ({GAMES.length} games)
             </legend>
             <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 pb-1 sm:pb-0 no-scrollbar w-full sm:w-auto">
-              {GAMES.map((option) => (
+              {(showAllGames || !initialVisibleGames
+                ? GAMES
+                : (() => {
+                    const base = GAMES.slice(0, initialVisibleGames);
+                    return base.some((item) => item.slug === selectedGame)
+                      ? base
+                      : [...base, game];
+                  })()
+              ).map((option) => (
                 <button
                   key={option.slug}
                   type="button"
@@ -229,6 +246,19 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                   {option.name}
                 </button>
               ))}
+              {typeof initialVisibleGames === 'number' && initialVisibleGames > 0 && initialVisibleGames < GAMES.length && (
+                <button
+                  type="button"
+                  aria-expanded={showAllGames}
+                  onClick={() => {
+                    soundEffects.playClick();
+                    setShowAllGames((prev) => !prev);
+                  }}
+                  className="rounded-md border border-[#d6dbe3] bg-white hover:bg-[#eef0f3] px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 text-sm font-semibold text-[#1f2de6] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  {showAllGames ? '− Less' : `+ More (${GAMES.length - initialVisibleGames})`}
+                </button>
+              )}
             </div>
           </div>
 

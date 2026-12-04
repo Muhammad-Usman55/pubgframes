@@ -7,7 +7,7 @@ import { StatsTrustBar } from '@/components/StatsTrustBar';
 import { UserReviews } from '@/components/UserReviews';
 import { CtaBanner } from '@/components/CtaBanner';
 import { AdBanner } from '@/components/AdBanner';
-import { GameDirectory } from '@/components/GameLinks';
+import { GameDirectory } from '@/components/GameDirectory';
 
 export const metadata: Metadata = {
   title: 'PUBG, COD Mobile, Free Fire, Mobile Legends & Mobile Game FPS Checker',
@@ -32,10 +32,10 @@ export default function HomePage() {
     <div className="space-y-4">
       {/* Hero with clear value & immediate path */}
       <Hero />
-      <GameDirectory />
+      <GameDirectory initialLimit={3} />
 
       {/* Main Working Product Fragment right up front */}
-      <FpsCheckerWidget />
+      <FpsCheckerWidget initialVisibleGames={3} />
 
       {/* Top Advertisement Slot */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pb-8 sm:pb-4">

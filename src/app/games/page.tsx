@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { DEVICES_DATA, getBrandDirectory } from '@/data/devices';
 import { GAMES } from '@/lib/games';
 import { getSiteUrl } from '@/lib/siteConfig';
-import { GameDirectory } from '@/components/GameLinks';
+import { GameDirectory } from '@/components/GameDirectory';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { ChevronRight } from 'lucide-react';
 
