@@ -70,54 +70,86 @@ export default async function BrandPage({ params }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 space-y-6">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 sm:py-12 space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-[#525866]">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[14px] text-[#525866]">
         <Link href="/" className="hover:text-[#0b0c0e]">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-4 h-4" />
         <Link href={`/${game.slug}`} className="hover:text-[#0b0c0e]">{game.name}</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-4 h-4" />
         <Link href={`/${game.slug}/devices`} className="hover:text-[#0b0c0e]">Devices</Link>
-        <ChevronRight className="w-3.5 h-3.5" />
+        <ChevronRight className="w-4 h-4" />
         <span className="text-[#0b0c0e] font-medium">{brand.brand}</span>
       </nav>
 
       <GameLinks current={game.slug} />
 
-      <div className="space-y-2">
-        <Link className="text-sm font-medium text-[#1f2de6] underline" href={`/${game.slug}/devices`}>
-          ← All brands
-        </Link>
-        <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] text-[#0b0c0e]">
+      <div className="p-6 sm:p-10 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[14px] font-medium text-[#1f2de6] tabular-nums">
+            {devices.length} catalog devices
+          </p>
+          <Link className="text-[14px] font-medium text-[#1f2de6] hover:underline" href={`/${game.slug}/devices`}>
+            ← All {brandDirectory.length} brands
+          </Link>
+        </div>
+        <h1 className="text-[32px] sm:text-[44px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
           {brand.brand} {game.name} FPS
         </h1>
-        <p className="text-[#525866]">
-          {devices.length} devices &middot; {game.presets[0]} graphics &middot; {game.modes[0]}
-          {game.slug !== 'pubg-mobile' ? ' · Hardware estimates, not measured benchmarks' : ''}
+        <p className="text-[16px] text-[#525866] max-w-[58ch] leading-relaxed">
+          Dedicated {game.name} device pages for {devices.length} {brand.brand} models ({game.presets[0]} graphics, {game.modes[0]}){game.slug !== 'pubg-mobile' ? ' — hardware-based estimates, not measured benchmarks.' : '.'}
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {devices.map((device) => {
           const result = getGamePerformance(device, game.slug, game.presets[0], game.modes[0]);
+          const deviceUrl = gameDeviceUrl(game.slug, device);
           return (
-            <Link
-              prefetch={false}
-              className="rounded-lg border border-[#e2e5ea] bg-white p-5 space-y-2 hover:border-[#1f2de6] transition-colors"
+            <div
               key={device.slug}
-              href={gameDeviceUrl(game.slug, device)}
+              className="device-card-perf p-5 rounded-lg bg-[#ffffff] border border-[#e2e5ea] hover:border-[#c5cbd4] transition-colors duration-150 flex flex-col justify-between space-y-4"
             >
-              <h2 className="font-semibold text-[#0b0c0e]">{formatDeviceName(device.brand, device.model)}</h2>
-              <p className="text-sm text-[#525866] truncate">{device.chipset}</p>
-              <p className="font-semibold text-[#1f2de6] tabular-nums">
-                {result.fps === null ? 'Estimate unavailable' : `${result.fps} FPS`}{' '}
-                <span className="text-xs">· {result.confidence}</span>
-              </p>
-            </Link>
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[13px] font-medium text-[#525866]">{device.brand}</span>
+                  <span className="px-2.5 py-0.5 rounded text-[13px] font-semibold tabular-nums bg-[#e0e7ff] text-[#1f2de6]">
+                    {result.fps === null ? 'Estimate N/A' : `${result.fps} FPS`} · {result.confidence}
+                  </span>
+                </div>
+
+                <div>
+                  <h2 className="text-lg font-semibold text-[#0b0c0e] leading-snug">
+                    <Link prefetch={false} href={deviceUrl} className="hover:text-[#1f2de6]">
+                      {formatDeviceName(device.brand, device.model)}
+                    </Link>
+                  </h2>
+                  <p className="text-[14px] text-[#525866] mt-0.5 truncate">{device.chipset}</p>
+                </div>
+
+                <div className="text-[14px] text-[#525866] space-y-1 pt-2 tabular-nums">
+                  <div>Display: {device.displayRefreshRate} Hz &middot; {device.ramOptions.join(' / ')}</div>
+                  <div className="truncate">Cooling: {device.coolingSystem}</div>
+                </div>
+              </div>
+
+              <div className="pt-3 flex items-center justify-between text-[14px]">
+                <Link
+                  href={`/compare?phone1=${device.id}`}
+                  rel="nofollow"
+                  className="text-[#525866] hover:text-[#0b0c0e] font-medium"
+                >
+                  Compare
+                </Link>
+                <Link prefetch={false} href={deviceUrl} className="text-[#1f2de6] font-medium hover:underline">
+                  View {game.shortName} page →
+                </Link>
+              </div>
+            </div>
           );
         })}
       </div>
@@ -125,10 +157,10 @@ export default async function BrandPage({ params }: Props) {
       <GameMethodology game={game.slug} />
 
       {otherBrands.length > 0 && (
-        <section className="p-6 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-4">
+        <section className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-lg font-semibold text-[#0b0c0e]">Explore Other {game.shortName} Brands</h2>
-            <Link href={`/${game.slug}/devices`} className="text-sm font-medium text-[#1f2de6] hover:underline">
+            <Link href={`/${game.slug}/devices`} className="text-[14px] font-medium text-[#1f2de6] hover:underline">
               All {brandDirectory.length} brands
             </Link>
           </div>
@@ -138,7 +170,7 @@ export default async function BrandPage({ params }: Props) {
                 key={entry.brandSlug}
                 prefetch={false}
                 href={`/${game.slug}/devices/${entry.brandSlug}`}
-                className="px-3 py-1.5 rounded-md bg-[#f6f7f9] hover:bg-[#eef0f3] border border-[#e2e5ea] text-sm font-medium text-[#0b0c0e]"
+                className="px-3 py-1.5 rounded-md bg-[#f6f7f9] hover:bg-[#eef0f3] border border-[#e2e5ea] text-[14px] font-medium text-[#0b0c0e]"
               >
                 {entry.brand} <span className="text-[#525866] tabular-nums">({entry.count})</span>
               </Link>

@@ -182,6 +182,27 @@ export default function DevicesCatalogPage() {
           Search across {DEVICES_DATA.length.toLocaleString()} smartphones and tablets for tested PUBG Mobile frame caps, chipset details, and thermal behavior.
         </p>
         <div className="flex flex-wrap items-center gap-2 pt-1">
+          <span className="text-xs font-semibold uppercase tracking-wide text-[#525866] mr-1">Game catalogs:</span>
+          <Link
+            href="/pubg-mobile/devices"
+            className="px-2.5 py-1 rounded bg-[#1f2de6] text-white text-xs font-medium"
+          >
+            PUBG Mobile
+          </Link>
+          <Link
+            href="/call-of-duty-mobile/devices"
+            className="px-2.5 py-1 rounded bg-[#ffffff] border border-[#e2e5ea] hover:border-[#1f2de6] text-xs font-medium text-[#0b0c0e]"
+          >
+            Call of Duty Mobile
+          </Link>
+          <Link
+            href="/free-fire/devices"
+            className="px-2.5 py-1 rounded bg-[#ffffff] border border-[#e2e5ea] hover:border-[#1f2de6] text-xs font-medium text-[#0b0c0e]"
+          >
+            Free Fire
+          </Link>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
           <span className="text-xs font-semibold uppercase tracking-wide text-[#525866] mr-1">Popular hubs:</span>
           {popularBrandEntries.map((entry) => (
             <Link

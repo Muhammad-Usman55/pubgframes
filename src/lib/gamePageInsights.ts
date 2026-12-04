@@ -1,4 +1,5 @@
 import type { DeviceInfo } from '@/types/device';
+import type { RecommendedSettingItem } from './devicePageInsights';
 import { getGame, type GameSlug } from './games';
 import { getGamePerformance } from './gamePerformance';
 import { formatDeviceName } from '@/utils/formatDeviceName';
@@ -10,6 +11,9 @@ export interface GameDeviceFaqItem {
 
 export interface GameDeviceInsights {
   displayName: string;
+  headlineBadge: string;
+  summaryVerdict: string;
+  recommendedSettings: RecommendedSettingItem[];
   analysisParagraphs: string[];
   faqs: GameDeviceFaqItem[];
   sameBrandPeers: DeviceInfo[];
@@ -95,7 +99,54 @@ export function buildGameDeviceInsights(
       }
     ];
 
-    return { displayName, analysisParagraphs, faqs, sameBrandPeers, similarTierPeers };
+    const isHardwareGyro = device.gyroscope.toLowerCase().includes('hardware');
+    const headlineBadge = mpLow.fps === null ? 'Estimate N/A' : `${mpLow.fps} FPS Est.`;
+    const summaryVerdict =
+      mpLow.fps === null
+        ? `${displayName} does not list enough AnTuTu or RAM metadata for a reliable Call of Duty Mobile hardware estimate.`
+        : `Estimated around ${mpLow.fps} FPS in Multiplayer and ${brLow.fps ?? mpLow.fps} FPS in Battle Royale on Low graphics (${device.displayRefreshRate}Hz ${device.screenSize}).`;
+    const recommendedSettings: RecommendedSettingItem[] =
+      mpLow.fps === null
+        ? [
+            {
+              label: 'Estimate Status',
+              value: 'Unavailable',
+              detail: 'Missing AnTuTu or RAM specs in catalog for hardware modeling.'
+            }
+          ]
+        : [
+            {
+              label: 'Multiplayer Graphics & FPS',
+              value: `Low · ${mpLow.fps >= 90 ? 'Ultra / Max' : mpLow.fps >= 55 ? 'Max (60 FPS)' : 'High'}`,
+              detail: `Estimated ${mpLow.fps} FPS (${mpLow.min}–${mpLow.max} FPS range) for responsive ranked gunfights.`
+            },
+            {
+              label: 'Battle Royale Preset',
+              value: `Low · ${brLow.fps && brLow.fps >= 55 ? 'Max / Very High' : 'High'}`,
+              detail: `Estimated ${brLow.fps ?? mpLow.fps} FPS across 100-player BR map terrain.`
+            },
+            {
+              label: 'Depth of Field & Bloom',
+              value: 'Off',
+              detail: 'Reduces post-processing overhead and keeps distant enemy silhouettes clear.'
+            },
+            {
+              label: 'Gyroscope',
+              value: isHardwareGyro ? 'On (Hardware)' : 'Ads / Off',
+              detail: `${device.gyroscope} paired with ${device.coolingSystem}.`
+            }
+          ];
+
+    return {
+      displayName,
+      headlineBadge,
+      summaryVerdict,
+      recommendedSettings,
+      analysisParagraphs,
+      faqs,
+      sameBrandPeers,
+      similarTierPeers
+    };
   }
 
   if (gameSlug === 'free-fire') {
@@ -132,7 +183,53 @@ export function buildGameDeviceInsights(
       }
     ];
 
-    return { displayName, analysisParagraphs, faqs, sameBrandPeers, similarTierPeers };
+    const headlineBadge = smooth.fps === null ? 'Estimate N/A' : `${smooth.fps} FPS Est.`;
+    const summaryVerdict =
+      smooth.fps === null
+        ? `${displayName} lacks sufficient benchmark metadata for a standard Free Fire hardware estimate.`
+        : `Estimated around ${smooth.fps} FPS on Smooth graphics and ${ultra.fps ?? smooth.fps} FPS on Ultra in standard Free Fire.`;
+    const recommendedSettings: RecommendedSettingItem[] =
+      smooth.fps === null
+        ? [
+            {
+              label: 'Estimate Status',
+              value: 'Unavailable',
+              detail: 'Missing AnTuTu or RAM specs in catalog for hardware modeling.'
+            }
+          ]
+        : [
+            {
+              label: 'Graphics Quality',
+              value: smooth.fps >= 55 ? 'Smooth or Standard' : 'Smooth',
+              detail: `Smooth estimates ${smooth.fps} FPS (${smooth.min}–${smooth.max} FPS) for fast touch response.`
+            },
+            {
+              label: 'High FPS Option',
+              value: smooth.fps >= 50 ? 'High' : 'Normal',
+              detail: 'Higher frame delivery reduces drag-shot motion blur on compatible clients.'
+            },
+            {
+              label: 'Shadow & Filter',
+              value: 'Shadow Off · Bright',
+              detail: 'Removes GPU shadow overhead while improving target visibility.'
+            },
+            {
+              label: 'Cooling & Battery',
+              value: `${device.batteryCapacity.toLocaleString()} mAh`,
+              detail: `${device.coolingSystem} with ${device.gyroscope}.`
+            }
+          ];
+
+    return {
+      displayName,
+      headlineBadge,
+      summaryVerdict,
+      recommendedSettings,
+      analysisParagraphs,
+      faqs,
+      sameBrandPeers,
+      similarTierPeers
+    };
   }
 
   // pubg-mobile game profile
@@ -176,5 +273,42 @@ export function buildGameDeviceInsights(
     }
   ];
 
-  return { displayName, analysisParagraphs, faqs, sameBrandPeers, similarTierPeers };
+  const headlineBadge = isUnsupported ? 'Unsupported' : `${device.maxSupportedFps} FPS Max`;
+  const summaryVerdict = device.verdict;
+  const recommendedSettings: RecommendedSettingItem[] = isUnsupported
+    ? [
+        {
+          label: 'Playability Status',
+          value: 'Unsupported Hardware',
+          detail: 'Below PUBG Mobile 64-bit / RAM baseline for reliable classic matches.'
+        }
+      ]
+    : [
+        {
+          label: 'Graphics & Frame Rate',
+          value: `Smooth · ${device.maxSupportedFps} FPS`,
+          detail: `Averages ${smooth.fps} FPS (${smooth.min}–${smooth.max} FPS range).`
+        },
+        {
+          label: 'Style & Shadows',
+          value: 'Colorful · Shadows Off',
+          detail: 'Maximizes enemy silhouette separation across Erangel and Miramar.'
+        },
+        {
+          label: 'Gyroscope & Cooling',
+          value: device.gyroscope,
+          detail: `${device.coolingSystem} with ${device.batteryCapacity.toLocaleString()} mAh cell.`
+        }
+      ];
+
+  return {
+    displayName,
+    headlineBadge,
+    summaryVerdict,
+    recommendedSettings,
+    analysisParagraphs,
+    faqs,
+    sameBrandPeers,
+    similarTierPeers
+  };
 }
