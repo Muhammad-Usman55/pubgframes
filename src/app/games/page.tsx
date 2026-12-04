@@ -8,12 +8,12 @@ import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { ChevronRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'PUBG, COD Mobile, Free Fire, Blood Strike & 10 Mobile Game FPS Checkers',
-  description: `Compare FPS profiles and hardware-based performance estimates across 10 games including PUBG Mobile, Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite Mobile, Genshin Impact, and Honkai Star Rail across ${DEVICES_DATA.length.toLocaleString()} devices.`,
+  title: 'PUBG, COD Mobile, Mobile Legends, Wild Rift & 13 Mobile Game FPS Checkers',
+  description: `Compare Verified PUBG FPS profiles and Hardware-Based FPS across ${GAMES.length} games including PUBG Mobile, Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite Mobile, Genshin Impact, Honkai Star Rail, Mobile Legends: Bang Bang, League of Legends: Wild Rift, and Pokémon UNITE across ${DEVICES_DATA.length.toLocaleString()} devices.`,
   alternates: { canonical: '/games' },
   openGraph: {
-    title: '10 Mobile Game FPS Checkers — PUBGFrames',
-    description: `Dedicated frame rate tools and ${DEVICES_DATA.length.toLocaleString()}+ device pages across PUBG, COD Mobile, Free Fire, Blood Strike, Arena Breakout, Fortnite, Genshin Impact & Star Rail.`,
+    title: `${GAMES.length} Mobile Game FPS Checkers — PUBGFrames`,
+    description: `Dedicated frame rate tools and ${DEVICES_DATA.length.toLocaleString()}+ device pages across PUBG, COD Mobile, Free Fire, Blood Strike, Mobile Legends, Wild Rift, Pokémon UNITE, Fortnite & Genshin Impact.`,
     url: '/games'
   }
 };
@@ -35,7 +35,7 @@ export default function GamesPage() {
         '@type': 'CollectionPage',
         name: 'Mobile Game FPS Checkers',
         url: `${siteUrl}/games`,
-        description: `Shared ${DEVICES_DATA.length.toLocaleString()} device hardware database covering PUBG Mobile, Call of Duty Mobile, and Free Fire.`
+        description: `Shared ${DEVICES_DATA.length.toLocaleString()} device hardware database covering all ${GAMES.length} supported mobile games.`
       }
     ]
   };

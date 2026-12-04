@@ -10,17 +10,17 @@ import { AdBanner } from '@/components/AdBanner';
 import { GameDirectory } from '@/components/GameLinks';
 
 export const metadata: Metadata = {
-  title: 'PUBG, COD Mobile, Free Fire, Blood Strike & Mobile Game FPS Checker',
+  title: 'PUBG, COD Mobile, Free Fire, Mobile Legends & Mobile Game FPS Checker',
   description:
-    'Explore PUBG Mobile device profiles plus hardware-based FPS estimates for Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite Mobile, Genshin Impact & Honkai Star Rail.',
+    'Explore Verified PUBG Mobile FPS profiles plus Hardware-Based FPS for Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite Mobile, Genshin Impact, Honkai Star Rail, Mobile Legends: Bang Bang, League of Legends: Wild Rift & Pokémon UNITE.',
   openGraph: {
-    title: 'Mobile Game FPS Checkers across 10 Titles | PUBGFrames',
-    description: 'PUBG Mobile profiles plus COD Mobile, Free Fire, Blood Strike, Arena Breakout, Fortnite Mobile & Genshin Impact FPS estimates.',
+    title: 'Mobile Game FPS Checkers across 13 Titles | PUBGFrames',
+    description: 'Verified PUBG Mobile profiles plus COD Mobile, Free Fire, Blood Strike, Mobile Legends, Wild Rift, Pokémon UNITE & Genshin Impact Hardware-Based FPS.',
     url: '/'
   },
   twitter: {
-    title: 'Mobile Game FPS Checkers across 10 Titles | PUBGFrames',
-    description: 'PUBG Mobile profiles plus COD Mobile, Free Fire, Blood Strike, Arena Breakout, Fortnite Mobile & Genshin Impact FPS estimates.'
+    title: 'Mobile Game FPS Checkers across 13 Titles | PUBGFrames',
+    description: 'Verified PUBG Mobile profiles plus COD Mobile, Free Fire, Blood Strike, Mobile Legends, Wild Rift, Pokémon UNITE & Genshin Impact Hardware-Based FPS.'
   },
   alternates: {
     canonical: '/'

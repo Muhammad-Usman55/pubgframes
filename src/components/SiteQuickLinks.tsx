@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { GAMES } from '@/lib/games';
 
 interface QuickLinkItem {
   label: string;
@@ -7,17 +8,11 @@ interface QuickLinkItem {
 
 const CORE_LINKS: QuickLinkItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'All 10 Games', href: '/games' },
-  { label: 'FPS Checker', href: '/fps-checker' },
-  { label: 'COD Mobile FPS', href: '/call-of-duty-mobile/fps-checker' },
-  { label: 'Free Fire FPS', href: '/free-fire/fps-checker' },
-  { label: 'Blood Strike FPS', href: '/blood-strike/fps-checker' },
-  { label: 'Arena Breakout FPS', href: '/arena-breakout/fps-checker' },
-  { label: 'Standoff 2 FPS', href: '/standoff-2/fps-checker' },
-  { label: 'Critical Ops FPS', href: '/critical-ops/fps-checker' },
-  { label: 'Fortnite Mobile FPS', href: '/fortnite-mobile/fps-checker' },
-  { label: 'Genshin Impact FPS', href: '/genshin-impact/fps-checker' },
-  { label: 'Honkai Star Rail FPS', href: '/honkai-star-rail/fps-checker' },
+  { label: `All ${GAMES.length} Games`, href: '/games' },
+  ...GAMES.map((game) => ({
+    label: `${game.shortName} FPS`,
+    href: game.slug === 'pubg-mobile' ? '/fps-checker' : `/${game.slug}/fps-checker`
+  })),
   { label: 'All Devices', href: '/devices' },
   { label: 'Compare Phones', href: '/compare' },
   { label: 'Guides', href: '/guides' },

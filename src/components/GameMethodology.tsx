@@ -61,6 +61,24 @@ const GAME_SUPPORT_META: Record<Exclude<GameSlug, 'pubg-mobile'>, SupportMeta> =
       'This model applies a conservative 60 FPS mobile ceiling for Honkai Star Rail exploration and turn-based combat.',
     linkLabel: 'Official HoYoverse Honkai: Star Rail site',
     url: 'https://hsr.hoyoverse.com/'
+  },
+  'mobile-legends-bang-bang': {
+    ceilingSummary:
+      'This model scales up to 120 FPS for Mobile Legends: Bang Bang 5v5 Ranked play on supported high-refresh panels.',
+    linkLabel: 'Official Mobile Legends: Bang Bang site',
+    url: 'https://m.mobilelegends.com/'
+  },
+  'league-of-legends-wild-rift': {
+    ceilingSummary:
+      'This model scales up to 120 FPS for League of Legends: Wild Rift 5v5 Ranked play with elevated RAM sensitivity.',
+    linkLabel: 'Official League of Legends: Wild Rift site',
+    url: 'https://wildrift.leagueoflegends.com/'
+  },
+  'pokemon-unite': {
+    ceilingSummary:
+      'This model applies the 60 FPS mobile ceiling for Pokémon UNITE 5v5 Unite Battles regardless of higher display refresh rates.',
+    linkLabel: 'Official Pokémon UNITE site',
+    url: 'https://unite.pokemon.com/'
   }
 };
 

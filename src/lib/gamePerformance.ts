@@ -85,6 +85,28 @@ const GAME_MODEL_CONFIG: Record<Exclude<GameSlug, 'pubg-mobile'>, EstimatedGameM
     modeCeilings: { 'Exploration & Combat': 60 },
     heavyRamSensitive: true,
     caveat: 'Heavy post-processing and urban zones scale steeply above Medium quality; modeled conservatively up to 60 FPS.'
+  },
+  'mobile-legends-bang-bang': {
+    tierBaseFps: [26, 40, 58, 78, 102, 120],
+    qualityFactors: [1, 0.9, 0.78, 0.66],
+    modeFactors: { 'Ranked 5v5': 1 },
+    modeCeilings: { 'Ranked 5v5': 120 },
+    caveat: '5v5 teamfight particle bursts scale with Ultra graphics; 90/120Hz Refresh Rate options depend on official client whitelisting.'
+  },
+  'league-of-legends-wild-rift': {
+    tierBaseFps: [24, 36, 54, 74, 98, 120],
+    qualityFactors: [1, 0.88, 0.76, 0.62],
+    modeFactors: { '5v5 Ranked': 1 },
+    modeCeilings: { '5v5 Ranked': 120 },
+    heavyRamSensitive: true,
+    caveat: 'Post-processing, character inking, and 120 FPS modes increase sustained GPU and RAM pressure.'
+  },
+  'pokemon-unite': {
+    tierBaseFps: [22, 34, 46, 56, 60, 60],
+    qualityFactors: [1, 0.9, 0.78, 0.66],
+    modeFactors: { '5v5 Unite Battle': 1 },
+    modeCeilings: { '5v5 Unite Battle': 60 },
+    caveat: 'Mobile client frame rate tops out at 60 FPS (High Frame Rate) regardless of higher display refresh rates.'
   }
 };
 

@@ -121,6 +121,41 @@ const ESTIMATED_GAME_PROFILES: Record<Exclude<GameSlug, 'pubg-mobile' | 'call-of
     extraFaqQuestion: (name) => `Should you run 30 FPS or 60 FPS in Honkai Star Rail on ${name}?`,
     extraFaqAnswer: (name, _hz, cooling) =>
       `60 FPS feels fluid in menus and combat; if ${name} warms quickly under ${cooling}, dropping Shadows and Reflection Quality stabilizes thermals.`
+  },
+  'mobile-legends-bang-bang': {
+    workloadDescription: '5v5 Land of Dawn ranked lanes and heavy late-game teamfights in Mobile Legends: Bang Bang',
+    presetTip: 'Smooth or Medium graphics with Outline Off keep teamfight animations smooth at 90 or 120Hz Refresh Rate.',
+    targetFpsLabel: (fps) => (fps >= 110 ? 'Ultra (120 FPS)' : fps >= 80 ? 'Super (90 FPS)' : fps >= 55 ? 'High (60 FPS)' : 'Normal'),
+    secondarySettingLabel: 'Shadow & HD Mode',
+    secondarySettingValue: 'Shadows Off · HD Mode Off',
+    secondarySettingDetail: 'Reduces late-game Lord fight frame drops and prevents thermal throttling on longer ranked streaks.',
+    extraFaqQuestion: (name) => `Can ${name} run Ultra 120 FPS Refresh Rate in Mobile Legends?`,
+    extraFaqAnswer: (name, displayHz) =>
+      displayHz >= 90
+        ? `${name} includes a ${displayHz}Hz display; reaching Super (90 FPS) or Ultra (120 FPS) Refresh Rate depends on both GPU headroom and Moonton device whitelisting.`
+        : `${name} uses a ${displayHz}Hz display, capping visible frame presentation at ${displayHz} FPS.`
+  },
+  'league-of-legends-wild-rift': {
+    workloadDescription: '5v5 Summoners Rift matches, Baron fights, and skillshot combos in League of Legends: Wild Rift',
+    presetTip: 'Low or Medium Graphics with Post-Processing Off minimizes shader hitches when ten champions cast ultimates together.',
+    targetFpsLabel: (fps) => (fps >= 110 ? '120 FPS' : fps >= 80 ? '90 FPS' : fps >= 55 ? '60 FPS' : '30 FPS'),
+    secondarySettingLabel: 'Post-Processing & Resolution',
+    secondarySettingValue: 'Post-Proc Off · Medium Res',
+    secondarySettingDetail: 'Lowers fill-rate load during Baron and Elder Dragon skirmishes while preserving crisp spell indicators.',
+    extraFaqQuestion: (name) => `Does ${name} support 90 FPS or 120 FPS in Wild Rift?`,
+    extraFaqAnswer: (name, displayHz, cooling) =>
+      `Supporting 90 or 120 FPS in Wild Rift requires a high-refresh screen (${displayHz}Hz on ${name}), Riot client unlocking, and sustained cooling (${cooling}).`
+  },
+  'pokemon-unite': {
+    workloadDescription: '5v5 Aeos arena battles and final-stretch teamfights in Pokémon UNITE',
+    presetTip: 'Low or Medium Graphics Quality helps prevent Unity particle stutters during crowded scoring pushes.',
+    targetFpsLabel: (fps) => (fps >= 50 ? 'High (60 FPS)' : 'Medium / Low'),
+    secondarySettingLabel: 'Frame Rate & Effects',
+    secondarySettingValue: 'Frame Rate High · Low Effects',
+    secondarySettingDetail: 'Locks smooth 60 FPS animation responsiveness even when Unite Moves overlap in final-minute teamfights.',
+    extraFaqQuestion: (name) => `Is Pokémon UNITE capped at 60 FPS on ${name}?`,
+    extraFaqAnswer: (name, displayHz) =>
+      `Yes, the mobile version of Pokémon UNITE tops out at its High (60 FPS) Frame Rate setting, even on ${displayHz}Hz screens like ${name}.`
   }
 };
 
@@ -292,7 +327,7 @@ export function buildGameDeviceInsights(
     return { displayName, headlineBadge, summaryVerdict, recommendedSettings, analysisParagraphs, faqs, sameBrandPeers, similarTierPeers };
   }
 
-  // Uniform estimated games handler (Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite, Genshin, Honkai Star Rail)
+  // Uniform Hardware-Based games handler across all non-PUBG, non-COD titles
   const profile = ESTIMATED_GAME_PROFILES[gameSlug];
   const lowPreset = game.presets[0];
   const highPreset = game.presets[game.presets.length - 1];

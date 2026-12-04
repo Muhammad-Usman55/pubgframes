@@ -48,7 +48,10 @@ export const metadata: Metadata = {
     'Genshin Impact Mobile FPS',
     'Honkai Star Rail Mobile FPS',
     'Standoff 2 120 FPS Phones',
-    'Critical Ops FPS Checker'
+    'Critical Ops FPS Checker',
+    'Mobile Legends Bang Bang FPS',
+    'League of Legends Wild Rift 120 FPS',
+    'Pokemon UNITE 60 FPS Checker'
   ],
   authors: [{ name: 'PUBGFrames Hardware Lab' }],
   creator: 'PUBGFrames',

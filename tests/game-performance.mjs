@@ -64,8 +64,19 @@ assert(getGamePerformance({ ...sample, ramOptions: ['512MB'] }, 'free-fire', 'Sm
 assert.throws(() => getGamePerformance(sample, 'free-fire', 'HDR'));
 assert.throws(() => getGamePerformance(sample, 'call-of-duty-mobile', 'Low', 'Classic'));
 
-assert.equal(GAMES.length, 10, 'Catalog supports all 10 games');
-for (const slug of ['blood-strike', 'arena-breakout', 'standoff-2', 'critical-ops', 'fortnite-mobile', 'genshin-impact', 'honkai-star-rail']) {
+assert.equal(GAMES.length, 13, 'Catalog supports all 13 games');
+for (const slug of [
+  'blood-strike',
+  'arena-breakout',
+  'standoff-2',
+  'critical-ops',
+  'fortnite-mobile',
+  'genshin-impact',
+  'honkai-star-rail',
+  'mobile-legends-bang-bang',
+  'league-of-legends-wild-rift',
+  'pokemon-unite'
+]) {
   const g = getGame(slug);
   assert(g, `Missing game ${slug}`);
   const est = getGamePerformance(sample, slug, g.presets[0], g.modes[0]);
@@ -79,5 +90,8 @@ for (const slug of ['blood-strike', 'arena-breakout', 'standoff-2', 'critical-op
 assert(getGamePerformance(sample, 'blood-strike', 'Low', 'Squad Fight').fps >= getGamePerformance(sample, 'blood-strike', 'Low', 'Battle Royale').fps);
 assert(getGamePerformance(sample, 'genshin-impact', 'Lowest', 'Open World').fps <= 60);
 assert(getGamePerformance(sample, 'honkai-star-rail', 'Very Low', 'Exploration & Combat').fps <= 60);
+assert(getGamePerformance(sample, 'mobile-legends-bang-bang', 'Smooth', 'Ranked 5v5').fps >= 90);
+assert(getGamePerformance(sample, 'league-of-legends-wild-rift', 'Low', '5v5 Ranked').fps >= 90);
+assert(getGamePerformance(sample, 'pokemon-unite', 'Lowest', '5v5 Unite Battle').fps <= 60);
 
 console.log(`PASS: ${DEVICES_DATA.length} devices × ${GAMES.length} games; ${checked} preset/mode combinations, ${estimated} new-game estimates, ${urls.length} unique sitemap URLs.`);

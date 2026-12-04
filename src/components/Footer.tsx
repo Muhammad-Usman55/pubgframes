@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { GAMES } from '@/lib/games';
 
 export const Footer = () => {
   return (
@@ -26,13 +27,16 @@ export const Footer = () => {
           <div className="col-span-1 lg:col-span-2 space-y-2.5 sm:space-y-3">
             <h4 className="text-sm sm:text-base font-semibold text-white">Tools</h4>
             <ul className="space-y-2 text-sm sm:text-base text-[#c5cbd4]">
-              <li><Link href="/games" className="hover:text-white">All 10 Games</Link></li>
+              <li><Link href="/games" className="hover:text-white">All {GAMES.length} Games</Link></li>
               <li><Link href="/fps-checker" className="hover:text-white transition-colors duration-150">PUBG FPS Checker</Link></li>
               <li><Link href="/call-of-duty-mobile/fps-checker" className="hover:text-white">COD Mobile FPS</Link></li>
               <li><Link href="/free-fire/fps-checker" className="hover:text-white">Free Fire FPS</Link></li>
               <li><Link href="/blood-strike/fps-checker" className="hover:text-white">Blood Strike FPS</Link></li>
               <li><Link href="/arena-breakout/fps-checker" className="hover:text-white">Arena Breakout FPS</Link></li>
               <li><Link href="/genshin-impact/fps-checker" className="hover:text-white">Genshin Impact FPS</Link></li>
+              <li><Link href="/mobile-legends-bang-bang/fps-checker" className="hover:text-white">Mobile Legends FPS</Link></li>
+              <li><Link href="/league-of-legends-wild-rift/fps-checker" className="hover:text-white">Wild Rift FPS</Link></li>
+              <li><Link href="/pokemon-unite/fps-checker" className="hover:text-white">Pokémon UNITE FPS</Link></li>
               <li><Link href="/devices" className="hover:text-white transition-colors duration-150">All Devices</Link></li>
               <li><Link href="/compare" className="hover:text-white transition-colors duration-150">Compare Phones</Link></li>
               <li><Link href="/guides" className="hover:text-white transition-colors duration-150">Guides</Link></li>

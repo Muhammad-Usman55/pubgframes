@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GUIDES_DATA, getGuideBySlug } from '@/data/guides';
+import { GAMES } from '@/lib/games';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { Clock, Calendar, ChevronRight, Check } from 'lucide-react';
 
@@ -180,7 +181,7 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
             href="/games"
             className="px-4 py-3 rounded-md bg-[#1e222b] hover:bg-[#2a2f3b] text-white font-medium text-[15px]"
           >
-            All 10 Games
+            All {GAMES.length} Games
           </Link>
         </div>
       </div>

@@ -78,6 +78,30 @@ export const GAMES = [
     presets: ['Very Low', 'Low', 'Medium', 'High', 'Very High'],
     modes: ['Exploration & Combat'],
     description: 'Estimate Honkai Star Rail mobile frame stability across world exploration and turn-based combat.'
+  },
+  {
+    slug: 'mobile-legends-bang-bang',
+    name: 'Mobile Legends: Bang Bang',
+    shortName: 'Mobile Legends',
+    presets: ['Smooth', 'Medium', 'High', 'Ultra'],
+    modes: ['Ranked 5v5'],
+    description: 'Check Hardware-Based Mobile Legends: Bang Bang FPS across 60, 90, and 120 FPS MOBA presets.'
+  },
+  {
+    slug: 'league-of-legends-wild-rift',
+    name: 'League of Legends: Wild Rift',
+    shortName: 'Wild Rift',
+    presets: ['Low', 'Medium', 'High', 'Ultra'],
+    modes: ['5v5 Ranked'],
+    description: 'Check Hardware-Based League of Legends: Wild Rift FPS across 60, 90, and 120 FPS mobile matches.'
+  },
+  {
+    slug: 'pokemon-unite',
+    name: 'Pokémon UNITE',
+    shortName: 'Pokémon UNITE',
+    presets: ['Lowest', 'Low', 'Medium', 'High'],
+    modes: ['5v5 Unite Battle'],
+    description: 'Check Hardware-Based Pokémon UNITE FPS up to 60 FPS across 5v5 arena battles on all listed phones.'
   }
 ] as const;
 
