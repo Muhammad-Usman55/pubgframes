@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useRef, useEffect, useDeferredValue } from 'react';
 import Link from 'next/link';
-import { Smartphone, Search, ShieldCheck, AlertTriangle, Copy, Check, ArrowUpRight, Flame, X } from 'lucide-react';
+import { Smartphone, Search, ShieldCheck, AlertTriangle, Copy, Check, ArrowUpRight, Flame, X, Gamepad2, ChevronDown } from 'lucide-react';
 import { ALL_BRANDS, DEVICES_DATA, calculateFps, getThermalThrottledFps } from '@/data/devices';
 import { searchDevicesWithFuzzy, prewarmDeviceSearchIndex } from '@/utils/fuzzySearch';
 import { formatDeviceName } from '@/utils/formatDeviceName';
@@ -35,6 +35,8 @@ export const FpsCheckerWidget = ({ initialGame = 'pubg-mobile', initialDevice, e
   const selectedGraphics: GraphicsTier = 'Smooth';
   const [searchQuery, setSearchQuery] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [gameQuery, setGameQuery] = useState('');
+  const [isGameDropdownOpen, setIsGameDropdownOpen] = useState(false);
   const [selectedBrandFilter, setSelectedBrandFilter] = useState<string>('All');
   const [gamingMinutes, setGamingMinutes] = useState<number>(0);
   const [copied, setCopied] = useState(false);
@@ -42,6 +44,8 @@ export const FpsCheckerWidget = ({ initialGame = 'pubg-mobile', initialDevice, e
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const gameDropdownRef = useRef<HTMLDivElement>(null);
+  const gameSearchInputRef = useRef<HTMLInputElement>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -57,6 +61,9 @@ export const FpsCheckerWidget = ({ initialGame = 'pubg-mobile', initialDevice, e
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setIsDropdownOpen(false);
       }
+      if (gameDropdownRef.current && !gameDropdownRef.current.contains(e.target as Node)) {
+        setIsGameDropdownOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
@@ -66,6 +73,27 @@ export const FpsCheckerWidget = ({ initialGame = 'pubg-mobile', initialDevice, e
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     };
   }, []);
+
+  const filteredGames = useMemo(() => {
+    const clean = gameQuery.trim().toLowerCase();
+    if (!clean) return GAMES;
+    return GAMES.filter(
+      (item) =>
+        item.name.toLowerCase().includes(clean) ||
+        item.shortName.toLowerCase().includes(clean) ||
+        item.slug.toLowerCase().includes(clean)
+    );
+  }, [gameQuery]);
+
+  const handleSelectGame = (slug: GameSlug) => {
+    soundEffects.playClick();
+    setSelectedGame(slug);
+    setGamingMinutes(0);
+    setCopied(false);
+    setIsGameDropdownOpen(false);
+    setGameQuery('');
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+  };
 
   const filteredDevices = useMemo(() => {
     if (!isDropdownOpen) return [];
@@ -180,22 +208,154 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
           </div>
         </div>
 
-        <fieldset className="space-y-2">
-          <legend className="text-sm font-semibold text-[#0b0c0e] mb-2">Select game</legend>
-          <div className="flex flex-wrap gap-2">
-            {GAMES.map((option) => (
-              <button key={option.slug} type="button" aria-pressed={selectedGame === option.slug}
-                onClick={() => {
-                  soundEffects.playClick();
-                  setSelectedGame(option.slug);
-                  setGamingMinutes(0);
-                  setCopied(false);
-                  if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+        <fieldset className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <legend className="text-sm font-semibold text-[#0b0c0e]">
+              Select game ({GAMES.length} games)
+            </legend>
+            <div className="flex flex-wrap gap-1.5">
+              {GAMES.map((option) => (
+                <button
+                  key={option.slug}
+                  type="button"
+                  aria-pressed={selectedGame === option.slug}
+                  onClick={() => handleSelectGame(option.slug)}
+                  className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                    selectedGame === option.slug
+                      ? 'bg-[#1f2de6] text-white'
+                      : 'bg-[#eef0f3] text-[#0b0c0e] hover:bg-[#e2e5ea]'
+                  }`}
+                >
+                  {option.name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative" ref={gameDropdownRef}>
+            <div className="relative">
+              <Search className="w-4 h-4 text-[#3d4350] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                ref={gameSearchInputRef}
+                id="fps-game-search"
+                type="text"
+                placeholder={`Select or search game (currently: ${game.name})...`}
+                value={gameQuery}
+                onFocus={() => setIsGameDropdownOpen(true)}
+                onClick={() => setIsGameDropdownOpen(true)}
+                onChange={(e) => {
+                  setGameQuery(e.target.value);
+                  setIsGameDropdownOpen(true);
                 }}
-                className={`rounded-md px-4 py-3 text-sm sm:text-base font-semibold transition-colors cursor-pointer ${selectedGame === option.slug ? 'bg-[#1f2de6] text-white' : 'bg-[#eef0f3] text-[#0b0c0e] hover:bg-[#e2e5ea]'}`}>
-                {option.name}
-              </button>
-            ))}
+                aria-label="Search or select game"
+                className="w-full pl-10 pr-24 py-3 text-base rounded-md bg-[#eef0f3] text-[#0b0c0e] placeholder-[#3d4350] focus:outline-none focus:ring-2 focus:ring-[#1f2de6]"
+                autoComplete="off"
+              />
+              <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                {gameQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGameQuery('');
+                      gameSearchInputRef.current?.focus();
+                    }}
+                    aria-label="Clear game search"
+                    className="text-[#3d4350] hover:text-[#0b0c0e] p-1 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEffects.playClick();
+                    setIsGameDropdownOpen((prev) => !prev);
+                    if (!isGameDropdownOpen) gameSearchInputRef.current?.focus();
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#ffffff] text-xs font-medium text-[#1f2de6] hover:bg-[#e2e5ea] cursor-pointer"
+                >
+                  <span>Options</span>
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isGameDropdownOpen ? 'rotate-180' : ''}`} />
+                </button>
+              </div>
+            </div>
+
+            {/* Selected Game Summary Box below search */}
+            <div
+              onClick={() => {
+                soundEffects.playClick();
+                setIsGameDropdownOpen((prev) => !prev);
+              }}
+              className="mt-2 w-full flex items-center justify-between gap-3 p-3.5 rounded-md bg-[#eef0f3] hover:bg-[#e2e5ea] transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-3 overflow-hidden">
+                <Gamepad2 className="w-5 h-5 shrink-0 text-[#1f2de6]" />
+                <div className="truncate">
+                  <div className="text-base font-semibold text-[#0b0c0e] truncate">{game.name}</div>
+                  <div className="text-sm text-[#3d4350] truncate">
+                    {game.presets.join(', ')} &middot; {game.modes.join(', ')}
+                  </div>
+                </div>
+              </div>
+              <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#ffffff] text-[#0b0c0e] shrink-0">
+                {game.slug === 'pubg-mobile' ? 'Verified Profiles' : 'Estimated FPS'}
+              </span>
+            </div>
+
+            {isGameDropdownOpen && (
+              <div className="absolute top-14 left-0 right-0 z-50 bg-[#ffffff] rounded-lg shadow-xl p-3 max-h-80 overflow-y-auto ring-1 ring-[#c5cbd4]">
+                <div className="flex items-center justify-between gap-2 pb-2 mb-2">
+                  <span className="text-sm font-medium text-[#3d4350]">
+                    {gameQuery.trim()
+                      ? `${filteredGames.length} matching game${filteredGames.length === 1 ? '' : 's'}`
+                      : `Choose a game (${GAMES.length} options)`}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setIsGameDropdownOpen(false)}
+                    className="text-sm font-medium text-[#0b0c0e] hover:text-[#1f2de6] px-2 py-0.5 rounded cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+
+                <div className="space-y-1">
+                  {filteredGames.map((option) => (
+                    <button
+                      key={`opt-${option.slug}`}
+                      type="button"
+                      onClick={() => handleSelectGame(option.slug)}
+                      className={`w-full flex items-center justify-between p-2.5 rounded-md text-left text-base transition-colors duration-150 cursor-pointer ${
+                        selectedGame === option.slug
+                          ? 'bg-[#1f2de6]/10 text-[#0b0c0e]'
+                          : 'hover:bg-[#eef0f3] text-[#0b0c0e]'
+                      }`}
+                    >
+                      <div className="truncate">
+                        <div className="font-medium text-[#0b0c0e] truncate">{option.name}</div>
+                        <div className="text-sm text-[#3d4350] truncate">
+                          {option.presets.join(', ')} &middot; {option.modes.join(', ')}
+                        </div>
+                      </div>
+                      <span
+                        className={`text-xs sm:text-sm font-semibold px-2 py-0.5 rounded ml-2 shrink-0 ${
+                          selectedGame === option.slug
+                            ? 'bg-[#1f2de6] text-white'
+                            : 'bg-[#e2e5ea] text-[#0b0c0e]'
+                        }`}
+                      >
+                        {option.slug === 'pubg-mobile' ? 'Verified' : 'Estimated'}
+                      </span>
+                    </button>
+                  ))}
+                  {filteredGames.length === 0 && (
+                    <div className="p-4 text-center text-sm text-[#3d4350]">
+                      No games matched &ldquo;{gameQuery}&rdquo;. Try PUBG Mobile, COD Mobile, or Free Fire.
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         </fieldset>
 
