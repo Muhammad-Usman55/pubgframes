@@ -74,7 +74,7 @@ for (const game of GAMES) {
     for (const mode of game.modes) {
       assert(html.includes(`${mode} graphics results`), `${game.slug} must display ${mode} results`);
     }
-    if (game.slug !== 'pubg-mobile') assert(html.includes('Estimated performance'));
+    if (game.slug !== 'pubg-mobile') assert(html.includes('Hardware-Based FPS'));
     assert(html.includes('FAQPage'), `${game.slug} device page must include FAQPage schema`);
   }
   await checkPage(gamePaths.at(-1).split('/').slice(0, -1).join('/'), 'devices');

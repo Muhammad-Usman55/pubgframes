@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GAMES, getGame, gameDeviceUrl } from '@/lib/games';
-import { getGamePerformance } from '@/lib/gamePerformance';
+import { formatGameConfidenceLabel, getGamePerformance } from '@/lib/gamePerformance';
 import { DEVICES_DATA, getBrandDirectory } from '@/data/devices';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 import { getSiteUrl } from '@/lib/siteConfig';
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
   const { game, brand } = resolve(p.game, p.brand);
   const title = `${brand.brand} ${game.name} FPS – All Devices`;
-  const description = `Browse ${brand.count} ${brand.brand} devices and their ${game.name} ${game.slug === 'pubg-mobile' ? 'FPS profiles' : 'hardware-based FPS estimates'}.`;
+  const description = `Browse ${brand.count} ${brand.brand} devices and their ${game.name} ${game.slug === 'pubg-mobile' ? 'Verified FPS profiles' : 'Hardware-Based FPS profiles'}.`;
   return {
     title,
     description,
@@ -123,7 +123,7 @@ export default async function BrandPage({ params }: Props) {
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[13px] font-medium text-[#525866]">{device.brand}</span>
                   <span className="px-2.5 py-0.5 rounded text-[13px] font-semibold tabular-nums bg-[#e0e7ff] text-[#1f2de6]">
-                    {result.fps === null ? 'Estimate N/A' : `${result.fps} FPS`} · {result.confidence}
+                    {result.fps === null ? 'Data N/A' : `${result.fps} FPS`} · {formatGameConfidenceLabel(result.confidence)}
                   </span>
                 </div>
 

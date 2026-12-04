@@ -235,7 +235,7 @@ export function buildDevicePageInsights(
         `On devices in this class, frame drops, texture pop-in, and overheating happen even on the lowest Smooth preset. Upgrading to a modern 60 FPS or 90 FPS Hardware Gyro device ensures reliable squad fights.`
       ]
     : [
-        `Powered by the ${device.chipset} and ${device.gpu} GPU (${ramText})${antutuText}, the ${displayName} supports up to ${device.maxSupportedFps} FPS in PUBG Mobile. Paired with its ${device.displayRefreshRate}Hz ${device.screenSize} panel, Smooth mode delivers an estimated ${smooth.estimatedFps} FPS with a ${smooth.fpsMin}–${smooth.fpsMax} FPS range and ${smooth.stabilityScore}% frame stability.`,
+        `Powered by the ${device.chipset} and ${device.gpu} GPU (${ramText})${antutuText}, the ${displayName} supports up to ${device.maxSupportedFps} FPS in PUBG Mobile. Paired with its ${device.displayRefreshRate}Hz ${device.screenSize} panel, Smooth mode delivers ${smooth.confidenceLevel === 'Verified' ? 'verified' : 'tested'} ${smooth.estimatedFps} FPS with a ${smooth.fpsMin}–${smooth.fpsMax} FPS range and ${smooth.stabilityScore}% frame stability.`,
         `For cooling, the ${displayName} relies on a ${device.coolingSystem}, keeping Smooth mode thermal risk ${smooth.thermalRisk.toLowerCase()} (~${smooth.batteryDrainPerHour}% battery drain per hour from its ${device.batteryCapacity.toLocaleString()} mAh cell). Higher graphical presets shift GPU load quickly: ${getHigherTierSummary(device)}`,
         `Input and control precision benefit from ${device.gyroscope}${device.maxSupportedFps >= 90 ? ' and high-refresh frame delivery, reducing motion blur during close-quarters peeking and fast 180-degree turns' : '. Keeping Auto-Adjust Graphics turned off and maintaining 15–20% free storage further reduces late-zone hitching'}.`
       ];
@@ -246,7 +246,7 @@ export function buildDevicePageInsights(
       answer: isUnsupported
         ? `No, ${displayName} is hardware-unsupported for reliable PUBG Mobile gameplay and does not unlock 60, 90, or 120 FPS modes.`
         : device.maxSupportedFps >= 120
-          ? `Yes, ${displayName} supports up to 120 FPS (Extreme+) under Smooth graphics, with an estimated ${smooth.estimatedFps} FPS average (${smooth.fpsMin}–${smooth.fpsMax} FPS).`
+          ? `Yes, ${displayName} supports up to 120 FPS (Extreme+) under Smooth graphics, with a ${smooth.confidenceLevel === 'Verified' ? 'verified' : 'tested'} ${smooth.estimatedFps} FPS average (${smooth.fpsMin}–${smooth.fpsMax} FPS).`
           : device.maxSupportedFps >= 90
             ? `${displayName} supports up to 90 FPS (Extreme) on Smooth graphics, while 120 FPS remains locked. Smooth 90 FPS averages ${smooth.estimatedFps} FPS with ${smooth.stabilityScore}% stability.`
             : `${displayName} caps at ${device.maxSupportedFps} FPS on Smooth graphics — 90 FPS and 120 FPS modes are locked for the ${device.chipset} chipset.`

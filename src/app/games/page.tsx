@@ -100,8 +100,8 @@ export default function GamesPage() {
                     <td className="py-4 px-4 text-[#3d4350]">{game.modes.join(', ')}</td>
                     <td className="py-4 px-4 text-[#3d4350]">
                       {game.slug === 'pubg-mobile'
-                        ? 'Verified PUBG device profiles & thermal telemetry'
-                        : 'Hardware-estimated FPS (AnTuTu, RAM & display Hz)'}
+                        ? 'Verified FPS profiles & thermal telemetry'
+                        : 'Hardware-Based FPS (AnTuTu, RAM & display Hz)'}
                     </td>
                     <td className="py-4 pl-4 text-right whitespace-nowrap space-x-3">
                       <Link href={`/${game.slug}/fps-checker`} className="text-[#1f2de6] font-medium hover:underline">

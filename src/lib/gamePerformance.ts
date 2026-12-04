@@ -173,3 +173,10 @@ export function getGamePerformance(
     note: `Hardware estimate for ${preset} graphics, ${activeMode}, using ${ram} GB RAM. Actual FPS depends on game version, available frame-rate settings, temperature and OS compatibility. ${config.caveat}`
   };
 }
+
+/** Maps internal confidence tokens to public UI badge labels. */
+export function formatGameConfidenceLabel(confidence: string): string {
+  if (confidence === 'Estimated') return 'Hardware-Based FPS';
+  if (confidence === 'Verified') return 'Verified FPS';
+  return confidence;
+}

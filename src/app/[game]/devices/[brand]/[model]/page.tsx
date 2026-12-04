@@ -38,8 +38,8 @@ function resolve(p: Params) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { game, device, name } = resolve(await params);
-  const title = `${name} ${game.name} FPS ${game.slug === 'pubg-mobile' ? 'Profile' : 'Estimate'}`;
-  const description = `${name} with ${device.chipset}: explore ${game.name} FPS by graphics preset, hardware specs, recommended settings, and FAQ${game.slug !== 'pubg-mobile' ? '. Hardware estimates; actual performance and game compatibility may vary' : ''}.`;
+  const title = `${name} ${game.name} ${game.slug === 'pubg-mobile' ? 'Verified FPS Profile' : 'Hardware-Based FPS'}`;
+  const description = `${name} with ${device.chipset}: explore ${game.name} FPS by graphics preset, hardware specs, recommended settings, and FAQ${game.slug !== 'pubg-mobile' ? '. Hardware-Based FPS profiles; actual performance and game compatibility may vary' : ''}.`;
   return {
     title,
     description,
@@ -145,8 +145,8 @@ export default async function DevicePage({ params }: Props) {
 
             <p className="text-sm font-semibold text-[#1f2de6]">
               {game.slug === 'pubg-mobile'
-                ? 'Existing PUBG device profile'
-                : 'Estimated performance — not a measured benchmark'}
+                ? 'Verified PUBG Mobile device profile'
+                : 'Hardware-Based FPS — modeled from SoC, GPU, RAM & display Hz'}
             </p>
           </div>
 

@@ -298,7 +298,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                 </div>
               </div>
               <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#ffffff] text-[#0b0c0e] shrink-0">
-                {game.slug === 'pubg-mobile' ? 'Verified Profiles' : 'Estimated FPS'}
+                {game.slug === 'pubg-mobile' ? 'Verified FPS' : 'Hardware-Based FPS'}
               </span>
             </div>
 
@@ -344,7 +344,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                             : 'bg-[#e2e5ea] text-[#0b0c0e]'
                         }`}
                       >
-                        {option.slug === 'pubg-mobile' ? 'Verified' : 'Estimated'}
+                        {option.slug === 'pubg-mobile' ? 'Verified FPS' : 'Hardware-Based'}
                       </span>
                     </button>
                   ))}
@@ -486,7 +486,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                                 : 'bg-[#e2e5ea] text-[#0b0c0e]'
                             }`}
                           >
-                            {preview.fps === null ? 'No estimate' : preview.confidence === 'Unsupported' ? 'Unsupported' : `${preview.fps} FPS${isPubg ? '' : ' est.'}`}
+                            {preview.fps === null ? 'N/A' : preview.confidence === 'Unsupported' ? 'Unsupported' : `${preview.fps} FPS`}
                           </span>
                         </button>
                       ); })}
@@ -619,7 +619,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
           {/* Right Panel: Instant Live Readout */}
           <div data-ui="fps-readout" aria-live="polite" className="lg:col-span-5 rounded-lg bg-[#eef0f3] p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-[#3d4350]">{isPubg ? 'Smooth preset · Thermal preview' : `${game.shortName} · Estimated FPS`}</span>
+              <span className="text-sm font-medium text-[#3d4350]">{isPubg ? 'Smooth preset · Verified FPS · Thermal preview' : `${game.shortName} · Hardware-Based FPS`}</span>
               {selectedDevice ? (
                 <button
                   type="button"
@@ -648,7 +648,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                     (!baseFpsResult?.setting.supported || selectedDevice.maxSupportedFps === 0)
                 )
               }
-              label={selectedDevice ? `${selectedGraphics} FPS` : `${selectedGraphics} preset`}
+              label={selectedDevice ? (isPubg ? `${selectedGraphics} · Verified FPS` : `${selectedGraphics} FPS`) : `${selectedGraphics} preset`}
             />
 
             <div className="text-center text-base font-medium text-[#0b0c0e]">

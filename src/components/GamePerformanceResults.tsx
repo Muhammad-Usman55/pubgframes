@@ -1,5 +1,5 @@
 import { getGame, type GameSlug } from '@/lib/games';
-import { getGamePerformance } from '@/lib/gamePerformance';
+import { formatGameConfidenceLabel, getGamePerformance } from '@/lib/gamePerformance';
 import type { DeviceInfo } from '@/types/device';
 
 /** Show every preset and mode together, with no additional selection step. */
@@ -21,7 +21,7 @@ export function GamePerformanceResults({ device, gameSlug }: { device: DeviceInf
                     {result.fps === null ? 'Unavailable' : result.confidence === 'Unsupported' ? 'Unsupported' : `${result.fps} FPS`}
                   </p>
                   {result.fps !== null && result.fps > 0 && <p className="text-sm text-[#525866]">{result.min}–{result.max} FPS range</p>}
-                  <p className="text-xs font-semibold text-[#1f2de6]">{result.confidence}</p>
+                  <p className="text-xs font-semibold text-[#1f2de6]">{formatGameConfidenceLabel(result.confidence)}</p>
                   {gameSlug === 'pubg-mobile' && (
                     <p className="text-xs leading-relaxed text-[#525866]">{result.note}</p>
                   )}

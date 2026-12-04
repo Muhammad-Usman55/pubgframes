@@ -56,7 +56,7 @@ export function GameDirectory() {
           >
             <div className="space-y-1.5">
               <p className="text-xs font-semibold uppercase tracking-wide text-[#1f2de6]">
-                {game.slug === 'pubg-mobile' ? 'Device profiles' : 'Estimated FPS'}
+                {game.slug === 'pubg-mobile' ? 'Verified FPS' : 'Hardware-Based FPS'}
               </p>
               <h3 className="text-lg font-semibold text-[#0b0c0e] leading-snug">{game.name}</h3>
               <p className="text-xs text-[#525866]">{game.modes.join(' · ')}</p>

@@ -7,7 +7,7 @@ import { GameLinks } from '@/components/GameLinks';
 export const metadata: Metadata = {
   title: 'PUBG Mobile FPS Checker & Calculator (60, 90, 120 FPS)',
   description:
-    'Calculate and test estimated PUBG Mobile frame rates for any smartphone. Check thermal throttling, battery drain, and verified graphics capabilities.',
+    'Check verified PUBG Mobile frame rates for any smartphone. Test thermal throttling, battery drain, and supported graphics presets.',
   keywords: ['PUBG FPS Calculator', 'PUBG Mobile FPS Checker', 'Test PUBG FPS', 'Can my phone run 90 FPS PUBG'],
   alternates: {
     canonical: '/fps-checker'

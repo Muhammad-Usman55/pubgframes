@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = getGame((await params).game);
   if (!game) notFound();
   const title = `${game.name} Devices & FPS Directory`;
-  const description = `Find ${game.name} ${game.slug === 'pubg-mobile' ? 'FPS profiles' : 'estimated FPS'} for ${DEVICES_DATA.length.toLocaleString()} phones and tablets by brand.`;
+  const description = `Find ${game.name} ${game.slug === 'pubg-mobile' ? 'Verified FPS profiles' : 'Hardware-Based FPS'} for ${DEVICES_DATA.length.toLocaleString()} phones and tablets by brand.`;
   return {
     title,
     description,
