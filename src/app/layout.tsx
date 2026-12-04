@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import { Suspense } from 'react';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
@@ -185,57 +186,52 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={jakarta.variable}>
-      <head>
+      <body className="bg-[#eef0f3] text-[#0b0c0e] antialiased min-h-dvh flex flex-col font-sans selection:bg-[#1f2de6] selection:text-white">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+        />
         {(googleTagId || gaMeasurementId) && (
           <>
-            <script
-              dangerouslySetInnerHTML={{
-                __html: [
-                  'window.dataLayer = window.dataLayer || [];',
-                  'function gtag(){dataLayer.push(arguments);}',
-                  googleTagId && googleTagId.startsWith('GTM-')
-                    ? "window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});"
-                    : '',
-                  "gtag('js', new Date());",
-                  gaMeasurementId
-                    ? `gtag('config', '${gaMeasurementId}', { anonymize_ip: true });`
-                    : ''
-                ]
-                  .filter(Boolean)
-                  .join('\n')
-              }}
-            />
+            <Script id="gtag-init" strategy="afterInteractive">
+              {[
+                'window.dataLayer = window.dataLayer || [];',
+                'function gtag(){dataLayer.push(arguments);}',
+                googleTagId && googleTagId.startsWith('GTM-')
+                  ? "window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});"
+                  : '',
+                "gtag('js', new Date());",
+                gaMeasurementId
+                  ? `gtag('config', '${gaMeasurementId}', { anonymize_ip: true });`
+                  : ''
+              ]
+                .filter(Boolean)
+                .join('\n')}
+            </Script>
             {googleTagId && (
-              <script
-                async
+              <Script
+                id="gtm-loader"
+                strategy="afterInteractive"
                 src={`https://www.googletagmanager.com/${googleTagId.startsWith('GTM-') ? 'gtm.js' : 'gtag/js'}?id=${googleTagId}`}
               />
             )}
             {gaMeasurementId && gaMeasurementId !== googleTagId && (
-              <script
-                async
+              <Script
+                id="ga4-loader"
+                strategy="afterInteractive"
                 src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
               />
             )}
           </>
         )}
-        <link rel="icon" href="/favicon.ico" sizes="32x32" />
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
-        />
         {adSenseClientId && (
-          <script
-            async
+          <Script
+            id="adsense-loader"
+            strategy="afterInteractive"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adSenseClientId}`}
             crossOrigin="anonymous"
           />
         )}
-      </head>
-      <body className="bg-[#eef0f3] text-[#0b0c0e] antialiased min-h-dvh flex flex-col font-sans selection:bg-[#1f2de6] selection:text-white">
         <Suspense fallback={null}>
           <GoogleAnalyticsTracker
             gaId={gaMeasurementId}
