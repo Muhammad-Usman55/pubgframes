@@ -20,6 +20,110 @@ export interface GameDeviceInsights {
   similarTierPeers: DeviceInfo[];
 }
 
+interface EstimatedGameProfile {
+  workloadDescription: string;
+  presetTip: string;
+  targetFpsLabel: (fps: number) => string;
+  secondarySettingLabel: string;
+  secondarySettingValue: string;
+  secondarySettingDetail: string;
+  extraFaqQuestion: (name: string) => string;
+  extraFaqAnswer: (name: string, displayHz: number, cooling: string) => string;
+}
+
+const ESTIMATED_GAME_PROFILES: Record<Exclude<GameSlug, 'pubg-mobile' | 'call-of-duty-mobile'>, EstimatedGameProfile> = {
+  'free-fire': {
+    workloadDescription: 'fast Battle Royale matches in standard Free Fire (excluding Free Fire MAX)',
+    presetTip: 'Smooth or Standard settings prioritize instant drag-headshot touch response and battery endurance.',
+    targetFpsLabel: (fps) => (fps >= 50 ? 'High FPS On' : 'Normal FPS'),
+    secondarySettingLabel: 'Shadow & Filter',
+    secondarySettingValue: 'Shadow Off · Bright',
+    secondarySettingDetail: 'Removes GPU shadow overhead while improving target visibility.',
+    extraFaqQuestion: (name) => `Does this Free Fire estimate cover Free Fire MAX on ${name}?`,
+    extraFaqAnswer: () =>
+      'No — these hardware estimates model standard Free Fire only. Free Fire MAX includes higher-resolution assets and visual effects.'
+  },
+  'blood-strike': {
+    workloadDescription: 'fast-paced Battle Royale and Squad Fight matches in Blood Strike',
+    presetTip: 'Low or Medium graphics keep frame pacing crisp for sliding, ADS transitions, and 120Hz responsiveness.',
+    targetFpsLabel: (fps) => (fps >= 100 ? 'Ultra (120 FPS)' : fps >= 80 ? 'Extreme (90 FPS)' : fps >= 55 ? 'High (60 FPS)' : 'Medium'),
+    secondarySettingLabel: 'FOV & Post-Processing',
+    secondarySettingValue: 'Shadows Off · High FOV',
+    secondarySettingDetail: 'Maximizes close-range situational awareness while keeping GPU temperatures low.',
+    extraFaqQuestion: (name) => `Can ${name} run 90 or 120 FPS in Blood Strike?`,
+    extraFaqAnswer: (name, displayHz) =>
+      displayHz >= 90
+        ? `Blood Strike scales efficiently on ${displayHz}Hz screens; exact high-refresh availability depends on your official client FPS cap.`
+        : `${name} uses a ${displayHz}Hz screen, which caps maximum visible frame presentation around ${displayHz} FPS.`
+  },
+  'arena-breakout': {
+    workloadDescription: 'tactical extraction raids with heavy foliage and interior lighting in Arena Breakout',
+    presetTip: 'Balanced graphics with lower shadows help maintain clean spotting across Farm, Valley, and Armory maps.',
+    targetFpsLabel: (fps) => (fps >= 80 ? '90 FPS Target' : fps >= 55 ? '60 FPS Target' : '40 FPS Target'),
+    secondarySettingLabel: 'Lite Client & Shadows',
+    secondarySettingValue: 'Shadows Off · Anti-Aliasing Low',
+    secondarySettingDetail: 'Reduces RAM pressure and shader spikes during multi-squad compound raids.',
+    extraFaqQuestion: (name) => `How much RAM does Arena Breakout need to stay smooth on ${name}?`,
+    extraFaqAnswer: (name, _hz, cooling) =>
+      `Arena Breakout benefits strongly from 6GB+ RAM on ${name} alongside sustained cooling (${cooling}) to prevent stutters when scoping into dense compounds.`
+  },
+  'standoff-2': {
+    workloadDescription: 'competitive 5v5 defuse and ranked matches in Standoff 2',
+    presetTip: 'Very Low or Low shader detail keeps input latency razor-sharp on high-refresh-rate AMOLED panels.',
+    targetFpsLabel: (fps) => (fps >= 110 ? '120 FPS Target' : fps >= 80 ? '90 FPS Target' : '60 FPS Target'),
+    secondarySettingLabel: 'Shader & Anisotropic',
+    secondarySettingValue: 'Low Detail · 2x Anisotropic',
+    secondarySettingDetail: 'Keeps long-angle peeks crisp without stressing mobile GPU fill rates.',
+    extraFaqQuestion: (name) => `Does ${name} benefit from high-refresh 120 FPS in Standoff 2?`,
+    extraFaqAnswer: (name, displayHz) =>
+      `With ${name}’s ${displayHz}Hz panel, setting target FPS cleanly up to your display refresh rate reduces motion blur during fast flick shots.`
+  },
+  'critical-ops': {
+    workloadDescription: 'ranked 5v5 tactical defuse gunfights in Critical Ops',
+    presetTip: 'Low or Medium textures with Particles set to Low ensure steady frame times during smoke pushes.',
+    targetFpsLabel: (fps) => (fps >= 110 ? '120 FPS Target' : fps >= 80 ? '90 FPS Target' : '60 FPS Target'),
+    secondarySettingLabel: 'Particles & Shadows',
+    secondarySettingValue: 'Particles Low · Tracer On',
+    secondarySettingDetail: 'Minimizes frame dips when multiple grenades detonate simultaneously.',
+    extraFaqQuestion: (name) => `Is ${name} good for competitive Critical Ops ranked play?`,
+    extraFaqAnswer: (name, displayHz, cooling) =>
+      `Yes, ${name} pairs a ${displayHz}Hz screen with ${cooling} to support stable aim tracking and quick peek reactions.`
+  },
+  'fortnite-mobile': {
+    workloadDescription: 'Unreal Engine Battle Royale matches and build-fights in Fortnite Mobile',
+    presetTip: 'Low graphics and reduced 3D resolution scale prevent severe late-circle GPU throttling.',
+    targetFpsLabel: (fps) => (fps >= 80 ? '90 FPS Mode' : fps >= 55 ? '60 FPS Mode' : '30 FPS Mode'),
+    secondarySettingLabel: '3D Resolution & Textures',
+    secondarySettingValue: '75–85% 3D Res · Low Textures',
+    secondarySettingDetail: 'Critical for stabilizing Unreal Engine shader compilation and reducing thermal load.',
+    extraFaqQuestion: (name) => `Why does Fortnite Mobile need stronger RAM and GPU specs on ${name}?`,
+    extraFaqAnswer: (_name, _hz, cooling) =>
+      `Fortnite runs full cross-platform Unreal Engine assets; 6GB+ RAM and sustained cooling (${cooling}) are essential to minimize hitching.`
+  },
+  'genshin-impact': {
+    workloadDescription: 'open-world exploration, elemental burst effects, and Spiral Abyss combat in Genshin Impact',
+    presetTip: 'Low or Medium graphics with Bloom Off keeps temperatures manageable during 30-minute exploration loops.',
+    targetFpsLabel: (fps) => (fps >= 55 ? '60 FPS Mode' : fps >= 40 ? '45 FPS Mode' : '30 FPS Mode'),
+    secondarySettingLabel: 'Motion Blur & Bloom',
+    secondarySettingValue: 'Motion Blur Off · Shadows Low',
+    secondarySettingDetail: 'Cuts heavy post-processing draw calls and preserves battery headroom in Fontaine and Natlan.',
+    extraFaqQuestion: (name) => `Does Genshin Impact overheat ${name} at 60 FPS?`,
+    extraFaqAnswer: (name, _hz, cooling) =>
+      `Sustained 60 FPS in Genshin Impact heavily loads mobile GPUs. ${name} uses ${cooling}; lowering Shadow Quality and Volumetric Fog reduces throttling.`
+  },
+  'honkai-star-rail': {
+    workloadDescription: 'turn-based ultimate animations and dense city hubs in Honkai Star Rail',
+    presetTip: 'Low or Medium Render Quality preserves crisp battle UI while preventing sustained thermal throttling.',
+    targetFpsLabel: (fps) => (fps >= 55 ? '60 FPS Mode' : '30 FPS Mode'),
+    secondarySettingLabel: 'Render Quality & Light',
+    secondarySettingValue: '0.8x–1.0x Render · Bloom Low',
+    secondarySettingDetail: 'Balances character visual fidelity against prolonged battery drain and SoC heat.',
+    extraFaqQuestion: (name) => `Should you run 30 FPS or 60 FPS in Honkai Star Rail on ${name}?`,
+    extraFaqAnswer: (name, _hz, cooling) =>
+      `60 FPS feels fluid in menus and combat; if ${name} warms quickly under ${cooling}, dropping Shadows and Reflection Quality stabilizes thermals.`
+  }
+};
+
 function getPeerDevices(
   device: DeviceInfo,
   allDevices: DeviceInfo[]
@@ -57,6 +161,7 @@ export function buildGameDeviceInsights(
   const { sameBrandPeers, similarTierPeers } = getPeerDevices(device, allDevices);
   const ramText = device.ramOptions.length > 0 ? device.ramOptions.join(' / ') : 'listed RAM';
   const antutuText = device.antutuScore ? `${device.antutuScore.toLocaleString()} AnTuTu score` : 'listed SoC class';
+  const isHardwareGyro = device.gyroscope.toLowerCase().includes('hardware');
 
   if (gameSlug === 'call-of-duty-mobile') {
     const mpLow = getGamePerformance(device, 'call-of-duty-mobile', 'Low', 'Multiplayer');
@@ -99,7 +204,6 @@ export function buildGameDeviceInsights(
       }
     ];
 
-    const isHardwareGyro = device.gyroscope.toLowerCase().includes('hardware');
     const headlineBadge = mpLow.fps === null ? 'Estimate N/A' : `${mpLow.fps} FPS Est.`;
     const summaryVerdict =
       mpLow.fps === null
@@ -107,13 +211,7 @@ export function buildGameDeviceInsights(
         : `Estimated around ${mpLow.fps} FPS in Multiplayer and ${brLow.fps ?? mpLow.fps} FPS in Battle Royale on Low graphics (${device.displayRefreshRate}Hz ${device.screenSize}).`;
     const recommendedSettings: RecommendedSettingItem[] =
       mpLow.fps === null
-        ? [
-            {
-              label: 'Estimate Status',
-              value: 'Unavailable',
-              detail: 'Missing AnTuTu or RAM specs in catalog for hardware modeling.'
-            }
-          ]
+        ? [{ label: 'Estimate Status', value: 'Unavailable', detail: 'Missing AnTuTu or RAM specs in catalog for hardware modeling.' }]
         : [
             {
               label: 'Multiplayer Graphics & FPS',
@@ -132,174 +230,137 @@ export function buildGameDeviceInsights(
             },
             {
               label: 'Gyroscope',
-              value: isHardwareGyro ? 'On (Hardware)' : 'Ads / Off',
+              value: isHardwareGyro ? 'On (Hardware)' : 'ADS / Off',
               detail: `${device.gyroscope} paired with ${device.coolingSystem}.`
             }
           ];
 
-    return {
-      displayName,
-      headlineBadge,
-      summaryVerdict,
-      recommendedSettings,
-      analysisParagraphs,
-      faqs,
-      sameBrandPeers,
-      similarTierPeers
-    };
+    return { displayName, headlineBadge, summaryVerdict, recommendedSettings, analysisParagraphs, faqs, sameBrandPeers, similarTierPeers };
   }
 
-  if (gameSlug === 'free-fire') {
-    const smooth = getGamePerformance(device, 'free-fire', 'Smooth', 'Battle Royale');
-    const ultra = getGamePerformance(device, 'free-fire', 'Ultra', 'Battle Royale');
+  if (gameSlug === 'pubg-mobile') {
+    const smooth = getGamePerformance(device, 'pubg-mobile', 'Smooth', 'Classic');
+    const hd = getGamePerformance(device, 'pubg-mobile', 'HD', 'Classic');
+    const isUnsupported = Boolean(device.isUnsupportedHardware || device.maxSupportedFps === 0);
 
-    const analysisParagraphs = [
-      smooth.fps === null
-        ? `${displayName} does not have enough benchmark score and RAM fields in our catalog to calculate an independent Free Fire FPS estimate.`
-        : `Using its ${device.chipset}, ${device.gpu}, and ${ramText} (${antutuText}), ${displayName} estimates roughly ${smooth.fps} FPS (${smooth.min}–${smooth.max} FPS range) on Smooth graphics in standard Free Fire, capped conservatively at ${Math.min(device.displayRefreshRate || 60, 60)} FPS by our hardware model.`,
-      `Switching to Ultra graphics increases shader and shadow density, bringing the hardware estimate to ${ultra.fps !== null ? `${ultra.fps} FPS (${ultra.min}–${ultra.max} FPS)` : 'lower frame stability'}. Smooth or Standard settings prioritize instant drag-headshot touch response and battery endurance.`,
-      `Cooling is handled by a ${device.coolingSystem} over a ${device.batteryCapacity.toLocaleString()} mAh cell, with ${device.gyroscope} available. Note that this hardware model applies to standard Free Fire only; Free Fire MAX introduces heavier textures not modeled here.`
-    ];
+    const analysisParagraphs = isUnsupported
+      ? [
+          `${displayName} runs ${device.chipset} with ${device.gpu} and ${ramText}, which sits below PUBG Mobile’s 64-bit / RAM performance baseline for reliable ranked classic matches.`,
+          `On unsupported hardware, intense hot-drops and final-zone smokes cause severe stuttering even at Smooth graphics. Switching to a 60 FPS or 90 FPS Hardware Gyro device provides much smoother match stability.`
+        ]
+      : [
+          `In PUBG Mobile Classic mode, ${displayName} pairs ${device.chipset} (${device.gpu}, ${ramText}) with a ${device.displayRefreshRate}Hz ${device.screenSize} display to deliver ${smooth.fps ?? device.maxSupportedFps} FPS on Smooth graphics (${smooth.min}–${smooth.max} FPS range).`,
+          `Higher presets such as HD (${hd.fps ? `${hd.fps} FPS` : 'locked'}) trade competitive reaction speed for heavy lighting and foliage shaders. Competitive players almost universally keep Smooth + highest native frame rate active for lower input delay and steadier cooling via its ${device.coolingSystem}.`,
+          `Orientation tracking is backed by ${device.gyroscope} and a ${device.batteryCapacity.toLocaleString()} mAh battery. Review the full PUBG review link below for per-preset thermal risk, battery drain percentages, and pro/con details.`
+        ];
 
     const faqs: GameDeviceFaqItem[] = [
       {
-        question: `How much FPS does ${displayName} get in Free Fire?`,
-        answer:
-          smooth.fps === null
-            ? `Estimate unavailable for ${displayName} due to missing benchmark metadata.`
-            : `Our hardware model estimates ${smooth.fps} FPS on Smooth graphics and ${ultra.fps ?? smooth.fps} FPS on Ultra graphics in standard Free Fire. Actual frame delivery depends on game version and ambient temperature.`
+        question: `What is the max PUBG Mobile FPS on ${displayName}?`,
+        answer: isUnsupported
+          ? `${displayName} is hardware-unsupported for reliable PUBG Mobile play.`
+          : `${displayName} supports up to ${device.maxSupportedFps} FPS in PUBG Mobile under Smooth graphics (estimated ${smooth.fps} FPS, range ${smooth.min}–${smooth.max} FPS).`
       },
       {
-        question: `Smooth vs Ultra: which Free Fire setting is better on ${displayName}?`,
-        answer: `Choose Smooth or Standard with High FPS enabled for the lowest touch latency and heat output; pick Ultra only when visual detail matters more than battery temperature.`
+        question: `Which PUBG graphics preset works best on ${displayName}?`,
+        answer: isUnsupported
+          ? `PUBG Mobile is not recommended on this hardware tier.`
+          : `Smooth graphics paired with the highest unlocked frame rate option provides the most stable aiming and lowest battery drain on ${displayName}.`
       },
       {
-        question: `Does this Free Fire estimate cover Free Fire MAX on ${displayName}?`,
-        answer: `No — these hardware estimates model standard Free Fire only. Free Fire MAX includes higher-resolution assets and effects.`
+        question: `Does ${displayName} have a hardware gyroscope for PUBG recoil control?`,
+        answer: `${displayName} includes ${device.gyroscope} alongside a ${device.coolingSystem}.`
       },
       {
-        question: `How are ${displayName} display and cooling specs suited for Free Fire?`,
-        answer: `${displayName} carries a ${device.displayRefreshRate}Hz ${device.screenSize} screen, ${ramText} RAM, ${device.coolingSystem}, and a ${device.batteryCapacity.toLocaleString()} mAh battery.`
+        question: `Are other ${game.name} presets besides Smooth supported on ${displayName}?`,
+        answer: isUnsupported
+          ? `All graphics presets are unsupported on ${displayName}.`
+          : `${hd.fps ? `Yes, HD runs around ${hd.fps} FPS, though Smooth (${smooth.fps} FPS) remains optimal for ranked matches.` : `Higher tiers are restricted or locked on this chipset to prevent heavy throttling.`}`
       }
     ];
 
-    const headlineBadge = smooth.fps === null ? 'Estimate N/A' : `${smooth.fps} FPS Est.`;
-    const summaryVerdict =
-      smooth.fps === null
-        ? `${displayName} lacks sufficient benchmark metadata for a standard Free Fire hardware estimate.`
-        : `Estimated around ${smooth.fps} FPS on Smooth graphics and ${ultra.fps ?? smooth.fps} FPS on Ultra in standard Free Fire.`;
-    const recommendedSettings: RecommendedSettingItem[] =
-      smooth.fps === null
-        ? [
-            {
-              label: 'Estimate Status',
-              value: 'Unavailable',
-              detail: 'Missing AnTuTu or RAM specs in catalog for hardware modeling.'
-            }
-          ]
-        : [
-            {
-              label: 'Graphics Quality',
-              value: smooth.fps >= 55 ? 'Smooth or Standard' : 'Smooth',
-              detail: `Smooth estimates ${smooth.fps} FPS (${smooth.min}–${smooth.max} FPS) for fast touch response.`
-            },
-            {
-              label: 'High FPS Option',
-              value: smooth.fps >= 50 ? 'High' : 'Normal',
-              detail: 'Higher frame delivery reduces drag-shot motion blur on compatible clients.'
-            },
-            {
-              label: 'Shadow & Filter',
-              value: 'Shadow Off · Bright',
-              detail: 'Removes GPU shadow overhead while improving target visibility.'
-            },
-            {
-              label: 'Cooling & Battery',
-              value: `${device.batteryCapacity.toLocaleString()} mAh`,
-              detail: `${device.coolingSystem} with ${device.gyroscope}.`
-            }
-          ];
+    const headlineBadge = isUnsupported ? 'Unsupported' : `${device.maxSupportedFps} FPS Max`;
+    const summaryVerdict = device.verdict;
+    const recommendedSettings: RecommendedSettingItem[] = isUnsupported
+      ? [{ label: 'Playability Status', value: 'Unsupported Hardware', detail: 'Below PUBG Mobile 64-bit / RAM baseline for reliable classic matches.' }]
+      : [
+          { label: 'Graphics & Frame Rate', value: `Smooth · ${device.maxSupportedFps} FPS`, detail: `Averages ${smooth.fps} FPS (${smooth.min}–${smooth.max} FPS range).` },
+          { label: 'Style & Shadows', value: 'Colorful · Shadows Off', detail: 'Maximizes enemy silhouette separation across Erangel and Miramar.' },
+          { label: 'Gyroscope & Cooling', value: device.gyroscope, detail: `${device.coolingSystem} with ${device.batteryCapacity.toLocaleString()} mAh cell.` }
+        ];
 
-    return {
-      displayName,
-      headlineBadge,
-      summaryVerdict,
-      recommendedSettings,
-      analysisParagraphs,
-      faqs,
-      sameBrandPeers,
-      similarTierPeers
-    };
+    return { displayName, headlineBadge, summaryVerdict, recommendedSettings, analysisParagraphs, faqs, sameBrandPeers, similarTierPeers };
   }
 
-  // pubg-mobile game profile
-  const smooth = getGamePerformance(device, 'pubg-mobile', 'Smooth', 'Classic');
-  const hd = getGamePerformance(device, 'pubg-mobile', 'HD', 'Classic');
-  const isUnsupported = Boolean(device.isUnsupportedHardware || device.maxSupportedFps === 0);
+  // Uniform estimated games handler (Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite, Genshin, Honkai Star Rail)
+  const profile = ESTIMATED_GAME_PROFILES[gameSlug];
+  const lowPreset = game.presets[0];
+  const highPreset = game.presets[game.presets.length - 1];
+  const primaryMode = game.modes[0];
+  const lowPerf = getGamePerformance(device, gameSlug, lowPreset, primaryMode);
+  const highPerf = getGamePerformance(device, gameSlug, highPreset, primaryMode);
 
-  const analysisParagraphs = isUnsupported
-    ? [
-        `${displayName} runs ${device.chipset} with ${device.gpu} and ${ramText}, which sits below PUBG Mobile’s 64-bit / RAM performance baseline for reliable ranked classic matches.`,
-        `On unsupported hardware, intense hot-drops and final-zone smokes cause severe stuttering even at Smooth graphics. Switching to a 60 FPS or 90 FPS Hardware Gyro device provides much smoother match stability.`
-      ]
-    : [
-        `In PUBG Mobile Classic mode, ${displayName} pairs ${device.chipset} (${device.gpu}, ${ramText}) with a ${device.displayRefreshRate}Hz ${device.screenSize} display to deliver ${smooth.fps ?? device.maxSupportedFps} FPS on Smooth graphics (${smooth.min}–${smooth.max} FPS range).`,
-        `Higher presets such as HD (${hd.fps ? `${hd.fps} FPS` : 'locked'}) trade competitive reaction speed for heavy lighting and foliage shaders. Competitive players almost universally keep Smooth + highest native frame rate active for lower input delay and steadier cooling via its ${device.coolingSystem}.`,
-        `Orientation tracking is backed by ${device.gyroscope} and a ${device.batteryCapacity.toLocaleString()} mAh battery. Review the full PUBG review link below for per-preset thermal risk, battery drain percentages, and pro/con details.`
-      ];
+  const headlineBadge = lowPerf.fps === null ? 'Estimate N/A' : `${lowPerf.fps} FPS Est.`;
+  const summaryVerdict =
+    lowPerf.fps === null
+      ? `${displayName} lacks sufficient AnTuTu or RAM metadata for a ${game.name} hardware estimate.`
+      : `Estimated around ${lowPerf.fps} FPS on ${lowPreset} graphics (${lowPerf.min}–${lowPerf.max} FPS) and ${highPerf.fps ?? lowPerf.fps} FPS on ${highPreset} in ${game.name}.`;
+
+  const recommendedSettings: RecommendedSettingItem[] =
+    lowPerf.fps === null
+      ? [{ label: 'Estimate Status', value: 'Unavailable', detail: 'Missing AnTuTu or RAM specs in catalog for hardware modeling.' }]
+      : [
+          {
+            label: 'Graphics Quality',
+            value: game.presets.length > 1 && lowPerf.fps >= 55 ? `${lowPreset} or ${game.presets[1]}` : lowPreset,
+            detail: `${lowPreset} estimates ${lowPerf.fps} FPS (${lowPerf.min}–${lowPerf.max} FPS) for ${profile.workloadDescription}.`
+          },
+          {
+            label: 'Frame Rate Target',
+            value: profile.targetFpsLabel(lowPerf.fps),
+            detail: `Matched cleanly against the ${device.displayRefreshRate}Hz panel.`
+          },
+          {
+            label: profile.secondarySettingLabel,
+            value: profile.secondarySettingValue,
+            detail: profile.secondarySettingDetail
+          },
+          {
+            label: 'Cooling & Battery',
+            value: `${device.batteryCapacity.toLocaleString()} mAh`,
+            detail: `${device.coolingSystem} with ${device.gyroscope}.`
+          }
+        ];
+
+  const analysisParagraphs = [
+    lowPerf.fps === null
+      ? `${displayName} does not have sufficient benchmark score and RAM fields in our catalog to calculate an independent ${game.name} FPS estimate.`
+      : `Powered by ${device.chipset} and ${device.gpu} with ${ramText} (${antutuText}), ${displayName} is hardware-estimated around ${lowPerf.fps} FPS (${lowPerf.min}–${lowPerf.max} FPS range) on ${lowPreset} graphics for ${profile.workloadDescription}.`,
+    `Raising visual quality to ${highPreset} adds GPU shader and lighting load, shifting the hardware estimate to ${highPerf.fps !== null ? `${highPerf.fps} FPS (${highPerf.min}–${highPerf.max} FPS)` : 'reduced stability'}. ${profile.presetTip}`,
+    `Sustained play relies on its ${device.coolingSystem} and ${device.batteryCapacity.toLocaleString()} mAh cell, with ${device.gyroscope} available. Actual frame delivery depends on game client version, OS firmware, and room temperature.`
+  ];
 
   const faqs: GameDeviceFaqItem[] = [
     {
-      question: `What is the max PUBG Mobile FPS on ${displayName}?`,
-      answer: isUnsupported
-        ? `${displayName} is hardware-unsupported for reliable PUBG Mobile play.`
-        : `${displayName} supports up to ${device.maxSupportedFps} FPS in PUBG Mobile under Smooth graphics (estimated ${smooth.fps} FPS, range ${smooth.min}–${smooth.max} FPS).`
+      question: `How much FPS does ${displayName} get in ${game.name}?`,
+      answer:
+        lowPerf.fps === null
+          ? `Hardware estimate is currently unavailable for ${displayName} due to missing benchmark metadata.`
+          : `Our hardware model estimates ${lowPerf.fps} FPS on ${lowPreset} graphics and ${highPerf.fps ?? lowPerf.fps} FPS on ${highPreset} graphics in ${game.name}. Actual FPS varies with updates and thermals.`
     },
     {
-      question: `Which PUBG graphics preset works best on ${displayName}?`,
-      answer: isUnsupported
-        ? `PUBG Mobile is not recommended on this hardware tier.`
-        : `Smooth graphics paired with the highest unlocked frame rate option provides the most stable aiming and lowest battery drain on ${displayName}.`
+      question: `What are the best ${game.name} graphics settings for ${displayName}?`,
+      answer: `Use ${lowPreset}${game.presets.length > 1 ? ` or ${game.presets[1]}` : ''} graphics with Shadows reduced and the highest stable frame cap supported by your ${device.displayRefreshRate}Hz screen.`
     },
     {
-      question: `Does ${displayName} have a hardware gyroscope for PUBG recoil control?`,
-      answer: `${displayName} includes ${device.gyroscope} alongside a ${device.coolingSystem}.`
+      question: profile.extraFaqQuestion(displayName),
+      answer: profile.extraFaqAnswer(displayName, device.displayRefreshRate, device.coolingSystem)
     },
     {
-      question: `Are other ${game.name} presets besides Smooth supported on ${displayName}?`,
-      answer: isUnsupported
-        ? `All graphics presets are unsupported on ${displayName}.`
-        : `${hd.fps ? `Yes, HD runs around ${hd.fps} FPS, though Smooth (${smooth.fps} FPS) remains optimal for ranked matches.` : `Higher tiers are restricted or locked on this chipset to prevent heavy throttling.`}`
+      question: `How are ${displayName} display and cooling specs suited for ${game.name}?`,
+      answer: `${displayName} carries a ${device.displayRefreshRate}Hz ${device.screenSize} screen, ${ramText} RAM, ${device.coolingSystem}, ${device.gyroscope}, and a ${device.batteryCapacity.toLocaleString()} mAh battery.`
     }
   ];
-
-  const headlineBadge = isUnsupported ? 'Unsupported' : `${device.maxSupportedFps} FPS Max`;
-  const summaryVerdict = device.verdict;
-  const recommendedSettings: RecommendedSettingItem[] = isUnsupported
-    ? [
-        {
-          label: 'Playability Status',
-          value: 'Unsupported Hardware',
-          detail: 'Below PUBG Mobile 64-bit / RAM baseline for reliable classic matches.'
-        }
-      ]
-    : [
-        {
-          label: 'Graphics & Frame Rate',
-          value: `Smooth · ${device.maxSupportedFps} FPS`,
-          detail: `Averages ${smooth.fps} FPS (${smooth.min}–${smooth.max} FPS range).`
-        },
-        {
-          label: 'Style & Shadows',
-          value: 'Colorful · Shadows Off',
-          detail: 'Maximizes enemy silhouette separation across Erangel and Miramar.'
-        },
-        {
-          label: 'Gyroscope & Cooling',
-          value: device.gyroscope,
-          detail: `${device.coolingSystem} with ${device.batteryCapacity.toLocaleString()} mAh cell.`
-        }
-      ];
 
   return {
     displayName,

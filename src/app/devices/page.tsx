@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect, useDeferredValue, useCallback, useRef, Su
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { DEVICES_DATA, ALL_BRANDS, getBrandDirectory } from '@/data/devices';
+import { GAMES } from '@/lib/games';
 import { DeviceInfo } from '@/types/device';
 import { scoreDeviceRelevance, prewarmDeviceSearchIndex } from '@/utils/fuzzySearch';
 import { formatDeviceName } from '@/utils/formatDeviceName';
@@ -181,26 +182,21 @@ export default function DevicesCatalogPage() {
         <p className="text-base sm:text-xl text-[#3d4350] leading-relaxed max-w-none sm:max-w-[58ch]">
           Search across {DEVICES_DATA.length.toLocaleString()} smartphones and tablets for tested PUBG Mobile frame caps, chipset details, and thermal behavior.
         </p>
-        <div className="flex flex-wrap items-center gap-2 pt-1">
+        <div className="flex flex-wrap items-center gap-1.5 pt-1">
           <span className="text-xs font-semibold uppercase tracking-wide text-[#525866] mr-1">Game catalogs:</span>
-          <Link
-            href="/pubg-mobile/devices"
-            className="px-2.5 py-1 rounded bg-[#1f2de6] text-white text-xs font-medium"
-          >
-            PUBG Mobile
-          </Link>
-          <Link
-            href="/call-of-duty-mobile/devices"
-            className="px-2.5 py-1 rounded bg-[#ffffff] border border-[#e2e5ea] hover:border-[#1f2de6] text-xs font-medium text-[#0b0c0e]"
-          >
-            Call of Duty Mobile
-          </Link>
-          <Link
-            href="/free-fire/devices"
-            className="px-2.5 py-1 rounded bg-[#ffffff] border border-[#e2e5ea] hover:border-[#1f2de6] text-xs font-medium text-[#0b0c0e]"
-          >
-            Free Fire
-          </Link>
+          {GAMES.map((game) => (
+            <Link
+              key={game.slug}
+              href={`/${game.slug}/devices`}
+              className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+                game.slug === 'pubg-mobile'
+                  ? 'bg-[#1f2de6] text-white'
+                  : 'bg-[#ffffff] border border-[#e2e5ea] hover:border-[#1f2de6] text-[#0b0c0e]'
+              }`}
+            >
+              {game.name}
+            </Link>
+          ))}
         </div>
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <span className="text-xs font-semibold uppercase tracking-wide text-[#525866] mr-1">Popular hubs:</span>

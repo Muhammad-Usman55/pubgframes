@@ -8,12 +8,12 @@ import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { ChevronRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'PUBG, COD Mobile & Free Fire FPS Checkers',
-  description: `Compare FPS profiles and hardware-based performance estimates for PUBG Mobile, Call of Duty Mobile, and Free Fire across ${DEVICES_DATA.length.toLocaleString()} smartphones and tablets.`,
+  title: 'PUBG, COD Mobile, Free Fire, Blood Strike & 10 Mobile Game FPS Checkers',
+  description: `Compare FPS profiles and hardware-based performance estimates across 10 games including PUBG Mobile, Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite Mobile, Genshin Impact, and Honkai Star Rail across ${DEVICES_DATA.length.toLocaleString()} devices.`,
   alternates: { canonical: '/games' },
   openGraph: {
-    title: 'PUBG, COD Mobile & Free Fire FPS Checkers — PUBGFrames',
-    description: `Dedicated frame rate tools and ${DEVICES_DATA.length.toLocaleString()}+ phone compatibility pages across PUBG Mobile, Call of Duty Mobile, and Free Fire.`,
+    title: '10 Mobile Game FPS Checkers — PUBGFrames',
+    description: `Dedicated frame rate tools and ${DEVICES_DATA.length.toLocaleString()}+ device pages across PUBG, COD Mobile, Free Fire, Blood Strike, Arena Breakout, Fortnite, Genshin Impact & Star Rail.`,
     url: '/games'
   }
 };
@@ -59,7 +59,7 @@ export default function GamesPage() {
             Mobile game FPS checkers
           </h1>
           <p className="text-base sm:text-lg text-[#525866] leading-relaxed">
-            One shared catalog of {DEVICES_DATA.length.toLocaleString()} phones and tablets across {brandCount} brands — with separate graphics presets and hardware estimates for PUBG Mobile, Call of Duty Mobile, and Free Fire.
+            One shared catalog of {DEVICES_DATA.length.toLocaleString()} phones and tablets across {brandCount} brands — with separate graphics presets, device pages, and FPS estimates across all {GAMES.length} supported mobile games.
           </p>
         </header>
       </div>

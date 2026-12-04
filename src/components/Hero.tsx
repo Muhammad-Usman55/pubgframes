@@ -37,10 +37,10 @@ export const Hero = () => {
           </h1>
 
           <p
-            className="text-base sm:text-xl text-[#0b0c0e] leading-[1.45] max-w-[44ch] animate-hero-line"
+            className="text-base sm:text-xl text-[#0b0c0e] leading-[1.45] max-w-[46ch] animate-hero-line"
             style={{ animationDelay: '35ms' }}
           >
-            Explore PUBG Mobile profiles and estimated Call of Duty Mobile and Free Fire performance for {totalCount} smartphones and tablets.
+            Explore PUBG Mobile profiles plus hardware-based FPS estimates for Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Fortnite Mobile, Genshin Impact &amp; more across {totalCount} smartphones and tablets.
           </p>
 
           <div

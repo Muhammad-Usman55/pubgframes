@@ -1,13 +1,26 @@
 import Link from 'next/link';
 import { GAMES, gameDeviceUrl, type GameSlug } from '@/lib/games';
 
-export function GameLinks({ current, device }: { current?: GameSlug; device?: { brandSlug: string; slug: string } }) {
+export function GameLinks({
+  current,
+  device
+}: {
+  current?: GameSlug;
+  device?: { brandSlug: string; slug: string };
+}) {
   return (
-    <nav aria-label="Choose a game" className="flex flex-wrap gap-2">
+    <nav aria-label="Choose a game" className="flex flex-wrap gap-1.5 sm:gap-2">
       {GAMES.map((game) => (
-        <Link key={game.slug} href={device ? gameDeviceUrl(game.slug, device) : `/${game.slug}/fps-checker`}
+        <Link
+          key={game.slug}
+          href={device ? gameDeviceUrl(game.slug, device) : `/${game.slug}/fps-checker`}
           aria-current={current === game.slug ? 'page' : undefined}
-          className={`rounded-md border px-4 py-2 text-sm font-semibold transition-colors ${current === game.slug ? 'border-[#1f2de6] bg-[#1f2de6] text-white' : 'border-[#e2e5ea] bg-white text-[#0b0c0e] hover:bg-[#eef0f3]'}`}>
+          className={`rounded-md border px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${
+            current === game.slug
+              ? 'border-[#1f2de6] bg-[#1f2de6] text-white'
+              : 'border-[#e2e5ea] bg-white text-[#0b0c0e] hover:bg-[#eef0f3]'
+          }`}
+        >
           {game.name}
         </Link>
       ))}
@@ -18,12 +31,26 @@ export function GameLinks({ current, device }: { current?: GameSlug; device?: { 
 export function GameDirectory() {
   return (
     <section id="games" className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 space-y-4">
-      <h2 className="text-2xl font-semibold text-[#0b0c0e]">Choose your game</h2>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-2xl font-semibold text-[#0b0c0e]">Choose your game ({GAMES.length})</h2>
+        <Link href="/games" className="text-sm font-medium text-[#1f2de6] hover:underline">
+          Compare all games →
+        </Link>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {GAMES.map((game) => (
-          <Link key={game.slug} href={`/${game.slug}`} className="rounded-lg border border-[#e2e5ea] bg-white p-4 space-y-2 hover:border-[#1f2de6]">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#1f2de6]">{game.slug === 'pubg-mobile' ? 'Device profiles' : 'Estimated FPS'}</p>
-            <h3 className="text-xl font-semibold text-[#0b0c0e]">{game.name}</h3>
+          <Link
+            key={game.slug}
+            href={`/${game.slug}`}
+            className="rounded-lg border border-[#e2e5ea] bg-white p-4 flex flex-col justify-between space-y-3 hover:border-[#1f2de6] transition-colors"
+          >
+            <div className="space-y-1.5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#1f2de6]">
+                {game.slug === 'pubg-mobile' ? 'Device profiles' : 'Estimated FPS'}
+              </p>
+              <h3 className="text-lg font-semibold text-[#0b0c0e] leading-snug">{game.name}</h3>
+              <p className="text-xs text-[#525866]">{game.modes.join(' · ')}</p>
+            </div>
             <p className="text-sm font-semibold text-[#1f2de6]">Check FPS →</p>
           </Link>
         ))}

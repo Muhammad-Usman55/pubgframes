@@ -63,4 +63,21 @@ assert.equal(getGamePerformance({ ...sample, ramOptions: [] }, 'free-fire', 'Smo
 assert(getGamePerformance({ ...sample, ramOptions: ['512MB'] }, 'free-fire', 'Smooth').fps < getGamePerformance(sample, 'free-fire', 'Smooth').fps);
 assert.throws(() => getGamePerformance(sample, 'free-fire', 'HDR'));
 assert.throws(() => getGamePerformance(sample, 'call-of-duty-mobile', 'Low', 'Classic'));
-console.log(`PASS: ${DEVICES_DATA.length} devices × 3 games; ${checked} preset/mode combinations, ${estimated} new-game estimates, ${urls.length} unique sitemap URLs.`);
+
+assert.equal(GAMES.length, 10, 'Catalog supports all 10 games');
+for (const slug of ['blood-strike', 'arena-breakout', 'standoff-2', 'critical-ops', 'fortnite-mobile', 'genshin-impact', 'honkai-star-rail']) {
+  const g = getGame(slug);
+  assert(g, `Missing game ${slug}`);
+  const est = getGamePerformance(sample, slug, g.presets[0], g.modes[0]);
+  assert(est.fps > 0 && est.confidence === 'Estimated', `${slug} produced invalid estimate`);
+  assert.deepEqual(
+    getGamePerformance({ ...sample, maxSupportedFps: 0, isUnsupportedHardware: true }, slug, g.presets[0], g.modes[0]),
+    est,
+    `PUBG compatibility flags leaked into ${slug}`
+  );
+}
+assert(getGamePerformance(sample, 'blood-strike', 'Low', 'Squad Fight').fps >= getGamePerformance(sample, 'blood-strike', 'Low', 'Battle Royale').fps);
+assert(getGamePerformance(sample, 'genshin-impact', 'Lowest', 'Open World').fps <= 60);
+assert(getGamePerformance(sample, 'honkai-star-rail', 'Very Low', 'Exploration & Combat').fps <= 60);
+
+console.log(`PASS: ${DEVICES_DATA.length} devices × ${GAMES.length} games; ${checked} preset/mode combinations, ${estimated} new-game estimates, ${urls.length} unique sitemap URLs.`);

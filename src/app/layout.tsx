@@ -42,10 +42,13 @@ export const metadata: Metadata = {
     'PUBG Mobile FPS Calculator',
     'Call of Duty Mobile FPS Checker',
     'Free Fire FPS Checker',
-    'PUBG Mobile Supported Devices',
-    'PUBG 90 FPS Phones',
-    'PUBG 120 FPS Phones',
-    'Mobile Gaming Benchmark'
+    'Blood Strike FPS Checker',
+    'Arena Breakout FPS Checker',
+    'Fortnite Mobile FPS Checker',
+    'Genshin Impact Mobile FPS',
+    'Honkai Star Rail Mobile FPS',
+    'Standoff 2 120 FPS Phones',
+    'Critical Ops FPS Checker'
   ],
   authors: [{ name: 'PUBGFrames Hardware Lab' }],
   creator: 'PUBGFrames',
