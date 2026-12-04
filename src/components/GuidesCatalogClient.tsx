@@ -56,14 +56,14 @@ export function GuidesCatalogClient({ guides }: { guides: GuideArticle[] }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search guides (e.g. 120 FPS, gyro)..."
             aria-label="Search guides"
-            className="w-full pl-9 pr-8 py-2 rounded-md bg-[#eef0f3] text-sm text-[#0b0c0e] placeholder-[#525866] focus:outline-none focus:ring-2 focus:ring-[#1f2de6]"
+            className="w-full pl-9 pr-9 py-2.5 sm:py-2 rounded-md bg-[#eef0f3] text-base sm:text-sm text-[#0b0c0e] placeholder-[#525866] focus:outline-none focus:ring-2 focus:ring-[#1f2de6]"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear guide search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#525866] hover:text-[#0b0c0e] cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-[#525866] hover:text-[#0b0c0e] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>

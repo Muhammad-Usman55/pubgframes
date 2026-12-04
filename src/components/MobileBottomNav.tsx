@@ -71,7 +71,7 @@ export const MobileBottomNav = () => {
           setOpen(!open);
         }}
         aria-label={open ? 'Close quick navigation' : 'Open quick navigation'}
-        className="fixed bottom-5 right-4 z-50 w-12 h-12 rounded-full bg-[#0b0c0e] text-white flex items-center justify-center shadow-lg transition-transform duration-150 active:scale-95 cursor-pointer" /* taste-skill-ignore */
+        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-4 z-50 w-12 h-12 rounded-full bg-[#0b0c0e] text-white flex items-center justify-center shadow-lg transition-transform duration-150 active:scale-95 cursor-pointer" /* taste-skill-ignore */
       >
         {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
       </button>
@@ -86,7 +86,7 @@ export const MobileBottomNav = () => {
           />
           <nav
             aria-label="Mobile quick navigation"
-            className="fixed bottom-20 right-4 left-4 sm:left-auto sm:w-80 z-50 rounded-xl bg-[#ffffff] p-4 shadow-2xl space-y-2" /* taste-skill-ignore */
+            className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-4 left-4 sm:left-auto sm:w-80 z-50 rounded-xl bg-[#ffffff] p-4 shadow-2xl space-y-2" /* taste-skill-ignore */
           >
             <div className="grid grid-cols-2 gap-2">
               {navItems.map((item) => {

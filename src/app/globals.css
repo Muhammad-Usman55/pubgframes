@@ -130,6 +130,12 @@ p {
   contain-intrinsic-size: auto 220px;
 }
 
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-line,
   .js .reveal-on-scroll {

@@ -11,7 +11,7 @@ export function GameLinks({
   brandSlug?: string;
 }) {
   return (
-    <nav aria-label="Choose a game" className="flex flex-wrap gap-1.5 sm:gap-2">
+    <nav aria-label="Choose a game" className="flex overflow-x-auto sm:flex-wrap gap-1.5 sm:gap-2 pb-1 sm:pb-0 no-scrollbar">
       {GAMES.map((game) => {
         const href = device
           ? gameDeviceUrl(game.slug, device)
@@ -24,7 +24,7 @@ export function GameLinks({
             key={game.slug}
             href={href}
             aria-current={current === game.slug ? 'page' : undefined}
-            className={`rounded-md border px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${
+            className={`rounded-md border px-3 py-2 sm:py-1.5 whitespace-nowrap shrink-0 text-xs sm:text-sm font-semibold transition-colors ${
               current === game.slug
                 ? 'border-[#1f2de6] bg-[#1f2de6] text-white'
                 : 'border-[#e2e5ea] bg-white text-[#0b0c0e] hover:bg-[#eef0f3]'
@@ -47,7 +47,7 @@ export function GameDirectory() {
           Compare all games →
         </Link>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="grid gap-3.5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
         {GAMES.map((game) => (
           <Link
             key={game.slug}

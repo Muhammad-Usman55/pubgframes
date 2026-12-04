@@ -110,7 +110,7 @@ function SearchableDeviceSelect({
 
         {/* Live Dropdown below Search Input */}
         {open && (
-          <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-[#ffffff] rounded-lg shadow-xl p-3 max-h-80 overflow-y-auto ring-1 ring-[#c5cbd4]"> {/* taste-skill-ignore */}
+          <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-[#ffffff] rounded-lg shadow-xl p-3 max-h-[55vh] sm:max-h-80 overflow-y-auto ring-1 ring-[#c5cbd4]"> {/* taste-skill-ignore */}
             <div className="flex items-center justify-between gap-2 pb-2 mb-2">
               <span className="text-sm font-medium text-[#3d4350]">
                 {query.trim()
@@ -406,11 +406,11 @@ function CompareContent() {
           <span className="text-sm text-[#3d4350]">Higher is smoother</span>
         </div>
 
-        <div className="h-60 sm:h-72 w-full pt-2">
+        <div className="h-64 sm:h-72 lg:h-80 w-full pt-2">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData} margin={{ top: 10, right: 10, left: -16, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e5ea" />
-              <XAxis dataKey="mode" interval={0} stroke="#3d4350" tick={{ fill: '#3d4350', fontSize: 13 }} />
+              <XAxis dataKey="mode" interval={0} stroke="#3d4350" tick={{ fill: '#3d4350', fontSize: 12 }} />
               <YAxis stroke="#3d4350" tick={{ fill: '#3d4350', fontSize: 13 }} domain={[0, 120]} />
               <Tooltip
                 contentStyle={{

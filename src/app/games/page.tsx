@@ -77,7 +77,34 @@ export default function GamesPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Stacked Cards */}
+          <div className="md:hidden space-y-3">
+            {GAMES.map((game) => (
+              <div key={game.slug} className="p-4 rounded-md bg-[#f6f7f9] border border-[#e2e5ea] space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <Link href={`/${game.slug}`} className="font-semibold text-[#0b0c0e] hover:text-[#1f2de6]">
+                    {game.name}
+                  </Link>
+                  <span className="text-[11px] font-semibold uppercase tracking-wide text-[#1f2de6] shrink-0">
+                    {game.slug === 'pubg-mobile' ? 'Verified FPS' : 'Hardware-Based FPS'}
+                  </span>
+                </div>
+                <p className="text-xs text-[#525866]">
+                  Presets: {game.presets.join(', ')} &middot; Modes: {game.modes.join(', ')}
+                </p>
+                <div className="flex items-center gap-4 pt-1 text-sm">
+                  <Link href={`/${game.slug}/fps-checker`} className="text-[#1f2de6] font-medium hover:underline">
+                    Calculator
+                  </Link>
+                  <Link href={`/${game.slug}/devices`} className="text-[#0b0c0e] font-medium hover:underline">
+                    Browse Devices
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-[14px] sm:text-[15px]">
               <thead>
                 <tr className="border-b border-[#e2e5ea] text-[#525866]">

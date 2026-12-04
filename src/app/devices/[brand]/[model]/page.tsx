@@ -163,7 +163,7 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
             </p>
           </div>
 
-          <div className="w-full lg:w-auto flex flex-wrap sm:flex-col items-center justify-between gap-4 p-4 sm:p-6 rounded-lg bg-[#f6f7f9] border border-[#e2e5ea] shrink-0">
+          <div className="w-full lg:w-auto flex flex-wrap sm:flex-row lg:flex-col items-center justify-between gap-4 p-4 sm:p-6 rounded-lg bg-[#f6f7f9] border border-[#e2e5ea] shrink-0">
             <div className="text-left sm:text-center">
               <div className="text-[13px] font-medium text-[#525866]">Gaming Rating</div>
               <div className="text-3xl font-semibold text-[#0b0c0e] tabular-nums mt-0.5">
@@ -214,7 +214,7 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
           <span className="text-[14px] text-[#525866]">Tested per preset</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {tiers.map((mode) => {
             const perf = device.graphicsModes[mode];
             const isSupported = perf && perf.supported;

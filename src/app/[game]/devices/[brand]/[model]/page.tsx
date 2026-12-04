@@ -163,7 +163,7 @@ export default async function DevicePage({ params }: Props) {
             </p>
           </div>
 
-          <div className="w-full lg:w-auto flex flex-wrap sm:flex-col items-center justify-between gap-4 p-4 sm:p-6 rounded-lg bg-[#f6f7f9] border border-[#e2e5ea] shrink-0">
+          <div className="w-full lg:w-auto flex flex-wrap sm:flex-row lg:flex-col items-center justify-between gap-4 p-4 sm:p-6 rounded-lg bg-[#f6f7f9] border border-[#e2e5ea] shrink-0">
             <div className="text-left sm:text-center">
               <div className="text-[13px] font-medium text-[#525866]">Hardware Score</div>
               <div className="text-3xl font-semibold text-[#0b0c0e] tabular-nums mt-0.5">

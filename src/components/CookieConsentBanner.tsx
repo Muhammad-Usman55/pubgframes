@@ -57,7 +57,7 @@ export function CookieConsentBanner() {
     <aside
       role="dialog"
       aria-label="Cookie preferences"
-      className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 rounded-lg bg-[#ffffff] border border-[#c5cbd4] shadow-xl p-4 sm:p-5 space-y-3"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 right-4 sm:right-auto sm:max-w-md z-[60] rounded-lg bg-[#ffffff] border border-[#c5cbd4] shadow-xl p-4 sm:p-5 space-y-3"
     >
       <div className="space-y-1">
         <p className="text-sm font-semibold text-[#0b0c0e]">Cookies &amp; Advertising Notice</p>

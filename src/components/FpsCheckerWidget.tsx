@@ -213,14 +213,14 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
             <legend className="text-sm font-semibold text-[#0b0c0e]">
               Select game ({GAMES.length} games)
             </legend>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 pb-1 sm:pb-0 no-scrollbar w-full sm:w-auto">
               {GAMES.map((option) => (
                 <button
                   key={option.slug}
                   type="button"
                   aria-pressed={selectedGame === option.slug}
                   onClick={() => handleSelectGame(option.slug)}
-                  className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                  className={`rounded-md px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     selectedGame === option.slug
                       ? 'bg-[#1f2de6] text-white'
                       : 'bg-[#eef0f3] text-[#0b0c0e] hover:bg-[#e2e5ea]'
@@ -303,7 +303,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
             </div>
 
             {isGameDropdownOpen && (
-              <div className="absolute top-14 left-0 right-0 z-50 bg-[#ffffff] rounded-lg shadow-xl p-3 max-h-80 overflow-y-auto ring-1 ring-[#c5cbd4]">
+              <div className="absolute top-14 left-0 right-0 z-50 bg-[#ffffff] rounded-lg shadow-xl p-3 max-h-[55vh] sm:max-h-80 overflow-y-auto ring-1 ring-[#c5cbd4]">
                 <div className="flex items-center justify-between gap-2 pb-2 mb-2">
                   <span className="text-sm font-medium text-[#3d4350]">
                     {gameQuery.trim()
@@ -407,7 +407,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
 
                 {/* Live Search Results Dropdown below Search Input */}
                 {isDropdownOpen && (
-                  <div className="absolute top-full left-0 right-0 mt-2 z-50 bg-[#ffffff] rounded-lg shadow-xl p-3 max-h-96 overflow-y-auto ring-1 ring-[#c5cbd4]"> {/* taste-skill-ignore */}
+                  <div className="absolute top-full left-0 right-0 mt-2 z-50 bg-[#ffffff] rounded-lg shadow-xl p-3 max-h-[55vh] sm:max-h-96 overflow-y-auto ring-1 ring-[#c5cbd4]"> {/* taste-skill-ignore */}
                     <div className="flex items-center justify-between gap-2 pb-2 mb-2">
                       <span className="text-sm font-medium text-[#3d4350]">
                         {searchQuery.trim()
@@ -597,7 +597,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                   aria-label="Continuous play minutes"
                   value={gamingMinutes}
                   onChange={(e) => setGamingMinutes(parseInt(e.target.value, 10))}
-                  className="w-full h-2 bg-[#d6dbe3] rounded-lg appearance-none cursor-pointer accent-[#1f2de6]"
+                  className="w-full h-3 sm:h-2 bg-[#d6dbe3] rounded-lg appearance-none cursor-pointer accent-[#1f2de6]"
                 />
 
                 <div className="flex justify-between text-sm text-[#3d4350] tabular-nums">
