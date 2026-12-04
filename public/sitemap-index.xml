@@ -2,14 +2,18 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://pubgframes.vercel.app/sitemap-core.xml</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://pubgframes.vercel.app/devices/sitemap.xml</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://pubgframes.vercel.app/guides/sitemap.xml</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemap.xml</loc>
+    <lastmod>2026-12-04</lastmod>
   </sitemap>
 </sitemapindex>

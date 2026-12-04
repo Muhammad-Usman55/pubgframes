@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { DEVICES_DATA } from '@/data/devices';
+import { DEVICES_DATA, getBrandDirectory } from '@/data/devices';
 import { soundEffects } from '@/utils/soundEffects';
 
 export const Hero = () => {
@@ -20,6 +20,9 @@ export const Hero = () => {
   ];
 
   const totalCount = DEVICES_DATA.length.toLocaleString();
+  const moreBrands = getBrandDirectory().filter(
+    (brand) => !quickBrands.some((quickBrand) => quickBrand.slug === brand.brandSlug)
+  );
 
   return (
     <section className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 pb-8 sm:pt-12 sm:pb-16">
@@ -30,14 +33,14 @@ export const Hero = () => {
             className="text-[34px] sm:text-[52px] lg:text-[64px] font-medium tracking-[-0.03em] text-[#0b0c0e] leading-[1.06] sm:leading-[1.04] max-w-[16ch] animate-hero-line"
           >
             Check Your Phone’s<br />
-            PUBG Frame Rate
+            Gaming Frame Rate
           </h1>
 
           <p
             className="text-base sm:text-xl text-[#0b0c0e] leading-[1.45] max-w-[44ch] animate-hero-line"
             style={{ animationDelay: '35ms' }}
           >
-            Look up tested FPS limits, graphics presets, gyroscope support, and heat behavior for {totalCount} smartphones and tablets before you play.
+            Explore PUBG Mobile profiles and estimated Call of Duty Mobile and Free Fire performance for {totalCount} smartphones and tablets.
           </p>
 
           <div
@@ -45,11 +48,11 @@ export const Hero = () => {
             style={{ animationDelay: '70ms' }}
           >
             <a
-              href="#fps-calculator"
+              href="#games"
               onClick={() => soundEffects.playClick()}
               className="inline-flex items-center justify-center bg-[#1f2de6] hover:bg-[#1723bf] text-white font-medium text-base px-5 py-3 sm:px-6 sm:py-3.5 rounded-md transition-colors duration-150 active:scale-[0.98]"
             >
-              Check your phone
+              Choose your game
             </a>
             <Link
               href="/devices"
@@ -79,6 +82,28 @@ export const Hero = () => {
                 </Link>
               ))}
             </div>
+            <details className="group">
+              <summary
+                onClick={() => soundEffects.playClick()}
+                className="inline-flex cursor-pointer list-none rounded-md px-2.5 py-1.5 text-sm sm:text-base font-semibold text-[#1f2de6] hover:bg-[#e2e5ea] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f2de6] [&::-webkit-details-marker]:hidden"
+              >
+                <span className="group-open:hidden">+ More</span>
+                <span className="hidden group-open:inline">− Less</span>
+              </summary>
+              <div className="mt-2 flex max-h-64 flex-wrap gap-1.5 overflow-y-auto rounded-md bg-[#e2e5ea]/40 p-3 sm:gap-2">
+                {moreBrands.map((brand) => (
+                  <Link
+                    key={brand.brandSlug}
+                    href={`/devices/${brand.brandSlug}`}
+                    prefetch={false}
+                    onClick={() => soundEffects.playClick()}
+                    className="rounded-md bg-[#e2e5ea] px-2.5 py-1 text-sm font-medium text-[#0b0c0e] transition-colors hover:bg-[#d4d8df] sm:px-3 sm:py-1.5 sm:text-base"
+                  >
+                    {brand.brand}
+                  </Link>
+                ))}
+              </div>
+            </details>
           </div>
         </div>
 

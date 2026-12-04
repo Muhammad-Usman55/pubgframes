@@ -29,7 +29,7 @@ const nextConfig: NextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' }
         ]
       },
-      ...['/sitemap.xml', '/sitemap-index.xml', '/sitemap-core.xml', '/devices/sitemap.xml', '/guides/sitemap.xml'].map(
+      ...['/sitemap.xml', '/sitemap-index.xml', '/sitemap-core.xml', '/devices/sitemap.xml', '/guides/sitemap.xml', '/games/sitemap.xml'].map(
         (source) => ({ source, headers: xmlHeaders })
       ),
       {

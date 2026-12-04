@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next';
 import { DEVICES_DATA } from '@/data/devices';
 import { GUIDES_DATA } from '@/data/guides';
+import { GAMES, gameDeviceUrl } from '@/lib/games';
 
-export const CATALOG_LAST_MODIFIED_DATE = '2026-11-30';
+export const CATALOG_LAST_MODIFIED_DATE = '2026-12-04';
 const CATALOG_LAST_MODIFIED = new Date(`${CATALOG_LAST_MODIFIED_DATE}T00:00:00.000Z`);
 
 function escapeXml(value: string): string {
@@ -150,11 +151,28 @@ export function getGuidesSitemapEntries(baseUrl: string): MetadataRoute.Sitemap 
 }
 
 export function getAllSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {
-  return [
+  const combined = [
     ...getCoreSitemapEntries(baseUrl),
     ...getDevicesSitemapEntries(baseUrl),
-    ...getGuidesSitemapEntries(baseUrl)
+    ...getGuidesSitemapEntries(baseUrl),
+    ...getGamesSitemapEntries(baseUrl)
   ];
+  const uniqueByUrl = new Map<string, MetadataRoute.Sitemap[number]>();
+  for (const entry of combined) {
+    if (!uniqueByUrl.has(entry.url)) uniqueByUrl.set(entry.url, entry);
+  }
+  return Array.from(uniqueByUrl.values());
+}
+
+export function getGamesSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {
+  const base = baseUrl.replace(/\/+$/, '');
+  const brands = Array.from(new Set(DEVICES_DATA.map((device) => device.brandSlug))).sort();
+  const paths = ['/games', ...GAMES.flatMap((game) => [
+    `/${game.slug}`, `/${game.slug}/fps-checker`, `/${game.slug}/devices`,
+    ...brands.map((brand) => `/${game.slug}/devices/${brand}`),
+    ...DEVICES_DATA.map((device) => gameDeviceUrl(game.slug, device))
+  ])];
+  return paths.map((path) => ({ url: `${base}${path}`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 }));
 }
 
 export function buildUrlsetXml(entries: MetadataRoute.Sitemap): string {

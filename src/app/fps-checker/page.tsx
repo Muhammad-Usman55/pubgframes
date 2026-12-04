@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { FpsCheckerWidget } from '@/components/FpsCheckerWidget';
 import { GraphicsComparisonSection } from '@/components/GraphicsComparisonSection';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
+import { GameLinks } from '@/components/GameLinks';
 
 export const metadata: Metadata = {
   title: 'PUBG Mobile FPS Checker & Calculator (60, 90, 120 FPS)',
@@ -17,11 +18,12 @@ export default function FpsCheckerPage() {
   return (
     <div className="py-8 sm:py-12 space-y-12">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-3">
+        <GameLinks current="pubg-mobile" />
         <h1 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
           PUBG Mobile FPS Checker
         </h1>
         <p className="text-[16px] sm:text-[18px] text-[#525866] max-w-[54ch]">
-          Pick your phone and choose a graphics preset to inspect frame caps, heat buildup, and battery consumption.
+          Pick your phone to see every graphics preset and its FPS together, plus a Smooth preset thermal preview.
         </p>
       </div>
 

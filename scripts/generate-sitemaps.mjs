@@ -37,6 +37,7 @@ const {
   getCoreSitemapEntries,
   getDevicesSitemapEntries,
   getGuidesSitemapEntries,
+  getGamesSitemapEntries,
   getAllSitemapEntries,
   buildUrlsetXml,
   buildSitemapIndexXml
@@ -74,12 +75,14 @@ writePublicFile('sitemap.xml', buildUrlsetXml(allEntries));
 writePublicFile('sitemap-core.xml', buildUrlsetXml(coreEntries));
 writePublicFile('devices/sitemap.xml', buildUrlsetXml(devicesCatalogEntries));
 writePublicFile('guides/sitemap.xml', buildUrlsetXml(guidesCatalogEntries));
+writePublicFile('games/sitemap.xml', buildUrlsetXml(getGamesSitemapEntries(baseUrl)));
 writePublicFile(
   'sitemap-index.xml',
   buildSitemapIndexXml([
     { url: `${baseUrl}/sitemap-core.xml`, lastModified: CATALOG_LAST_MODIFIED_DATE },
     { url: `${baseUrl}/devices/sitemap.xml`, lastModified: CATALOG_LAST_MODIFIED_DATE },
-    { url: `${baseUrl}/guides/sitemap.xml`, lastModified: CATALOG_LAST_MODIFIED_DATE }
+    { url: `${baseUrl}/guides/sitemap.xml`, lastModified: CATALOG_LAST_MODIFIED_DATE },
+    { url: `${baseUrl}/games/sitemap.xml`, lastModified: CATALOG_LAST_MODIFIED_DATE }
   ])
 );
 
@@ -90,6 +93,7 @@ const robotsTxt = [
   'Disallow: /admin',
   'Disallow: /todos',
   '',
+  `Sitemap: ${baseUrl}/sitemap-index.xml`,
   `Sitemap: ${baseUrl}/sitemap.xml`,
   ''
 ].join('\n');

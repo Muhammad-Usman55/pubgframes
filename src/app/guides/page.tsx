@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { GUIDES_DATA } from '@/data/guides';
+import { GuidesCatalogClient } from '@/components/GuidesCatalogClient';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { Clock } from 'lucide-react';
 
@@ -65,43 +66,7 @@ export default function GuidesPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {regularGuides.map((guide) => (
-          <article
-            key={guide.id}
-            className="p-6 rounded-lg bg-[#ffffff] border border-[#e2e5ea] hover:border-[#c5cbd4] transition-colors duration-150 flex flex-col justify-between space-y-5"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-[13px] text-[#525866]">
-                <span className="px-2.5 py-0.5 rounded bg-[#eef0f3] text-[#0b0c0e] font-medium">
-                  {guide.category}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5" />
-                  {guide.readTime}
-                </span>
-              </div>
-
-              <h3 className="text-xl font-semibold text-[#0b0c0e] leading-snug">
-                <Link href={`/guides/${guide.slug}`} className="hover:text-[#1f2de6]">
-                  {guide.title}
-                </Link>
-              </h3>
-
-              <p className="text-[15px] text-[#525866] leading-relaxed line-clamp-3">
-                {guide.excerpt}
-              </p>
-            </div>
-
-            <div className="pt-4 flex items-center justify-between text-[14px]">
-              <span className="text-[#525866]">{guide.author.name}</span>
-              <Link href={`/guides/${guide.slug}`} className="text-[#1f2de6] font-medium hover:underline">
-                Read article
-              </Link>
-            </div>
-          </article>
-        ))}
-      </div>
+      <GuidesCatalogClient guides={regularGuides} />
 
       <SiteQuickLinks excludePath="/guides" includePopularBrands includeInfoPages />
     </div>

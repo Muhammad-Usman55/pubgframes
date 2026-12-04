@@ -5,11 +5,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Volume2, VolumeX } from 'lucide-react';
 import { soundEffects } from '@/utils/soundEffects';
+import { getGame } from '@/lib/games';
 
 export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [soundActive, setSoundActive] = useState(true);
   const pathname = usePathname();
+  const currentGame = getGame(pathname.split('/')[1]);
+  const checkerUrl = currentGame ? `/${currentGame.slug}/fps-checker` : '/games';
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -25,8 +28,9 @@ export const Navbar = () => {
 
   const navLinks = [
     { label: 'Home', href: '/' },
-    { label: 'FPS Checker', href: '/fps-checker' },
-    { label: 'Devices', href: '/devices' },
+    { label: 'Games', href: '/games' },
+    { label: 'FPS Checker', href: currentGame ? `/${currentGame.slug}/fps-checker` : '/fps-checker' },
+    { label: 'Devices', href: currentGame ? `/${currentGame.slug}/devices` : '/devices' },
     { label: 'Compare', href: '/compare' },
     { label: 'Guides', href: '/guides' }
   ];
@@ -88,7 +92,7 @@ export const Navbar = () => {
           </button>
 
           <Link
-            href="/fps-checker"
+            href={checkerUrl}
             onClick={() => soundEffects.playClick()}
             className="inline-flex items-center justify-center whitespace-nowrap bg-[#1f2de6] hover:bg-[#1723bf] text-white font-medium text-base px-4 py-2 rounded-md transition-colors duration-150 active:scale-[0.98]"
           >
@@ -107,7 +111,7 @@ export const Navbar = () => {
             {soundActive ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-[#3d4350]" />}
           </button>
           <Link
-            href="/fps-checker"
+            href={checkerUrl}
             onClick={() => soundEffects.playClick()}
             className="inline-flex items-center justify-center whitespace-nowrap bg-[#1f2de6] text-white font-medium text-sm px-3.5 py-2 rounded-md"
           >

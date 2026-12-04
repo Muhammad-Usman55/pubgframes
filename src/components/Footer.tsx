@@ -26,6 +26,9 @@ export const Footer = () => {
           <div className="col-span-1 lg:col-span-2 space-y-2.5 sm:space-y-3">
             <h4 className="text-sm sm:text-base font-semibold text-white">Tools</h4>
             <ul className="space-y-2 text-sm sm:text-base text-[#c5cbd4]">
+              <li><Link href="/games" className="hover:text-white">All Games</Link></li>
+              <li><Link href="/call-of-duty-mobile/fps-checker" className="hover:text-white">COD Mobile FPS</Link></li>
+              <li><Link href="/free-fire/fps-checker" className="hover:text-white">Free Fire FPS</Link></li>
               <li><Link href="/fps-checker" className="hover:text-white transition-colors duration-150">FPS Checker</Link></li>
               <li><Link href="/devices" className="hover:text-white transition-colors duration-150">All Devices</Link></li>
               <li><Link href="/compare" className="hover:text-white transition-colors duration-150">Compare Phones</Link></li>

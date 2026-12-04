@@ -4,4 +4,5 @@ Disallow: /api/
 Disallow: /admin
 Disallow: /todos
 
+Sitemap: https://pubgframes.vercel.app/sitemap-index.xml
 Sitemap: https://pubgframes.vercel.app/sitemap.xml

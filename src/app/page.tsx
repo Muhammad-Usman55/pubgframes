@@ -7,8 +7,13 @@ import { StatsTrustBar } from '@/components/StatsTrustBar';
 import { UserReviews } from '@/components/UserReviews';
 import { CtaBanner } from '@/components/CtaBanner';
 import { AdBanner } from '@/components/AdBanner';
+import { GameDirectory } from '@/components/GameLinks';
 
 export const metadata: Metadata = {
+  title: 'PUBG, Call of Duty Mobile & Free Fire FPS Checker',
+  description: 'Explore PUBG Mobile device profiles and hardware-based FPS estimates for Call of Duty Mobile and Free Fire across our full phone and tablet catalog.',
+  openGraph: { title: 'Mobile Game FPS Checkers | PUBGFrames', description: 'PUBG Mobile profiles, COD Mobile and Free Fire FPS estimates.', url: '/' },
+  twitter: { title: 'Mobile Game FPS Checkers | PUBGFrames', description: 'PUBG Mobile profiles, COD Mobile and Free Fire FPS estimates.' },
   alternates: {
     canonical: '/'
   }
@@ -19,6 +24,7 @@ export default function HomePage() {
     <div className="space-y-4">
       {/* Hero with clear value & immediate path */}
       <Hero />
+      <GameDirectory />
 
       {/* Main Working Product Fragment right up front */}
       <FpsCheckerWidget />

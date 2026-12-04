@@ -7,6 +7,7 @@ import { getSiteUrl } from '@/lib/siteConfig';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 import { GraphicsTier } from '@/types/device';
 import { AdBanner } from '@/components/AdBanner';
+import { GameLinks } from '@/components/GameLinks';
 import { Check, X as CloseIcon, ChevronRight, AlertTriangle, ArrowUpRight } from 'lucide-react';
 
 interface DeviceDetailProps {
@@ -120,6 +121,7 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
       </nav>
 
       {/* Hero Summary Card */}
+      <GameLinks current="pubg-mobile" device={device} />
       <div className="rounded-lg bg-[#ffffff] border border-[#e2e5ea] p-4 sm:p-10">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
           <div className="space-y-3 max-w-[60ch]">

@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useMemo, useEffect, useDeferredValue } from 'react';
+import { useState, useMemo, useEffect, useDeferredValue, useCallback, useRef, Suspense } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { DEVICES_DATA, ALL_BRANDS, getBrandDirectory } from '@/data/devices';
 import { DeviceInfo } from '@/types/device';
 import { scoreDeviceRelevance, prewarmDeviceSearchIndex } from '@/utils/fuzzySearch';
@@ -9,6 +10,31 @@ import { formatDeviceName } from '@/utils/formatDeviceName';
 import { trackSearchQuery } from '@/lib/analytics';
 import { Search, X } from 'lucide-react';
 import { AdBanner } from '@/components/AdBanner';
+
+const POPULAR_BRAND_SLUGS = ['apple', 'samsung', 'poco', 'xiaomi', 'oneplus', 'iqoo', 'redmagic', 'asus', 'realme', 'infinix'];
+type FpsFilterValue = 'All' | '120' | '90' | '60' | '40' | 'Unsupported';
+
+function DevicesQuerySync({
+  onLoaded
+}: {
+  onLoaded: (params: { q: string; brand: string; fps: FpsFilterValue; gaming: boolean }) => void;
+}) {
+  const searchParams = useSearchParams();
+  const q = searchParams.get('q') || '';
+  const brand = searchParams.get('brand') || 'All';
+  const fpsRaw = searchParams.get('fps') || 'All';
+  const gaming = searchParams.get('gaming') === '1';
+
+  useEffect(() => {
+    const validFps: FpsFilterValue[] = ['All', '120', '90', '60', '40', 'Unsupported'];
+    const fps = validFps.includes(fpsRaw as FpsFilterValue) ? (fpsRaw as FpsFilterValue) : 'All';
+    if (q || brand !== 'All' || fps !== 'All' || gaming) {
+      onLoaded({ q, brand: ALL_BRANDS.includes(brand) ? brand : 'All', fps, gaming });
+    }
+  }, [q, brand, fpsRaw, gaming, onLoaded]);
+
+  return null;
+}
 
 const gamingPhoneCache = new WeakMap<DeviceInfo, boolean>();
 
@@ -40,10 +66,22 @@ export default function DevicesCatalogPage() {
   const [search, setSearch] = useState('');
   const deferredSearch = useDeferredValue(search);
   const [selectedBrand, setSelectedBrand] = useState('All');
-  const [selectedFpsFilter, setSelectedFpsFilter] = useState<'All' | '120' | '90' | '60' | '40' | 'Unsupported'>('All');
+  const [selectedFpsFilter, setSelectedFpsFilter] = useState<FpsFilterValue>('All');
   const [onlyGamingPhones, setOnlyGamingPhones] = useState(false);
   const [sortBy, setSortBy] = useState<'popularity' | 'name' | 'fps'>('popularity');
   const [visibleCount, setVisibleCount] = useState(48);
+  const queryHydratedRef = useRef(false);
+
+  const handleQueryLoaded = useCallback(
+    (params: { q: string; brand: string; fps: FpsFilterValue; gaming: boolean }) => {
+      queryHydratedRef.current = true;
+      setSearch(params.q);
+      setSelectedBrand(params.brand);
+      setSelectedFpsFilter(params.fps);
+      setOnlyGamingPhones(params.gaming);
+    },
+    []
+  );
 
   useEffect(() => {
     const idleWin = window as Window & {
@@ -58,6 +96,24 @@ export default function DevicesCatalogPage() {
       else window.clearTimeout(idleId);
     };
   }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!queryHydratedRef.current) {
+      queryHydratedRef.current = true;
+      if (window.location.search) return;
+    }
+    const params = new URLSearchParams();
+    if (search.trim()) params.set('q', search.trim());
+    if (selectedBrand !== 'All') params.set('brand', selectedBrand);
+    if (selectedFpsFilter !== 'All') params.set('fps', selectedFpsFilter);
+    if (onlyGamingPhones) params.set('gaming', '1');
+    const qs = params.toString();
+    const targetUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    if (`${window.location.pathname}${window.location.search}` !== targetUrl) {
+      window.history.replaceState(null, '', targetUrl);
+    }
+  }, [search, selectedBrand, selectedFpsFilter, onlyGamingPhones]);
 
   const filteredDevices = useMemo(() => {
     const cleanSearch = deferredSearch.trim();
@@ -106,16 +162,37 @@ export default function DevicesCatalogPage() {
     return () => clearTimeout(timer);
   }, [search, filteredDevices.length]);
 
+  const popularBrandEntries = useMemo(
+    () => getBrandDirectory().filter((entry) => POPULAR_BRAND_SLUGS.includes(entry.brandSlug)),
+    []
+  );
+
   return (
     <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 sm:py-12 space-y-6 sm:space-y-8">
+      <Suspense fallback={null}>
+        <DevicesQuerySync onLoaded={handleQueryLoaded} />
+      </Suspense>
+
       {/* Header */}
-      <div className="space-y-2">
+      <div className="space-y-3">
         <h1 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
           Smartphone Gaming Performance Database
         </h1>
         <p className="text-base sm:text-xl text-[#3d4350] leading-relaxed max-w-none sm:max-w-[58ch]">
           Search across {DEVICES_DATA.length.toLocaleString()} smartphones and tablets for tested PUBG Mobile frame caps, chipset details, and thermal behavior.
         </p>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <span className="text-xs font-semibold uppercase tracking-wide text-[#525866] mr-1">Popular hubs:</span>
+          {popularBrandEntries.map((entry) => (
+            <Link
+              key={entry.brandSlug}
+              href={`/devices/${entry.brandSlug}`}
+              className="px-2.5 py-1 rounded bg-[#ffffff] border border-[#e2e5ea] hover:border-[#1f2de6] text-xs font-medium text-[#0b0c0e]"
+            >
+              {entry.brand}
+            </Link>
+          ))}
+        </div>
       </div>
 
       {/* Controls & Filter Bar */}

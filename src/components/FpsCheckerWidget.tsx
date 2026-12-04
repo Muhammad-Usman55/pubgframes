@@ -9,6 +9,10 @@ import { formatDeviceName } from '@/utils/formatDeviceName';
 import { trackSearchQuery } from '@/lib/analytics';
 import { DeviceInfo, GraphicsTier } from '@/types/device';
 import { FpsGauge } from './FpsGauge';
+import { GamePerformanceResults } from './GamePerformanceResults';
+import { GAMES, getGame, gameDeviceUrl, type GameSlug } from '@/lib/games';
+import { getGamePerformance } from '@/lib/gamePerformance';
+import { EstimatedGameReadout } from './EstimatedGameReadout';
 import { soundEffects } from '@/utils/soundEffects';
 
 const QUICK_PICK_SLUGS = [
@@ -19,9 +23,16 @@ const QUICK_PICK_SLUGS = [
   'infinix-gt-20-pro'
 ];
 
-export const FpsCheckerWidget = () => {
-  const [selectedDevice, setSelectedDevice] = useState<DeviceInfo | null>(null);
-  const [selectedGraphics, setSelectedGraphics] = useState<GraphicsTier>('Smooth');
+export const FpsCheckerWidget = ({ initialGame = 'pubg-mobile', initialDevice, embedded = false }: {
+  initialGame?: GameSlug;
+  initialDevice?: DeviceInfo;
+  embedded?: boolean;
+}) => {
+  const [selectedGame, setSelectedGame] = useState<GameSlug>(initialGame);
+  const game = getGame(selectedGame)!;
+  const isPubg = selectedGame === 'pubg-mobile';
+  const [selectedDevice, setSelectedDevice] = useState<DeviceInfo | null>(initialDevice || null);
+  const selectedGraphics: GraphicsTier = 'Smooth';
   const [searchQuery, setSearchQuery] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [selectedBrandFilter, setSelectedBrandFilter] = useState<string>('All');
@@ -65,9 +76,9 @@ export const FpsCheckerWidget = () => {
   }, [isDropdownOpen, selectedBrandFilter, deferredSearchQuery]);
 
   const baseFpsResult = useMemo(() => {
-    if (!selectedDevice) return null;
+    if (!selectedDevice || !isPubg) return null;
     return calculateFps(selectedDevice, selectedGraphics);
-  }, [selectedDevice, selectedGraphics]);
+  }, [selectedDevice, selectedGraphics, isPubg]);
 
   const thermalState = useMemo(() => {
     if (!baseFpsResult) {
@@ -109,38 +120,44 @@ export const FpsCheckerWidget = () => {
     setSearchQuery('');
   };
 
-  const handleCopySummary = () => {
-    if (!selectedDevice || !selectedFullName || !baseFpsResult) return;
+  const handleCopySummary = async () => {
+    if (!selectedDevice || !selectedFullName) return;
     soundEffects.playClick();
     const shareUrl =
       typeof window !== 'undefined' ? window.location.origin : 'https://pubgframes.vercel.app';
-    const text = `PUBGFrames Summary for ${selectedFullName}
-Graphics Mode: ${selectedGraphics}
-Estimated FPS: ${currentDisplayFps} FPS (${baseFpsResult.setting.stabilityScore}% Stability)
+    const presetSummary = game.modes.flatMap((mode) => game.presets.map((preset) => {
+      const result = getGamePerformance(selectedDevice, selectedGame, preset, mode);
+      const fps = result.fps === null ? 'Estimate unavailable' : result.confidence === 'Unsupported' ? 'Unsupported' : `${result.fps} FPS`;
+      return `${mode} / ${preset}: ${fps} (${result.confidence})`;
+    })).join('\n');
+    const text = `${game.name} Summary for ${selectedFullName}
+${presetSummary}
 Chipset: ${selectedDevice.chipset}
-Check yours at ${shareUrl}`;
+Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
 
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(text);
-      setCopied(true);
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = setTimeout(() => setCopied(false), 2200);
+      try {
+        await navigator.clipboard.writeText(text);
+        setCopied(true);
+        if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = setTimeout(() => setCopied(false), 2200);
+      } catch {
+        setCopied(false);
+      }
     }
   };
 
-  const graphicsModes: GraphicsTier[] = ['Smooth', 'Balanced', 'HD', 'HDR', 'Ultra HD'];
-
   return (
-    <section id="fps-calculator" className="max-w-[1440px] mx-auto px-4 sm:px-8 py-4 sm:py-6 scroll-mt-12">
+    <section id="fps-calculator" aria-label={`${game.name} FPS calculator`} className={embedded ? 'scroll-mt-12' : 'max-w-[1440px] mx-auto px-4 sm:px-8 py-4 sm:py-6 scroll-mt-12'}>
       <div className="rounded-lg bg-[#ffffff] p-4 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
         {/* Top Row: Heading & Quick Picks */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-1 sm:pb-2">
           <div className="space-y-1.5">
             <h2 className="text-[28px] sm:text-[36px] font-semibold tracking-[-0.02em] text-[#0b0c0e] leading-tight">
-              Check PUBG FPS on your mobile
+              Check {game.shortName} FPS on your mobile
             </h2>
             <p className="text-base text-[#0b0c0e] max-w-[54ch]">
-              Enter any phone name below (partial names or typos work) and switch graphics presets for instant results.
+              All graphics presets appear together after you choose your phone. See {game.presets.join(', ')} FPS without choosing a preset.
             </p>
           </div>
 
@@ -162,6 +179,25 @@ Check yours at ${shareUrl}`;
             ))}
           </div>
         </div>
+
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-semibold text-[#0b0c0e] mb-2">Select game</legend>
+          <div className="flex flex-wrap gap-2">
+            {GAMES.map((option) => (
+              <button key={option.slug} type="button" aria-pressed={selectedGame === option.slug}
+                onClick={() => {
+                  soundEffects.playClick();
+                  setSelectedGame(option.slug);
+                  setGamingMinutes(0);
+                  setCopied(false);
+                  if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+                }}
+                className={`rounded-md px-4 py-3 text-sm sm:text-base font-semibold transition-colors cursor-pointer ${selectedGame === option.slug ? 'bg-[#1f2de6] text-white' : 'bg-[#eef0f3] text-[#0b0c0e] hover:bg-[#e2e5ea]'}`}>
+                {option.name}
+              </button>
+            ))}
+          </div>
+        </fieldset>
 
         {/* Main Interactive Calculator Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
@@ -264,7 +300,9 @@ Check yours at ${shareUrl}`;
 
                     {/* Matching Results */}
                     <div className="space-y-1">
-                      {filteredDevices.map((device) => (
+                      {filteredDevices.map((device) => {
+                        const preview = getGamePerformance(device, selectedGame, game.presets[0], game.modes[0]);
+                        return (
                         <button
                           key={`${device.id}-${device.slug}`}
                           type="button"
@@ -283,15 +321,15 @@ Check yours at ${shareUrl}`;
                           </div>
                           <span
                             className={`text-sm font-semibold tabular-nums px-2 py-0.5 rounded ml-2 shrink-0 ${
-                              device.maxSupportedFps === 0
+                              preview.confidence === 'Unsupported'
                                 ? 'bg-[#fee2e2] text-[#b91c1c]'
                                 : 'bg-[#e2e5ea] text-[#0b0c0e]'
                             }`}
                           >
-                            {device.maxSupportedFps === 0 ? 'Unsupported' : `${device.maxSupportedFps} FPS`}
+                            {preview.fps === null ? 'No estimate' : preview.confidence === 'Unsupported' ? 'Unsupported' : `${preview.fps} FPS${isPubg ? '' : ' est.'}`}
                           </span>
                         </button>
-                      ))}
+                      ); })}
                       {filteredDevices.length === 0 && (
                         <div className="p-4 text-center text-sm text-[#3d4350]">
                           No phones matched &ldquo;{searchQuery}&rdquo;. Try checking the model number or clearing brand filter.
@@ -369,57 +407,6 @@ Check yours at ${shareUrl}`;
               </div>
             </div>
 
-            {/* Graphics Mode Segmented Selector */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-[#0b0c0e]">Graphics preset</span>
-                <span className="text-sm text-[#3d4350]">Select preset to see FPS cap</span>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                {graphicsModes.map((mode) => {
-                  const isSupported = selectedDevice
-                    ? selectedDevice.graphicsModes[mode]?.supported
-                    : true;
-                  const isSelected = selectedGraphics === mode;
-                  return (
-                    <button
-                      key={mode}
-                      type="button"
-                      onClick={() => {
-                        soundEffects.playClick();
-                        setSelectedGraphics(mode);
-                      }}
-                      className={`py-2.5 px-3 rounded-md text-left last:col-span-2 sm:last:col-span-1 transition-colors duration-150 cursor-pointer ${
-                        isSelected
-                          ? 'bg-[#1f2de6] text-white'
-                          : isSupported
-                          ? 'bg-[#eef0f3] text-[#0b0c0e] hover:bg-[#e2e5ea]'
-                          : 'bg-[#f6f7f9] text-[#3d4350] opacity-75'
-                      }`}
-                    >
-                      <div className="text-base font-medium leading-tight">{mode}</div>
-                      <div
-                        className={`text-sm tabular-nums mt-0.5 ${
-                          isSelected
-                            ? 'text-white/90'
-                            : isSupported
-                            ? 'text-[#3d4350]'
-                            : 'text-[#b91c1c]'
-                        }`}
-                      >
-                        {!selectedDevice
-                          ? 'Select phone'
-                          : isSupported
-                          ? `${selectedDevice.graphicsModes[mode].estimatedFps} FPS`
-                          : 'Locked'}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* Match Duration / Heat Simulator Slider */}
             {selectedDevice && baseFpsResult?.setting.supported && (
               <div className="p-4 rounded-md bg-[#eef0f3] space-y-2.5">
@@ -462,12 +449,17 @@ Check yours at ${shareUrl}`;
                 </div>
               </div>
             )}
+            {selectedDevice && (
+              <div aria-live="polite">
+                <GamePerformanceResults device={selectedDevice} gameSlug={selectedGame} />
+              </div>
+            )}
           </div>
 
           {/* Right Panel: Instant Live Readout */}
-          <div data-ui="fps-readout" className="lg:col-span-5 rounded-lg bg-[#eef0f3] p-5 sm:p-6 space-y-5">
+          <div data-ui="fps-readout" aria-live="polite" className="lg:col-span-5 rounded-lg bg-[#eef0f3] p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-[#3d4350]">Estimated live framerate</span>
+              <span className="text-sm font-medium text-[#3d4350]">{isPubg ? 'Smooth preset · Thermal preview' : `${game.shortName} · Estimated FPS`}</span>
               {selectedDevice ? (
                 <button
                   type="button"
@@ -486,6 +478,7 @@ Check yours at ${shareUrl}`;
               )}
             </div>
 
+            {isPubg ? <>
             <FpsGauge
               fps={currentDisplayFps}
               isEmpty={!selectedDevice}
@@ -588,43 +581,45 @@ Check yours at ${shareUrl}`;
               </div>
             )}
 
+            </> : <EstimatedGameReadout gameSlug={selectedGame} device={selectedDevice} />}
+
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               {selectedDevice ? (
                 <>
                   <Link
-                    href={`/devices/${selectedDevice.brandSlug}/${selectedDevice.slug}`}
+                    href={gameDeviceUrl(selectedGame, selectedDevice)}
                     onClick={() => soundEffects.playClick()}
                     className="text-base font-medium text-[#1f2de6] hover:underline inline-flex items-center gap-1"
                   >
-                    <span>Open full hardware review</span>
+                    <span>Open {game.shortName} device page</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
-                  <Link
+                  {isPubg && <Link
                     href={`/compare?phone1=${selectedDevice.id}`}
                     rel="nofollow"
                     onClick={() => soundEffects.playClick()}
                     className="text-sm font-medium text-[#0b0c0e] bg-[#ffffff] hover:bg-[#e2e5ea] px-3.5 py-2 rounded-md transition-colors duration-150"
                   >
                     Compare against another phone
-                  </Link>
+                  </Link>}
                 </>
               ) : (
                 <>
                   <Link
-                    href="/devices"
+                    href={`/${selectedGame}/devices`}
                     onClick={() => soundEffects.playClick()}
                     className="text-base font-medium text-[#1f2de6] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Browse all {DEVICES_DATA.length.toLocaleString()} devices</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
-                  <Link
+                  {isPubg && <Link
                     href="/compare"
                     onClick={() => soundEffects.playClick()}
                     className="text-sm font-medium text-[#0b0c0e] bg-[#ffffff] hover:bg-[#e2e5ea] px-3.5 py-2 rounded-md transition-colors duration-150"
                   >
                     Compare two phones
-                  </Link>
+                  </Link>}
                 </>
               )}
             </div>

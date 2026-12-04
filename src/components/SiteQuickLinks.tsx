@@ -7,6 +7,9 @@ interface QuickLinkItem {
 
 const CORE_LINKS: QuickLinkItem[] = [
   { label: 'Home', href: '/' },
+  { label: 'All Games', href: '/games' },
+  { label: 'COD Mobile FPS', href: '/call-of-duty-mobile/fps-checker' },
+  { label: 'Free Fire FPS', href: '/free-fire/fps-checker' },
   { label: 'FPS Checker', href: '/fps-checker' },
   { label: 'All Devices', href: '/devices' },
   { label: 'Compare Phones', href: '/compare' },

@@ -5,9 +5,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Zap, Smartphone, Scale, BookOpen, ArrowUp, Volume2, VolumeX } from 'lucide-react';
 import { soundEffects } from '@/utils/soundEffects';
+import { getGame } from '@/lib/games';
 
 export const MobileBottomNav = () => {
   const pathname = usePathname();
+  const currentGame = getGame(pathname.split('/')[1]);
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [open, setOpen] = useState(false);
   const [showDock, setShowDock] = useState(false);
@@ -50,8 +52,9 @@ export const MobileBottomNav = () => {
   };
 
   const navItems = [
-    { label: 'FPS Checker', href: '/fps-checker', icon: Zap },
-    { label: 'All Devices', href: '/devices', icon: Smartphone },
+    { label: 'Choose Game', href: '/games', icon: Menu },
+    { label: 'FPS Checker', href: currentGame ? `/${currentGame.slug}/fps-checker` : '/fps-checker', icon: Zap },
+    { label: 'All Devices', href: currentGame ? `/${currentGame.slug}/devices` : '/devices', icon: Smartphone },
     { label: 'Compare Phones', href: '/compare', icon: Scale },
     { label: 'Guides', href: '/guides', icon: BookOpen }
   ];

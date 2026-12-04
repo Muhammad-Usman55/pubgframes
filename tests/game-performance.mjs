@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import Module, { createRequire } from 'node:module';
+import ts from 'typescript';
+
+const require = createRequire(import.meta.url);
+const originalResolve = Module._resolveFilename;
+Module._resolveFilename = function (request, parent, isMain, options) {
+  return originalResolve.call(this, request.startsWith('@/') ? path.join(process.cwd(), 'src', request.slice(2)) : request, parent, isMain, options);
+};
+require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true }, fileName: filename
+}).outputText, filename);
+
+const { DEVICES_DATA } = require('../src/data/devices.ts');
+const { GAMES, getGame, gameDeviceUrl } = require('../src/lib/games.ts');
+const { getGamePerformance } = require('../src/lib/gamePerformance.ts');
+const { getGamesSitemapEntries } = require('../src/lib/sitemapData.ts');
+assert.equal(getGame('unknown-game'), undefined);
+const urls = getGamesSitemapEntries('https://example.com').map((entry) => entry.url);
+assert.equal(new Set(urls).size, urls.length, 'No duplicate game URLs');
+let checked = 0;
+let estimated = 0;
+for (const game of GAMES) {
+  for (const device of DEVICES_DATA) {
+    assert(urls.includes(`https://example.com${gameDeviceUrl(game.slug, device)}`), `Missing route for ${game.slug}/${device.id}`);
+    for (const mode of game.modes) {
+      let previous = Infinity;
+      for (const preset of game.presets) {
+        const result = getGamePerformance(device, game.slug, preset, mode);
+        checked++;
+        if (game.slug === 'pubg-mobile') {
+          if (!device.isUnsupportedHardware && device.maxSupportedFps && device.graphicsModes[preset].supported) {
+            assert.equal(result.fps, device.graphicsModes[preset].estimatedFps, 'PUBG profile preserved');
+          }
+          continue;
+        }
+        assert.notEqual(result.confidence, 'Verified');
+        if (result.fps === null) {
+          assert.equal(result.min, null);
+          assert.equal(result.max, null);
+          continue;
+        }
+        estimated++;
+        assert.equal(result.confidence, 'Estimated');
+        assert(result.fps > 0 && Number.isFinite(result.fps));
+        assert(result.min <= result.fps && result.max >= result.fps);
+        assert(result.max <= (device.displayRefreshRate || 60), 'Estimate respects display refresh rate');
+        assert(result.fps <= previous, 'Increasing graphics quality must not increase FPS');
+        previous = result.fps;
+      }
+    }
+  }
+}
+const sample = { ...DEVICES_DATA[0], antutuScore: 1600000, ramOptions: ['8GB'], displayRefreshRate: 120 };
+const low = getGamePerformance(sample, 'call-of-duty-mobile', 'Low', 'Multiplayer');
+const br = getGamePerformance(sample, 'call-of-duty-mobile', 'Low', 'Battle Royale');
+assert(br.fps < low.fps, 'COD modes have independent workloads');
+assert.deepEqual(getGamePerformance({ ...sample, maxSupportedFps: 0, isUnsupportedHardware: true }, 'free-fire', 'Smooth'), getGamePerformance(sample, 'free-fire', 'Smooth'), 'PUBG compatibility flags do not leak into Free Fire');
+assert.equal(getGamePerformance({ ...sample, antutuScore: undefined }, 'free-fire', 'Smooth').fps, null);
+assert.equal(getGamePerformance({ ...sample, ramOptions: [] }, 'free-fire', 'Smooth').fps, null);
+assert(getGamePerformance({ ...sample, ramOptions: ['512MB'] }, 'free-fire', 'Smooth').fps < getGamePerformance(sample, 'free-fire', 'Smooth').fps);
+assert.throws(() => getGamePerformance(sample, 'free-fire', 'HDR'));
+assert.throws(() => getGamePerformance(sample, 'call-of-duty-mobile', 'Low', 'Classic'));
+console.log(`PASS: ${DEVICES_DATA.length} devices × 3 games; ${checked} preset/mode combinations, ${estimated} new-game estimates, ${urls.length} unique sitemap URLs.`);

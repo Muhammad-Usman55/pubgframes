@@ -40,12 +40,12 @@ export const metadata: Metadata = {
   keywords: [
     'PUBG FPS Checker',
     'PUBG Mobile FPS Calculator',
-    'PUBG FPS for My Phone',
+    'Call of Duty Mobile FPS Checker',
+    'Free Fire FPS Checker',
     'PUBG Mobile Supported Devices',
     'PUBG 90 FPS Phones',
     'PUBG 120 FPS Phones',
-    'PUBG Mobile Benchmark',
-    'Snapdragon vs Dimensity PUBG'
+    'Mobile Gaming Benchmark'
   ],
   authors: [{ name: 'PUBGFrames Hardware Lab' }],
   creator: 'PUBGFrames',

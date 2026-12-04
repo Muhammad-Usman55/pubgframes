@@ -1,5 +1,27 @@
 # PUBGFrames (PUBG Mobile FPS & Hardware Gaming Database)
 
+## Multi-game pages
+
+The shared device catalog now has separate PUBG Mobile, Call of Duty Mobile and Free Fire pages. Start at `/games` or use these routes with `game` set to `pubg-mobile`, `call-of-duty-mobile`, or `free-fire`:
+
+- `/{game}` — game overview and calculator
+- `/{game}/fps-checker` — searchable FPS calculator
+- `/{game}/devices` — complete brand directory
+- `/{game}/devices/{brand}` — every model for a brand
+- `/{game}/devices/{brand}/{model}` — dedicated game/device profile
+
+Selecting a phone shows every graphics preset together without a preset or game-mode dropdown. COD Mobile displays both Multiplayer and Battle Royale results. The original PUBG checker also shows all presets immediately, with its separate Smooth thermal preview retained.
+
+The home page and game pages share the same FPS meter and search interface. The game selector switches between PUBG Mobile, COD Mobile and Free Fire while retaining the selected phone. COD Mobile shows separate estimated meters for Multiplayer and Battle Royale; Free Fire shows an estimated Smooth meter. PUBG thermal and battery metrics remain specific to PUBG. Search badges, copied summaries and device links follow the selected game.
+
+Existing `/fps-checker` and `/devices/...` URLs retain their PUBG behavior. New routes validate the exact game, brand and model; all catalog devices have routes and sitemap entries. Builds prerender a representative subset; remaining valid pages render on request. `npm run build` regenerates all sitemaps, including `/games/sitemap.xml`.
+
+COD Mobile and standard Free Fire use explicitly labeled **Estimated** results, not verified benchmarks. The independent model in `src/lib/gamePerformance.ts` uses catalog AnTuTu score, RAM, display refresh rate, graphics workload and COD Multiplayer/Battle Royale mode. Its conservative ceilings are modeling choices, not official device unlock claims. It does not reuse PUBG compatibility flags or PUBG FPS limits. Devices missing score or RAM data display **Estimate unavailable**. Free Fire MAX is not included.
+
+Run `npm run test:games` to check every device/preset/mode combination, PUBG data preservation, estimate bounds, missing-data handling and complete game sitemap coverage.
+
+For production route checks, start the built app on port 3100 and run `npm run test:game-routes` (or set `TEST_BASE_URL` to another local server). This checks game hubs, calculators, prerendered and on-demand device pages, legacy PUBG pages, canonical URLs, invalid game/brand/model combinations and sitemap delivery.
+
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)

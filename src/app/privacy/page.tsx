@@ -8,6 +8,10 @@ export const metadata: Metadata = {
     'PUBGFrames Privacy Policy covering Google AdSense cookies, analytics telemetry, GDPR/CCPA rights, and data protection standards.',
   alternates: {
     canonical: `${getSiteUrl()}/privacy-policy`
+  },
+  robots: {
+    index: false,
+    follow: true
   }
 };
 

@@ -268,10 +268,19 @@ function CompareContent() {
     };
   }, []);
 
+  const syncCompareUrl = useCallback((nextA: DeviceInfo, nextB: DeviceInfo) => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    params.set('phone1', nextA.id);
+    params.set('phone2', nextB.id);
+    window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+  }, []);
+
   const handleSwap = () => {
     soundEffects.playClick();
     setDeviceA(deviceB);
     setDeviceB(deviceA);
+    syncCompareUrl(deviceB, deviceA);
   };
 
   const handleShare = () => {
@@ -328,6 +337,7 @@ function CompareContent() {
                 const d2 = DEVICES_DATA.find((d) => d.id === battle.p2);
                 if (d1) setDeviceA(d1);
                 if (d2) setDeviceB(d2);
+                syncCompareUrl(d1 || deviceA, d2 || deviceB);
               }}
               className="px-3 py-1.5 rounded-md bg-[#e2e5ea] hover:bg-[#d5d9e0] text-[#0b0c0e] font-medium transition-colors duration-150 cursor-pointer"
             >
@@ -344,14 +354,20 @@ function CompareContent() {
             label="Device 1"
             inputId="compare-search-1"
             selected={deviceA}
-            onSelect={setDeviceA}
+            onSelect={(nextA) => {
+              setDeviceA(nextA);
+              syncCompareUrl(nextA, deviceB);
+            }}
             accentColor="#1f2de6"
           />
           <SearchableDeviceSelect
             label="Device 2"
             inputId="compare-search-2"
             selected={deviceB}
-            onSelect={setDeviceB}
+            onSelect={(nextB) => {
+              setDeviceB(nextB);
+              syncCompareUrl(deviceA, nextB);
+            }}
             accentColor="#166534"
           />
         </div>
