@@ -90,8 +90,6 @@ const robotsTxt = [
   'User-agent: *',
   'Allow: /',
   'Disallow: /api/',
-  'Disallow: /admin',
-  'Disallow: /todos',
   '',
   `Sitemap: ${baseUrl}/sitemap-index.xml`,
   `Sitemap: ${baseUrl}/sitemap.xml`,

@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
 
     if (body.type === 'pageview' && body.path) {
       const cleanPath = body.path.slice(0, 240);
-      if (cleanPath.startsWith('/admin') || cleanPath.startsWith('/api')) {
+      if (cleanPath.startsWith('/api')) {
         return NextResponse.json({ ok: true, persisted: 'skipped' });
       }
 

@@ -95,9 +95,6 @@ async function runQA() {
   });
   assert(badContactRes.status === 400, 'Contact API rejects malformed email and short message');
 
-  const adminSessionRes = await fetch(`${BASE_URL}/api/admin/session`);
-  assert(adminSessionRes.status === 401, 'Admin session API blocks unauthenticated requests with 401');
-
   // 3. Multi-Brand Device Pages & Deep Tech Specs
   console.log('\n--- TEST SUITE 3: Device Deep Specs & Graphics Performance ---');
   const sampleDevices = [
@@ -126,18 +123,16 @@ async function runQA() {
     assert(/battery|mah/i.test(res.text), `Device page displays Battery details`);
   }
 
-  // 4. Admin Authentication & Console Pages
-  console.log('\n--- TEST SUITE 4: Admin Security & Console Pages ---');
-  const adminLogin = await fetchRoute('/admin/login');
-  assert(adminLogin.status === 200, 'Admin Login /admin/login returns HTTP 200');
-  assert(/admin|login/i.test(adminLogin.text), 'Admin Login page renders authentication UI');
-  assert(!adminLogin.text.includes('@oZhQ95XP'), 'Admin Login page hides raw security password from public view');
-  assert(!adminLogin.text.includes('usmanshahidhnd2108@gmail.com'), 'Admin Login page conceals real admin email from public view');
-  assert(adminLogin.text.includes('admin@pubgframes.internal'), 'Admin Login page uses safe generic internal placeholder');
-
-  const adminDashboard = await fetchRoute('/admin');
-  assert(adminDashboard.status === 200, 'Admin Dashboard /admin returns HTTP 200');
-  assert(/admin|console|dashboard|devices|supabase/i.test(adminDashboard.text), 'Admin Dashboard renders management UI structure');
+  // 4. Removed Legacy Routes Verification
+  console.log('\n--- TEST SUITE 4: Removed Admin & Starter Routes ---');
+  for (const deadRoute of ['/admin', '/admin/login', '/api/admin/login', '/todos']) {
+    const deadRes = await fetch(`${BASE_URL}${deadRoute}`);
+    const deadHtml = await deadRes.text();
+    assert(
+      deadRes.status === 404 || deadHtml.includes('name="robots" content="noindex"'),
+      `Removed route ${deadRoute} is not active`
+    );
+  }
 
   // 5. Database Schema & Data Integrity Tests
   console.log('\n--- TEST SUITE 5: In-Memory Device Database Integrity Check ---');

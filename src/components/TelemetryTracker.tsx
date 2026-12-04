@@ -9,7 +9,7 @@ export function TelemetryTracker() {
   const lastTrackedPath = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!pathname || pathname.startsWith('/admin') || lastTrackedPath.current === pathname) {
+    if (!pathname || lastTrackedPath.current === pathname) {
       return;
     }
     lastTrackedPath.current = pathname;

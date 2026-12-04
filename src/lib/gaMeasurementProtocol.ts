@@ -1,24 +1,34 @@
 import crypto from 'node:crypto';
 import type { NextRequest } from 'next/server';
-import { readServerEnv } from '@/lib/adminSessionToken';
 import { getGaMeasurementId } from '@/lib/siteConfig';
 
 const GA4_COLLECT_ENDPOINT = 'https://www.google-analytics.com/mp/collect';
 
-export interface Ga4ServerEventOptions {
+function readServerEnv(...names: string[]): string {
+  for (const name of names) {
+    const raw = process.env[name];
+    if (typeof raw === 'string') {
+      const cleaned = raw.trim().replace(/^['"]|['"]$/g, '').trim();
+      if (cleaned) return cleaned;
+    }
+  }
+  return '';
+}
+
+interface Ga4ServerEventOptions {
   eventName: string;
   params?: Record<string, string | number | boolean | undefined>;
   request?: NextRequest;
   clientId?: string;
 }
 
-export interface Ga4SendResult {
+interface Ga4SendResult {
   sent: boolean;
   reason?: 'missing_measurement_id' | 'missing_api_secret' | 'invalid_event_name' | 'request_failed';
   status?: number;
 }
 
-export function getServerGaMeasurementId(): string | null {
+function getServerGaMeasurementId(): string | null {
   const fromServerEnv = readServerEnv('GA_MEASUREMENT_ID', 'GA4_MEASUREMENT_ID');
   if (/^G-[A-Z0-9]{6,16}$/i.test(fromServerEnv)) {
     return fromServerEnv;
@@ -26,19 +36,15 @@ export function getServerGaMeasurementId(): string | null {
   return getGaMeasurementId();
 }
 
-export function getGa4ApiSecret(): string {
+function getGa4ApiSecret(): string {
   return readServerEnv('GA4_API_SECRET', 'GA_MEASUREMENT_PROTOCOL_SECRET');
-}
-
-export function isGa4MeasurementProtocolConfigured(): boolean {
-  return Boolean(getServerGaMeasurementId() && getGa4ApiSecret());
 }
 
 /**
  * Extracts GA4 `client_id` from the browser `_ga` cookie (`GA1.1.<x>.<y>`)
  * when available, otherwise derives a stable anonymous fallback id.
  */
-export function resolveGa4ClientId(request?: NextRequest, explicitClientId?: string): string {
+function resolveGa4ClientId(request?: NextRequest, explicitClientId?: string): string {
   if (explicitClientId && /^\d+\.\d+$/.test(explicitClientId.trim())) {
     return explicitClientId.trim();
   }

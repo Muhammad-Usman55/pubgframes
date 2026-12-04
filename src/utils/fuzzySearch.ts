@@ -99,7 +99,7 @@ export function prewarmDeviceSearchIndex(devices: DeviceInfo[]): void {
 /**
  * Fast Levenshtein distance calculation for typo tolerance using reusable typed-array scratchpad
  */
-export function levenshteinDistance(a: string, b: string): number {
+function levenshteinDistance(a: string, b: string): number {
   if (a === b) return 0;
   const aLen = a.length;
   const bLen = b.length;

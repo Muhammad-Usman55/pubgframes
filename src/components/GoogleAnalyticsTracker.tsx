@@ -23,7 +23,7 @@ export function GoogleAnalyticsTracker({
   const isFirstNavigation = useRef(true);
 
   useEffect(() => {
-    if (!gaId || !pathname || pathname.startsWith('/admin')) return;
+    if (!gaId || !pathname) return;
 
     // Initial page load is sent automatically by <head> gtag('config', ...) or Script tag below
     if (isFirstNavigation.current) {

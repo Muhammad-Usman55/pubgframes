@@ -43,7 +43,7 @@ export default function CookiePolicyPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">1. What cookies and storage we use</h2>
           <p>
-            Cookies are small text files stored in your web browser to preserve interface preferences, measure site traffic, deliver relevant advertising, and protect secure admin sessions. PUBGFrames never stores game passwords or payment credentials.
+            Cookies are small text files stored in your web browser to preserve interface preferences, remember privacy consent choices, measure site traffic, and deliver relevant advertising. PUBGFrames never stores game passwords or payment credentials.
           </p>
         </section>
 

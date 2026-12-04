@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 
 const CONSENT_STORAGE_KEY = 'pubgframes_cookie_consent_v1';
 
@@ -21,11 +20,9 @@ function applyGoogleConsent(decision: ConsentDecision) {
 
 /** Lightweight, zero-CLS cookie consent notice supporting GDPR/AdSense transparency. */
 export function CookieConsentBanner() {
-  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (pathname?.startsWith('/admin')) return;
     try {
       const saved = window.localStorage.getItem(CONSENT_STORAGE_KEY) as ConsentDecision | null;
       if (saved === 'accepted' || saved === 'essential') {
@@ -37,7 +34,7 @@ export function CookieConsentBanner() {
     } catch {
       return;
     }
-  }, [pathname]);
+  }, []);
 
   const handleDecision = (decision: ConsentDecision) => {
     try {
@@ -49,7 +46,7 @@ export function CookieConsentBanner() {
     setVisible(false);
   };
 
-  if (!visible || pathname?.startsWith('/admin')) {
+  if (!visible) {
     return null;
   }
 
