@@ -1,9 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sendGa4MeasurementEvent } from '@/lib/gaMeasurementProtocol';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { createAdminClient } from '@/utils/supabase/admin';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const CONTACT_WINDOW_MS = 15 * 60 * 1000;
+const CONTACT_MAX_REQUESTS = 8;
+
 export async function POST(request: NextRequest) {
+  const limit = checkRateLimit(`contact:${getClientIp(request)}`, CONTACT_MAX_REQUESTS, CONTACT_WINDOW_MS);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many submissions in a short time. Please try again in a few minutes.' },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } }
+    );
+  }
+
   try {
     const body = (await request.json()) as {
       name?: string;
@@ -20,6 +33,20 @@ export async function POST(request: NextRequest) {
     if (!name || !email || !message) {
       return NextResponse.json(
         { error: 'Please complete your name, email address, and message.' },
+        { status: 400 }
+      );
+    }
+
+    if (!EMAIL_REGEX.test(email) || email.length > 160) {
+      return NextResponse.json(
+        { error: 'Please enter a valid email address.' },
+        { status: 400 }
+      );
+    }
+
+    if (message.length < 8) {
+      return NextResponse.json(
+        { error: 'Please include a short description of your benchmark or inquiry (at least 8 characters).' },
         { status: 400 }
       );
     }

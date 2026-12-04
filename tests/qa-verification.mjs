@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const BASE_URL = 'http://localhost:3000';
+const BASE_URL = process.env.TEST_BASE_URL || 'http://127.0.0.1:3100';
 
 const testResults = {
   total: 0,
@@ -49,6 +49,11 @@ async function runQA() {
     { path: '/about', checkText: 'PUBGFrames' },
     { path: '/contact', checkText: 'Contact' },
     { path: '/disclaimer', checkText: 'Disclaimer' },
+    { path: '/games', checkText: 'Choose your game' },
+    { path: '/mobile-legends-bang-bang', checkText: 'Mobile Legends' },
+    { path: '/league-of-legends-wild-rift', checkText: 'Wild Rift' },
+    { path: '/pokemon-unite', checkText: 'Pokémon UNITE' },
+    { path: '/cookie-policy', checkText: 'Cookie Policy' },
     { path: '/privacy', checkText: 'Privacy' },
     { path: '/privacy-policy', checkText: 'Privacy' },
     { path: '/terms', checkText: 'Terms' },
@@ -72,6 +77,26 @@ async function runQA() {
   assert(robots.status === 200, 'Robots /robots.txt returns HTTP 200');
   assert(/user-agent:\s*\*/i.test(robots.text), 'Robots.txt has wildcard User-agent rule');
   assert(/sitemap:\s*https?:\/\//i.test(robots.text), 'Robots.txt defines Sitemap location');
+
+  const adsTxt = await fetchRoute('/ads.txt');
+  assert(adsTxt.status === 200 && adsTxt.text.includes('pub-1672363375576063'), 'AdSense /ads.txt returns HTTP 200 with publisher ID');
+
+  const sitemapIndex = await fetchRoute('/sitemap-index.xml');
+  assert(sitemapIndex.status === 200 && sitemapIndex.text.includes('<sitemapindex'), 'Sitemap index /sitemap-index.xml is valid XML');
+
+  const healthRes = await fetch(`${BASE_URL}/api/health`);
+  const healthJson = await healthRes.json();
+  assert(healthRes.status === 200 && healthJson.ok === true && healthJson.games === 13, 'Health endpoint /api/health confirms 13 games healthy');
+
+  const badContactRes = await fetch(`${BASE_URL}/api/contact`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Test', email: 'not-an-email', message: 'hi' })
+  });
+  assert(badContactRes.status === 400, 'Contact API rejects malformed email and short message');
+
+  const adminSessionRes = await fetch(`${BASE_URL}/api/admin/session`);
+  assert(adminSessionRes.status === 401, 'Admin session API blocks unauthenticated requests with 401');
 
   // 3. Multi-Brand Device Pages & Deep Tech Specs
   console.log('\n--- TEST SUITE 3: Device Deep Specs & Graphics Performance ---');
