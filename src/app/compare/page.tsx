@@ -13,6 +13,7 @@ import { soundEffects } from '@/utils/soundEffects';
 import Link from 'next/link';
 import { AdBanner } from '@/components/AdBanner';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
+import { GAMES, gameDeviceUrl } from '@/lib/games';
 
 const GRAPHICS_TIERS: GraphicsTier[] = ['Smooth', 'Balanced', 'HD', 'HDR', 'Ultra HD'];
 
@@ -527,6 +528,30 @@ function CompareContent() {
           <Link href={`/devices/${deviceB.brandSlug}/${deviceB.slug}`} className="font-medium text-[#14532d] hover:underline">
             Read {formatDeviceName(deviceB.brand, deviceB.model)} review
           </Link>
+        </div>
+
+        <div className="pt-3 border-t border-[#cfd4dd] space-y-2 text-xs">
+          <p className="font-semibold text-[#3d4350]">Check these phones in other games:</p>
+          <div className="flex flex-wrap gap-2">
+            {GAMES.filter((g) => g.slug !== 'pubg-mobile').map((game) => (
+              <Link
+                key={`a-${game.slug}`}
+                href={gameDeviceUrl(game.slug, deviceA)}
+                className="px-2.5 py-1 rounded bg-[#ffffff] hover:bg-[#eef0f3] text-[#1f2de6] font-medium"
+              >
+                {formatDeviceName(deviceA.brand, deviceA.model)} ({game.shortName})
+              </Link>
+            ))}
+            {GAMES.filter((g) => g.slug !== 'pubg-mobile').map((game) => (
+              <Link
+                key={`b-${game.slug}`}
+                href={gameDeviceUrl(game.slug, deviceB)}
+                className="px-2.5 py-1 rounded bg-[#ffffff] hover:bg-[#eef0f3] text-[#14532d] font-medium"
+              >
+                {formatDeviceName(deviceB.brand, deviceB.model)} ({game.shortName})
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
 

@@ -11,6 +11,7 @@ import { formatDeviceName } from '@/utils/formatDeviceName';
 import { trackSearchQuery } from '@/lib/analytics';
 import { Search, X } from 'lucide-react';
 import { AdBanner } from '@/components/AdBanner';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 const POPULAR_BRAND_SLUGS = ['apple', 'samsung', 'poco', 'xiaomi', 'oneplus', 'iqoo', 'redmagic', 'asus', 'realme', 'infinix'];
 type FpsFilterValue = 'All' | '120' | '90' | '60' | '40' | 'Unsupported';
@@ -485,6 +486,8 @@ export default function DevicesCatalogPage() {
           ))}
         </div>
       </section>
+
+      <SiteQuickLinks excludePath="/devices" includeInfoPages />
     </div>
   );
 }

@@ -3,27 +3,37 @@ import { GAMES, gameDeviceUrl, type GameSlug } from '@/lib/games';
 
 export function GameLinks({
   current,
-  device
+  device,
+  brandSlug
 }: {
   current?: GameSlug;
   device?: { brandSlug: string; slug: string };
+  brandSlug?: string;
 }) {
   return (
     <nav aria-label="Choose a game" className="flex flex-wrap gap-1.5 sm:gap-2">
-      {GAMES.map((game) => (
-        <Link
-          key={game.slug}
-          href={device ? gameDeviceUrl(game.slug, device) : `/${game.slug}/fps-checker`}
-          aria-current={current === game.slug ? 'page' : undefined}
-          className={`rounded-md border px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${
-            current === game.slug
-              ? 'border-[#1f2de6] bg-[#1f2de6] text-white'
-              : 'border-[#e2e5ea] bg-white text-[#0b0c0e] hover:bg-[#eef0f3]'
-          }`}
-        >
-          {game.name}
-        </Link>
-      ))}
+      {GAMES.map((game) => {
+        const href = device
+          ? gameDeviceUrl(game.slug, device)
+          : brandSlug
+            ? `/${game.slug}/devices/${brandSlug}`
+            : `/${game.slug}/fps-checker`;
+
+        return (
+          <Link
+            key={game.slug}
+            href={href}
+            aria-current={current === game.slug ? 'page' : undefined}
+            className={`rounded-md border px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${
+              current === game.slug
+                ? 'border-[#1f2de6] bg-[#1f2de6] text-white'
+                : 'border-[#e2e5ea] bg-white text-[#0b0c0e] hover:bg-[#eef0f3]'
+            }`}
+          >
+            {game.name}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

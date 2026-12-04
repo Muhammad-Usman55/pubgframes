@@ -8,6 +8,8 @@ import { formatDeviceName } from '@/utils/formatDeviceName';
 import { GraphicsTier } from '@/types/device';
 import { AdBanner } from '@/components/AdBanner';
 import { GameLinks } from '@/components/GameLinks';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
+import { GAMES, gameDeviceUrl } from '@/lib/games';
 import { Check, X as CloseIcon, ChevronRight, AlertTriangle, ArrowUpRight } from 'lucide-react';
 
 interface DeviceDetailProps {
@@ -499,6 +501,31 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
           )}
         </section>
       )}
+
+      {/* Cross-Game Device Links */}
+      <section className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg sm:text-xl font-semibold text-[#0b0c0e]">
+            Check {insights.displayName} in All {GAMES.length} Games
+          </h2>
+          <Link href="/games" className="text-[14px] font-medium text-[#1f2de6] hover:underline">
+            All {GAMES.length} game catalogs
+          </Link>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {GAMES.filter((g) => g.slug !== 'pubg-mobile').map((game) => (
+            <Link
+              key={game.slug}
+              href={gameDeviceUrl(game.slug, device)}
+              className="px-3.5 py-2 rounded-md bg-[#f6f7f9] hover:bg-[#eef0f3] border border-[#e2e5ea] text-[14px] font-medium text-[#0b0c0e] transition-colors"
+            >
+              {insights.displayName} in {game.name} →
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <SiteQuickLinks includePopularBrands includeInfoPages />
     </div>
   );
 }

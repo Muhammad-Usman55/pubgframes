@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DEVICES_DATA, getDevicesByBrand, getBrandDirectory } from '@/data/devices';
 import { formatDeviceName } from '@/utils/formatDeviceName';
+import { GameLinks } from '@/components/GameLinks';
+import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { ChevronRight } from 'lucide-react';
 
 interface BrandPageProps {
@@ -58,6 +60,8 @@ export default async function BrandCatalogPage({ params }: BrandPageProps) {
         <ChevronRight className="w-4 h-4" />
         <span className="text-[#0b0c0e] font-medium">{brandName}</span>
       </nav>
+
+      <GameLinks current="pubg-mobile" brandSlug={canonicalBrandSlug} />
 
       <div className="p-6 sm:p-10 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-3">
         <p className="text-[14px] font-medium text-[#1f2de6] tabular-nums">
@@ -164,6 +168,8 @@ export default async function BrandCatalogPage({ params }: BrandPageProps) {
           </div>
         </section>
       )}
+
+      <SiteQuickLinks includeInfoPages />
     </div>
   );
 }

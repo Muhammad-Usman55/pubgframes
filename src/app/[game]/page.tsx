@@ -102,7 +102,7 @@ export default async function GamePage({ params }: Props) {
 
       <GameMethodology game={game.slug} />
 
-      <SiteQuickLinks includePopularBrands />
+      <SiteQuickLinks includePopularBrands includeInfoPages />
     </div>
   );
 }

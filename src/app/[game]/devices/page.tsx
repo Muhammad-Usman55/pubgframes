@@ -92,7 +92,7 @@ export default async function DevicesPage({ params }: Props) {
 
       <GameMethodology game={game.slug} />
 
-      <SiteQuickLinks excludePath={`/${game.slug}/devices`} includePopularBrands />
+      <SiteQuickLinks excludePath={`/${game.slug}/devices`} includePopularBrands includeInfoPages />
     </div>
   );
 }

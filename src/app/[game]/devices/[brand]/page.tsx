@@ -86,16 +86,21 @@ export default async function BrandPage({ params }: Props) {
         <span className="text-[#0b0c0e] font-medium">{brand.brand}</span>
       </nav>
 
-      <GameLinks current={game.slug} />
+      <GameLinks current={game.slug} brandSlug={brand.brandSlug} />
 
       <div className="p-6 sm:p-10 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[14px] font-medium text-[#1f2de6] tabular-nums">
             {devices.length} catalog devices
           </p>
-          <Link className="text-[14px] font-medium text-[#1f2de6] hover:underline" href={`/${game.slug}/devices`}>
-            ← All {brandDirectory.length} brands
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link className="text-[14px] font-medium text-[#0b0c0e] hover:text-[#1f2de6] hover:underline" href={`/devices/${brand.brandSlug}`}>
+              Main {brand.brand} PUBG hub →
+            </Link>
+            <Link className="text-[14px] font-medium text-[#1f2de6] hover:underline" href={`/${game.slug}/devices`}>
+              ← All {brandDirectory.length} brands
+            </Link>
+          </div>
         </div>
         <h1 className="text-[32px] sm:text-[44px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
           {brand.brand} {game.name} FPS
@@ -179,7 +184,7 @@ export default async function BrandPage({ params }: Props) {
         </section>
       )}
 
-      <SiteQuickLinks includePopularBrands />
+      <SiteQuickLinks includePopularBrands includeInfoPages />
     </div>
   );
 }

@@ -176,6 +176,12 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
           >
             Compare
           </Link>
+          <Link
+            href="/games"
+            className="px-4 py-3 rounded-md bg-[#1e222b] hover:bg-[#2a2f3b] text-white font-medium text-[15px]"
+          >
+            All 10 Games
+          </Link>
         </div>
       </div>
 

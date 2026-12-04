@@ -76,7 +76,7 @@ export default async function CheckerPage({ params }: Props) {
 
       <GameMethodology game={game.slug} />
 
-      <SiteQuickLinks excludePath={`/${game.slug}/fps-checker`} includePopularBrands />
+      <SiteQuickLinks excludePath={`/${game.slug}/fps-checker`} includePopularBrands includeInfoPages />
     </div>
   );
 }

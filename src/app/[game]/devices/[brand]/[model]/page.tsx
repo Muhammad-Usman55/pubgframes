@@ -284,14 +284,25 @@ export default async function DevicePage({ params }: Props) {
               <p key={idx}>{paragraph}</p>
             ))}
           </div>
-          {game.slug === 'pubg-mobile' && (
+          <div className="pt-2 space-y-2">
             <Link
-              className="inline-block text-[14px] font-medium text-[#1f2de6] hover:underline pt-1"
+              className="inline-block text-[14px] font-medium text-[#1f2de6] hover:underline"
               href={`/devices/${device.brandSlug}/${device.slug}`}
             >
-              Open full PUBG benchmark review, thermal draw &amp; pros/cons →
+              Read full {name} PUBG Mobile benchmark review, thermal draw &amp; pros/cons →
             </Link>
-          )}
+            <div className="pt-2 border-t border-[#e2e5ea] flex flex-wrap gap-3 text-[13px]">
+              <Link className="text-[#1f2de6] hover:underline font-medium" href="/guides/how-to-improve-pubg-fps-and-reduce-lag">
+                How to reduce lag &amp; boost FPS
+              </Link>
+              <Link className="text-[#1f2de6] hover:underline font-medium" href="/guides/phones-that-never-drop-fps-in-pubg-mobile">
+                Zero-throttling gaming phones
+              </Link>
+              <Link className="text-[#1f2de6] hover:underline font-medium" href="/guides/mobile-gaming-cooling-and-thermal-throttling-guide">
+                Prevent overheating &amp; FPS drops
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -365,7 +376,7 @@ export default async function DevicePage({ params }: Props) {
         </section>
       )}
 
-      <SiteQuickLinks includePopularBrands />
+      <SiteQuickLinks includePopularBrands includeInfoPages />
     </div>
   );
 }
