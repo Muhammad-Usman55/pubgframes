@@ -1,13 +1,21 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { SlidersHorizontal } from 'lucide-react';
+import { SlidersHorizontal, Cpu, BatteryCharging, Flame } from 'lucide-react';
+import { GAMES, GAME_DETAIL_META, getGame, type GameSlug } from '@/lib/games';
 import { soundEffects } from '@/utils/soundEffects';
 
-export const GraphicsComparisonSection = () => {
-  const [selectedMode, setSelectedMode] = useState<'Smooth' | 'Balanced' | 'HD' | 'Ultra HD'>('Smooth');
+export const GraphicsComparisonSection = ({
+  initialGame = 'pubg-mobile'
+}: {
+  initialGame?: GameSlug;
+}) => {
+  const [selectedGame, setSelectedGame] = useState<GameSlug>(initialGame);
+  const game = getGame(selectedGame)!;
+  const presets = GAME_DETAIL_META[selectedGame].presetsComparison;
+  const [selectedPresetName, setSelectedPresetName] = useState<string>(presets[0].preset);
+
   const positionRef = useRef(50);
   const pendingXRef = useRef<number | null>(null);
   const rafIdRef = useRef<number | null>(null);
@@ -16,50 +24,9 @@ export const GraphicsComparisonSection = () => {
   const overlayRef = useRef<HTMLDivElement>(null);
   const dividerRef = useRef<HTMLDivElement>(null);
 
-  const modes = [
-    {
-      id: 'Smooth' as const,
-      name: 'Smooth',
-      fpsTag: 'Up to 120 FPS',
-      image: '/gameplay/smooth-real.jpg',
-      tagline: 'Tournament standard clarity',
-      frametime: '8.3 ms frame pacing',
-      battery: '~14% battery / hr',
-      description: 'Turns off grass shadows and ambient blur so enemies stand out cleanly and your screen refreshes as fast as possible.'
-    },
-    {
-      id: 'Balanced' as const,
-      name: 'Balanced',
-      fpsTag: 'Up to 90 FPS',
-      image: '/gameplay/balanced-real.jpg',
-      tagline: 'Soft shadows without heavy GPU strain',
-      frametime: '11.1 ms frame pacing',
-      battery: '~18% battery / hr',
-      description: 'Adds grounded ambient shading and crisp building contrast while holding steady 60 to 90 FPS across longer classic matches.'
-    },
-    {
-      id: 'HD' as const,
-      name: 'HD / HDR',
-      fpsTag: 'Up to 60 FPS',
-      image: '/gameplay/hd-real.jpg',
-      tagline: 'Richer colors and water reflections',
-      frametime: '16.6 ms frame pacing',
-      battery: '~22% battery / hr',
-      description: 'Brings out dynamic sun glare, shiny weapon finishes, and deeper textures. Requires a capable midrange or flagship processor.'
-    },
-    {
-      id: 'Ultra HD' as const,
-      name: 'Ultra HD 4K',
-      fpsTag: '40–60 FPS',
-      image: '/gameplay/ultrahd-real.jpg',
-      tagline: 'High-detail terrain pack',
-      frametime: '22.2 ms frame pacing',
-      battery: '~28% battery / hr',
-      description: 'Maximum foliage detail, heavy smoke volume, and dense ground textures built for showcasing flagship hardware.'
-    }
-  ];
-
-  const activePreset = modes.find((m) => m.id === selectedMode) || modes[0];
+  const competitivePreset = presets[0];
+  const heavyPreset = presets[presets.length - 1];
+  const activePreset = presets.find((p) => p.preset === selectedPresetName) || presets[0];
 
   useEffect(() => {
     return () => {
@@ -99,31 +66,57 @@ export const GraphicsComparisonSection = () => {
   );
 
   return (
-    <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-20 space-y-6 sm:space-y-10">
+    <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-16 space-y-6 sm:space-y-8">
       {/* Header Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end reveal-on-scroll">
         <div className="lg:col-span-7 space-y-2">
           <h2 className="text-[28px] sm:text-[36px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
-            Graphics presets vs. frame rate
+            {game.shortName} graphics presets vs. frame pacing
           </h2>
         </div>
         <div className="lg:col-span-5">
           <p className="text-base text-[#0b0c0e] leading-relaxed max-w-none">
-            Drag the divider below to see what turning up textures and shadows costs in frame time and battery life.
+            Compare how raising shadows, particles, and post-processing trades frame-time consistency and battery draw across every game.
           </p>
         </div>
       </div>
 
-      {/* Interactive Split-Screen Slider */}
-      <div className="rounded-lg bg-[#ffffff] p-4 sm:p-6 space-y-3 sm:space-y-4 reveal-on-scroll">
+      {/* Game Switcher across All 13 Games */}
+      <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 pb-1 sm:pb-0 no-scrollbar">
+        {GAMES.map((item) => (
+          <button
+            key={item.slug}
+            type="button"
+            onClick={() => {
+              soundEffects.playClick();
+              setSelectedGame(item.slug);
+              setSelectedPresetName(GAME_DETAIL_META[item.slug].presetsComparison[0].preset);
+            }}
+            className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+              selectedGame === item.slug
+                ? 'bg-[#1f2de6] text-white'
+                : 'bg-[#ffffff] border border-[#e2e5ea] text-[#0b0c0e] hover:bg-[#e2e5ea]'
+            }`}
+          >
+            {item.shortName}
+          </button>
+        ))}
+      </div>
+
+      {/* Interactive Split-Screen Frame-Pacing & Shader Load Simulator */}
+      <div className="rounded-lg bg-[#ffffff] border border-[#e2e5ea] p-4 sm:p-6 space-y-3 sm:space-y-4 reveal-on-scroll">
         <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 text-sm sm:text-base text-[#3d4350]">
-          <span>Left: <strong className="text-[#0b0c0e] font-medium">Smooth (120 FPS)</strong></span>
-          <span>Right: <strong className="text-[#0b0c0e] font-medium">Ultra HD (45–60 FPS)</strong></span>
+          <span>
+            Left: <strong className="text-[#0b0c0e] font-medium">{competitivePreset.preset} ({competitivePreset.fpsTag})</strong>
+          </span>
+          <span>
+            Right: <strong className="text-[#0b0c0e] font-medium">{heavyPreset.preset} ({heavyPreset.fpsTag})</strong>
+          </span>
         </div>
 
         <div
           ref={trackRef}
-          className="relative w-full aspect-[16/10] sm:aspect-[21/9] rounded-md overflow-hidden cursor-ew-resize select-none touch-none bg-[#111317]"
+          className="relative w-full min-h-[260px] sm:aspect-[21/9] rounded-md overflow-hidden cursor-ew-resize select-none touch-none bg-[#111317]"
           onPointerDown={(e) => {
             isDraggingRef.current = true;
             e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -144,35 +137,95 @@ export const GraphicsComparisonSection = () => {
             isDraggingRef.current = false;
           }}
         >
-          <div className="absolute inset-0 w-full h-full">
-            <Image
-              src="/gameplay/ultrahd-real.jpg"
-              alt="Ultra HD 4K PUBG Mobile visual comparison"
-              fill
-              sizes="(max-width: 1024px) 100vw, 85vw"
-              loading="lazy"
-              className="object-cover"
-            />
-            <div className="hidden sm:block absolute top-3 right-3 px-3 py-1.5 rounded-md bg-[#111317] text-white text-sm font-medium">
-              Ultra HD &middot; 45–60 FPS
+          {/* Base Layer (Right): Heavy Visuals / Shader Saturation */}
+          <div className="absolute inset-0 w-full h-full bg-[#18121e] p-5 sm:p-8 flex flex-col justify-between">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xs sm:text-sm font-medium text-[#fca5a5]">
+                High Thermal &amp; Shader Cost
+              </span>
+              <span className="px-3 py-1 rounded bg-[#2a1c2d] text-[#fecaca] text-xs sm:text-sm font-semibold tabular-nums">
+                {heavyPreset.preset} &middot; {heavyPreset.fpsTag}
+              </span>
+            </div>
+
+            {/* Volatile Frame-Time Waveform (Heavy Shadows/Particles) */}
+            <div className="my-auto py-3 space-y-2">
+              <div className="flex items-center justify-between text-xs text-[#d1d5db] tabular-nums">
+                <span>Frame Time Variance ({heavyPreset.frametime})</span>
+                <span>GPU Load {heavyPreset.gpuLoadPct}% &middot; Shadows {heavyPreset.shadows}</span>
+              </div>
+              <svg viewBox="0 0 600 72" className="w-full h-14 sm:h-16" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="36" x2="600" y2="36" stroke="#3f2d49" strokeWidth="1" strokeDasharray="4 4" />
+                <polyline
+                  fill="none"
+                  stroke="#f87171"
+                  strokeWidth="2.5"
+                  points="0,42 35,28 70,56 105,22 140,60 175,30 210,54 245,18 280,58 315,24 350,62 385,26 420,52 455,20 490,56 525,24 560,54 600,34"
+                />
+              </svg>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 text-xs sm:text-sm text-[#e5e7eb] tabular-nums">
+              <div className="p-2.5 rounded bg-[#23192c]">
+                <span className="text-[#9ca3af] block text-[11px]">Frame pacing</span>
+                <strong>{heavyPreset.frametime}</strong>
+              </div>
+              <div className="p-2.5 rounded bg-[#23192c]">
+                <span className="text-[#9ca3af] block text-[11px]">Battery draw</span>
+                <strong>{heavyPreset.battery}</strong>
+              </div>
+              <div className="p-2.5 rounded bg-[#23192c]">
+                <span className="text-[#9ca3af] block text-[11px]">Render scale</span>
+                <strong className="truncate block">{heavyPreset.renderScale}</strong>
+              </div>
             </div>
           </div>
 
+          {/* Overlay Layer (Left): Clean Competitive Low-Latency Pacing */}
           <div
             ref={overlayRef}
-            className="absolute inset-0 w-full h-full will-change-[clip-path]"
+            className="absolute inset-0 w-full h-full bg-[#0f172a] p-5 sm:p-8 flex flex-col justify-between will-change-[clip-path]"
             style={{ clipPath: 'inset(0 50% 0 0)' }}
           >
-            <Image
-              src="/gameplay/smooth-real.jpg"
-              alt="Smooth 120 FPS PUBG Mobile visual comparison"
-              fill
-              sizes="(max-width: 1024px) 100vw, 85vw"
-              loading="lazy"
-              className="object-cover"
-            />
-            <div className="hidden sm:block absolute top-3 left-3 px-3 py-1.5 rounded-md bg-[#111317] text-white text-sm font-medium">
-              Smooth &middot; 120 FPS
+            <div className="flex items-center justify-between gap-3">
+              <span className="px-3 py-1 rounded bg-[#1d4ed8] text-white text-xs sm:text-sm font-semibold tabular-nums">
+                {competitivePreset.preset} &middot; {competitivePreset.fpsTag}
+              </span>
+              <span className="text-xs sm:text-sm font-medium text-[#86efac]">
+                Lowest Frame Latency
+              </span>
+            </div>
+
+            {/* Flat Consistent Frame-Time Waveform */}
+            <div className="my-auto py-3 space-y-2">
+              <div className="flex items-center justify-between text-xs text-[#cbd5e1] tabular-nums">
+                <span>Frame Time Consistency ({competitivePreset.frametime})</span>
+                <span>GPU Load {competitivePreset.gpuLoadPct}% &middot; Shadows {competitivePreset.shadows}</span>
+              </div>
+              <svg viewBox="0 0 600 72" className="w-full h-14 sm:h-16" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="36" x2="600" y2="36" stroke="#1e3a5f" strokeWidth="1" strokeDasharray="4 4" />
+                <polyline
+                  fill="none"
+                  stroke="#34d399"
+                  strokeWidth="2.5"
+                  points="0,36 40,35 80,37 120,35 160,36 200,36 240,35 280,37 320,36 360,35 400,36 440,35 480,36 520,37 560,35 600,36"
+                />
+              </svg>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 text-xs sm:text-sm text-[#f8fafc] tabular-nums">
+              <div className="p-2.5 rounded bg-[#172542]">
+                <span className="text-[#94a3b8] block text-[11px]">Frame pacing</span>
+                <strong>{competitivePreset.frametime}</strong>
+              </div>
+              <div className="p-2.5 rounded bg-[#172542]">
+                <span className="text-[#94a3b8] block text-[11px]">Battery draw</span>
+                <strong>{competitivePreset.battery}</strong>
+              </div>
+              <div className="p-2.5 rounded bg-[#172542]">
+                <span className="text-[#94a3b8] block text-[11px]">Render scale</span>
+                <strong className="truncate block">{competitivePreset.renderScale}</strong>
+              </div>
             </div>
           </div>
 
@@ -188,19 +241,19 @@ export const GraphicsComparisonSection = () => {
         </div>
       </div>
 
-      {/* 2-Part Interactive Preset Switcher & Large Preview */}
+      {/* 2-Part Interactive Preset Switcher & Telemetry Detail Card */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start reveal-on-scroll">
-        {/* Left Preset Rows (editorial open rows — separated by space and left indicator) */}
+        {/* Left Preset Rows */}
         <div className="lg:col-span-5 space-y-2">
-          {modes.map((mode) => {
-            const isSelected = selectedMode === mode.id;
+          {presets.map((mode) => {
+            const isSelected = activePreset.preset === mode.preset;
             return (
               <button
-                key={mode.id}
+                key={`${selectedGame}-${mode.preset}`}
                 type="button"
                 onClick={() => {
                   soundEffects.playClick();
-                  setSelectedMode(mode.id);
+                  setSelectedPresetName(mode.preset);
                 }}
                 className={`w-full text-left py-4 px-5 rounded-lg transition-colors duration-150 cursor-pointer flex items-center justify-between gap-4 ${
                   isSelected
@@ -209,7 +262,7 @@ export const GraphicsComparisonSection = () => {
                 }`}
               >
                 <div className="space-y-0.5">
-                  <div className="text-xl font-semibold text-[#0b0c0e]">{mode.name}</div>
+                  <div className="text-xl font-semibold text-[#0b0c0e]">{mode.preset}</div>
                   <div className="text-base text-[#3d4350]">{mode.tagline}</div>
                 </div>
                 <span
@@ -224,49 +277,84 @@ export const GraphicsComparisonSection = () => {
           })}
         </div>
 
-        {/* Right Showcase Frame */}
-        <div className="lg:col-span-7 rounded-lg bg-[#ffffff] overflow-hidden">
-          <figure className="relative w-full aspect-[16/9] bg-[#111317]">
-            <Image
-              src={activePreset.image}
-              alt={`PUBG Mobile ${activePreset.name} preset screen`}
-              fill
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              loading="lazy"
-              className="object-cover"
-            />
-          </figure>
-          <div className="p-6 sm:p-8 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-xl font-semibold text-[#0b0c0e]">{activePreset.name} preset details</h3>
-              <span className="text-base font-semibold text-[#1f2de6] tabular-nums">{activePreset.fpsTag}</span>
+        {/* Right Telemetry Showcase Frame */}
+        <div className="lg:col-span-7 rounded-lg bg-[#ffffff] border border-[#e2e5ea] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wide text-[#1f2de6]">
+                {game.name} &middot; {GAME_DETAIL_META[selectedGame].genre}
+              </span>
+              <h3 className="text-2xl font-semibold text-[#0b0c0e] mt-1">
+                {activePreset.preset} preset telemetry
+              </h3>
+            </div>
+            <span className="text-base font-semibold text-[#1f2de6] tabular-nums px-3 py-1 rounded bg-[#eef0f3]">
+              {activePreset.fpsTag}
+            </span>
+          </div>
+
+          <p className="text-base text-[#0b0c0e] leading-relaxed">
+            {activePreset.description}
+          </p>
+
+          {/* Resource Bars */}
+          <div className="space-y-4 p-4 rounded-md bg-[#f6f7f9]">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-sm font-medium text-[#0b0c0e] tabular-nums">
+                <span className="inline-flex items-center gap-1.5">
+                  <Cpu className="w-4 h-4 text-[#1f2de6]" /> Estimated GPU Shader Load
+                </span>
+                <span>{activePreset.gpuLoadPct}%</span>
+              </div>
+              <div className="w-full h-2.5 rounded-full bg-[#e2e5ea] overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all duration-300 ${
+                    activePreset.gpuLoadPct >= 80
+                      ? 'bg-[#dc2626]'
+                      : activePreset.gpuLoadPct >= 60
+                        ? 'bg-[#d97706]'
+                        : 'bg-[#16a34a]'
+                  }`}
+                  style={{ width: `${activePreset.gpuLoadPct}%` }}
+                />
+              </div>
             </div>
 
-            <p className="text-base text-[#0b0c0e] leading-relaxed">
-              {activePreset.description}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-6 text-base text-[#3d4350] tabular-nums">
-              <span>Frame pacing: <strong className="text-[#0b0c0e] font-medium">{activePreset.frametime}</strong></span>
-              <span>Battery load: <strong className="text-[#0b0c0e] font-medium">{activePreset.battery}</strong></span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-sm tabular-nums">
+              <div className="p-3 rounded bg-white border border-[#e2e5ea]">
+                <span className="text-xs text-[#525866] block">Frame pacing</span>
+                <strong className="text-[#0b0c0e] font-semibold">{activePreset.frametime}</strong>
+              </div>
+              <div className="p-3 rounded bg-white border border-[#e2e5ea]">
+                <span className="text-xs text-[#525866] inline-flex items-center gap-1">
+                  <BatteryCharging className="w-3.5 h-3.5" /> Battery draw
+                </span>
+                <strong className="text-[#0b0c0e] font-semibold block">{activePreset.battery}</strong>
+              </div>
+              <div className="p-3 rounded bg-white border border-[#e2e5ea]">
+                <span className="text-xs text-[#525866] inline-flex items-center gap-1">
+                  <Flame className="w-3.5 h-3.5" /> Shadows
+                </span>
+                <strong className="text-[#0b0c0e] font-semibold block">{activePreset.shadows}</strong>
+              </div>
             </div>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#fps-calculator"
-                onClick={() => soundEffects.playClick()}
-                className="inline-flex items-center justify-center px-5 py-3 rounded-md bg-[#1f2de6] hover:bg-[#1723bf] text-white text-base font-medium transition-colors duration-150"
-              >
-                Test {activePreset.name} on your phone
-              </a>
-              <Link
-                href="/guides/best-smartphones-for-pubg-mobile"
-                onClick={() => soundEffects.playClick()}
-                className="text-base font-medium text-[#0b0c0e] underline underline-offset-4 decoration-[#0b0c0e]/30 hover:decoration-[#1f2de6] transition-colors duration-150"
-              >
-                See 120 FPS device rankings
-              </Link>
-            </div>
+          <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href={`/${selectedGame}/fps-checker`}
+              onClick={() => soundEffects.playClick()}
+              className="text-base font-medium text-[#1f2de6] hover:underline"
+            >
+              Test your phone for {game.shortName} →
+            </Link>
+            <Link
+              href={`/compare?game=${selectedGame}`}
+              onClick={() => soundEffects.playClick()}
+              className="text-sm font-medium text-[#3d4350] hover:text-[#0b0c0e] underline underline-offset-4"
+            >
+              Compare phones in {game.shortName}
+            </Link>
           </div>
         </div>
       </div>

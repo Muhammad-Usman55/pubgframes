@@ -66,7 +66,7 @@ export default function GuidesPage() {
           Guides &amp; Optimization
         </h1>
         <p className="text-[16px] sm:text-[18px] text-[#525866] leading-relaxed">
-          Practical guides to reducing frame drops, understanding thermal throttling, and picking the best phone for PUBG Mobile.
+          Practical guides to reducing frame drops, understanding thermal throttling, and picking the right phone across PUBG Mobile, COD Mobile, Free Fire, Mobile Legends, Wild Rift, Genshin Impact &amp; more.
         </p>
       </div>
 

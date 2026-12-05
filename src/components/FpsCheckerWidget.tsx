@@ -11,7 +11,7 @@ import { DeviceInfo, GraphicsTier } from '@/types/device';
 import { FpsGauge } from './FpsGauge';
 import { GamePerformanceResults } from './GamePerformanceResults';
 import { GAMES, getGame, gameDeviceUrl, type GameSlug } from '@/lib/games';
-import { getGamePerformance } from '@/lib/gamePerformance';
+import { getGamePerformance, getGameThermalThrottledFps } from '@/lib/gamePerformance';
 import { EstimatedGameReadout } from './EstimatedGameReadout';
 import { soundEffects } from '@/utils/soundEffects';
 
@@ -37,6 +37,7 @@ export const FpsCheckerWidget = ({
   const [selectedGame, setSelectedGame] = useState<GameSlug>(initialGame);
   const game = getGame(selectedGame)!;
   const isPubg = selectedGame === 'pubg-mobile';
+  const [selectedMode, setSelectedMode] = useState<string>(game.modes[0]);
   const [showAllGames, setShowAllGames] = useState(
     !(typeof initialVisibleGames === 'number' && initialVisibleGames > 0 && initialVisibleGames < GAMES.length)
   );
@@ -96,7 +97,9 @@ export const FpsCheckerWidget = ({
 
   const handleSelectGame = (slug: GameSlug) => {
     soundEffects.playClick();
+    const nextGame = getGame(slug)!;
     setSelectedGame(slug);
+    setSelectedMode(nextGame.modes[0]);
     setGamingMinutes(0);
     setCopied(false);
     setIsGameDropdownOpen(false);
@@ -112,24 +115,53 @@ export const FpsCheckerWidget = ({
     });
   }, [isDropdownOpen, selectedBrandFilter, deferredSearchQuery]);
 
+  const activeMode = (game.modes as readonly string[]).includes(selectedMode)
+    ? selectedMode
+    : game.modes[0];
+
   const baseFpsResult = useMemo(() => {
     if (!selectedDevice || !isPubg) return null;
     return calculateFps(selectedDevice, selectedGraphics);
   }, [selectedDevice, selectedGraphics, isPubg]);
 
+  const activeGameBasePerf = useMemo(() => {
+    if (!selectedDevice) return null;
+    const activeGame = getGame(selectedGame)!;
+    const mode = (activeGame.modes as readonly string[]).includes(selectedMode)
+      ? selectedMode
+      : activeGame.modes[0];
+    return getGamePerformance(selectedDevice, selectedGame, activeGame.presets[0], mode);
+  }, [selectedDevice, selectedGame, selectedMode]);
+
+  const isGameDeviceSupported = Boolean(
+    selectedDevice &&
+      (isPubg
+        ? baseFpsResult?.setting.supported && selectedDevice.maxSupportedFps > 0
+        : activeGameBasePerf?.fps !== null &&
+          (activeGameBasePerf?.fps ?? 0) > 0 &&
+          activeGameBasePerf?.confidence !== 'Unsupported')
+  );
+
   const thermalState = useMemo(() => {
-    if (!baseFpsResult) {
+    if (!selectedDevice || !isGameDeviceSupported) {
       return { throttledFps: 0, temperature: 33, throttlingPercent: 0 };
     }
-    return getThermalThrottledFps(
-      baseFpsResult.estimatedFps,
-      baseFpsResult.setting.thermalRisk,
+    if (isPubg && baseFpsResult) {
+      return getThermalThrottledFps(
+        baseFpsResult.estimatedFps,
+        baseFpsResult.setting.thermalRisk,
+        gamingMinutes
+      );
+    }
+    return getGameThermalThrottledFps(
+      activeGameBasePerf?.fps ?? null,
+      activeGameBasePerf?.thermalRisk ?? null,
       gamingMinutes
     );
-  }, [baseFpsResult, gamingMinutes]);
+  }, [selectedDevice, isGameDeviceSupported, isPubg, baseFpsResult, activeGameBasePerf, gamingMinutes]);
 
   const currentDisplayFps =
-    selectedDevice && baseFpsResult?.setting.supported ? thermalState.throttledFps : 0;
+    selectedDevice && isGameDeviceSupported ? thermalState.throttledFps : 0;
 
   const quickPicks = useMemo(() => {
     return QUICK_PICK_SLUGS
@@ -597,13 +629,13 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
               </div>
             </div>
 
-            {/* Match Duration / Heat Simulator Slider */}
-            {selectedDevice && baseFpsResult?.setting.supported && (
+            {/* Match Duration / Heat Simulator Slider (Enabled for All 13 Games) */}
+            {selectedDevice && isGameDeviceSupported && (
               <div className="p-4 rounded-md bg-[#eef0f3] space-y-2.5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-sm font-medium text-[#0b0c0e]">
                     <Flame className="w-4 h-4 text-[#b45309]" />
-                    <span>Heat and throttling after continuous play</span>
+                    <span>Heat &amp; throttling after continuous {game.shortName} play</span>
                   </div>
                   <div className="text-sm tabular-nums text-[#0b0c0e]">
                     <strong>{gamingMinutes} mins</strong> &middot;{' '}
@@ -649,7 +681,9 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
           {/* Right Panel: Instant Live Readout */}
           <div data-ui="fps-readout" aria-live="polite" className="lg:col-span-5 rounded-lg bg-[#eef0f3] p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-[#3d4350]">{isPubg ? 'Smooth preset · Verified FPS · Thermal preview' : `${game.shortName} · Hardware-Based FPS`}</span>
+              <span className="text-sm font-medium text-[#3d4350]">
+                {game.presets[0]} preset &middot; {isPubg ? 'Verified FPS' : `${game.shortName} Hardware-Based`} &middot; Thermal preview
+              </span>
               {selectedDevice ? (
                 <button
                   type="button"
@@ -771,7 +805,18 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
               </div>
             )}
 
-            </> : <EstimatedGameReadout gameSlug={selectedGame} device={selectedDevice} />}
+            </> : (
+              <EstimatedGameReadout
+                gameSlug={selectedGame}
+                device={selectedDevice}
+                gamingMinutes={gamingMinutes}
+                selectedMode={activeMode}
+                onSelectMode={(nextMode) => {
+                  soundEffects.playClick();
+                  setSelectedMode(nextMode);
+                }}
+              />
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               {selectedDevice ? (
@@ -784,14 +829,14 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                     <span>Open {game.shortName} device page</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
-                  {isPubg && <Link
-                    href={`/compare?phone1=${selectedDevice.id}`}
+                  <Link
+                    href={`/compare?game=${selectedGame}&phone1=${selectedDevice.id}`}
                     rel="nofollow"
                     onClick={() => soundEffects.playClick()}
                     className="text-sm font-medium text-[#0b0c0e] bg-[#ffffff] hover:bg-[#e2e5ea] px-3.5 py-2 rounded-md transition-colors duration-150"
                   >
-                    Compare against another phone
-                  </Link>}
+                    Compare in {game.shortName}
+                  </Link>
                 </>
               ) : (
                 <>
@@ -803,13 +848,13 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                     <span>Browse all {DEVICES_DATA.length.toLocaleString()} devices</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
-                  {isPubg && <Link
-                    href="/compare"
+                  <Link
+                    href={`/compare?game=${selectedGame}`}
                     onClick={() => soundEffects.playClick()}
                     className="text-sm font-medium text-[#0b0c0e] bg-[#ffffff] hover:bg-[#e2e5ea] px-3.5 py-2 rounded-md transition-colors duration-150"
                   >
                     Compare two phones
-                  </Link>}
+                  </Link>
                 </>
               )}
             </div>

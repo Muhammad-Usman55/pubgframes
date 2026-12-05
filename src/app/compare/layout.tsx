@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { getSiteUrl } from '@/lib/siteConfig';
+import { GAMES } from '@/lib/games';
 
 const title = 'Compare Phone Gaming FPS & Hardware Specs Side by Side';
 const description =
-  'Compare any two smartphones or tablets head-to-head across PUBG Mobile Smooth, Balanced, HD, HDR, and Ultra HD frame rates, chipsets, cooling systems, and battery draw.';
+  `Compare any two smartphones or tablets head-to-head across ${GAMES.length} mobile games including PUBG Mobile, COD Mobile, Free Fire, Mobile Legends, Wild Rift, Genshin Impact & more — with FPS presets, thermal stability, cooling systems, and battery draw.`;
 
 export const metadata: Metadata = {
   title,
@@ -36,7 +37,7 @@ export default function CompareLayout({ children }: { children: React.ReactNode 
       },
       {
         '@type': 'WebApplication',
-        name: 'PUBGFrames Side-by-Side Phone FPS Comparison Tool',
+        name: 'PUBGFrames Multi-Game Side-by-Side Phone FPS Comparison Tool',
         url: `${siteUrl}/compare`,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Any',
@@ -50,15 +51,15 @@ export default function CompareLayout({ children }: { children: React.ReactNode 
             name: 'How does the PUBGFrames phone comparison tool score two phones?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'It compares verified Smooth-to-Ultra HD FPS caps, chipset and GPU throughput, display refresh rate, cooling hardware, gyroscope sensor type, and sustained hourly battery drain side by side.'
+              text: `It compares graphics-preset FPS across all ${GAMES.length} supported mobile games alongside stability %, thermal risk, chipset throughput, display refresh rate, cooling hardware, gyroscope sensor type, and sustained hourly battery draw side by side.`
             }
           },
           {
             '@type': 'Question',
-            name: 'Can I also compare phones for other mobile games like COD Mobile or Mobile Legends?',
+            name: 'Can I compare phones directly for COD Mobile, Mobile Legends, Free Fire, or Genshin Impact?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. After picking any two phones in the comparison tool, use the cross-game links below the summary to open dedicated FPS pages across all 13 supported games.'
+              text: `Yes. Pick any of the ${GAMES.length} supported games right at the top of the comparison tool to update the FPS chart, preset table, thermal metrics, and verdict for that title.`
             }
           }
         ]

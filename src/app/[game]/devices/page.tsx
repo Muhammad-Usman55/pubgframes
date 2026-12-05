@@ -6,6 +6,7 @@ import { DEVICES_DATA, getBrandDirectory } from '@/data/devices';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { GameLinks } from '@/components/GameLinks';
 import { GameFpsChecker } from '@/components/GameFpsChecker';
+import { DevicesCatalogClient } from '@/components/DevicesCatalogClient';
 import { GameMethodology } from '@/components/GameMethodology';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { ChevronRight } from 'lucide-react';
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = getGame((await params).game);
   if (!game) notFound();
   const title = `${game.name} Devices & FPS Directory`;
-  const description = `Find ${game.name} ${game.slug === 'pubg-mobile' ? 'Verified FPS profiles' : 'Hardware-Based FPS'} for ${DEVICES_DATA.length.toLocaleString()} phones and tablets by brand.`;
+  const description = `Search and filter all ${DEVICES_DATA.length.toLocaleString()} phones and tablets for ${game.name} ${game.slug === 'pubg-mobile' ? 'Verified FPS profiles' : 'Hardware-Based FPS'} by brand, FPS tier, cooling, and specs.`;
   return {
     title,
     description,
@@ -66,12 +67,14 @@ export default async function DevicesPage({ params }: Props) {
         <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] text-[#0b0c0e]">
           {game.name} device directory
         </h1>
-        <p className="text-[#525866] max-w-[60ch]">
-          Search all {DEVICES_DATA.length.toLocaleString()} devices or choose a brand across {brands.length} manufacturers to browse every model.
+        <p className="text-[#525866] max-w-[62ch]">
+          Search, filter by FPS tier or gaming hardware, or choose any of {brands.length} manufacturers across {DEVICES_DATA.length.toLocaleString()} smartphones and tablets.
         </p>
       </div>
 
       <GameFpsChecker key={game.slug} gameSlug={game.slug} />
+
+      <DevicesCatalogClient initialGame={game.slug} />
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold text-[#0b0c0e]">All brands</h2>

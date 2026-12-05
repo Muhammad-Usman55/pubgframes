@@ -3,7 +3,7 @@ import { getSiteUrl } from '@/lib/siteConfig';
 
 const title = 'All Smartphones & Tablets Gaming FPS Database';
 const description =
-  'Browse 2,380+ smartphones and tablets tested for PUBG Mobile 30, 40, 60, 90, and 120 FPS performance plus Hardware-Based FPS across 12 additional mobile games.';
+  'Browse 2,435+ smartphones and tablets for PUBG Mobile 30, 40, 60, 90, and 120 FPS performance plus Hardware-Based FPS, thermal curves, and stability across all 13 supported mobile games.';
 
 export const metadata: Metadata = {
   title,

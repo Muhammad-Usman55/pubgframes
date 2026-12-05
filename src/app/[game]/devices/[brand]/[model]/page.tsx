@@ -11,7 +11,7 @@ import { GameLinks } from '@/components/GameLinks';
 import { GamePerformanceResults } from '@/components/GamePerformanceResults';
 import { GameMethodology } from '@/components/GameMethodology';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
-import { Check, X as CloseIcon, ChevronRight } from 'lucide-react';
+import { Check, X as CloseIcon, ChevronRight, ArrowUpRight } from 'lucide-react';
 
 type Params = { game: string; brand: string; model: string };
 type Props = { params: Promise<Params> };
@@ -173,7 +173,7 @@ export default async function DevicePage({ params }: Props) {
 
             <div className="flex items-center gap-2.5">
               <Link
-                href={`/compare?phone1=${device.id}`}
+                href={`/compare?game=${game.slug}&phone1=${device.id}`}
                 rel="nofollow"
                 className="px-4 py-2.5 rounded-md bg-[#ffffff] border border-[#d6dbe3] hover:border-[#0b0c0e] text-[14px] font-medium text-[#0b0c0e]"
               >
@@ -261,6 +261,10 @@ export default async function DevicePage({ params }: Props) {
               ))}
             </ul>
           </div>
+
+          <div className="p-4 rounded-lg bg-[#e2e5ea] text-[14px] text-[#525866] leading-relaxed">
+            Cataloged on {device.benchmarkDate} ({device.benchmarkSource}). Frame rates vary with software updates and ambient temperature.
+          </div>
         </div>
       </section>
 
@@ -290,30 +294,43 @@ export default async function DevicePage({ params }: Props) {
 
         <div className="lg:col-span-7 p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-4">
           <h2 className="text-xl sm:text-2xl font-semibold text-[#0b0c0e]">
-            {name} {game.shortName} Performance Analysis
+            {name} {game.shortName} Performance &amp; Thermal Analysis
           </h2>
           <div className="space-y-3.5 text-[15px] sm:text-[16px] text-[#272b33] leading-relaxed">
             {insights.analysisParagraphs.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
           </div>
-          <div className="pt-2 space-y-2">
-            <Link
-              className="inline-block text-[14px] font-medium text-[#1f2de6] hover:underline"
-              href={`/devices/${device.brandSlug}/${device.slug}`}
-            >
-              Read full {name} PUBG Mobile benchmark review, thermal draw &amp; pros/cons →
-            </Link>
-            <div className="pt-2 border-t border-[#e2e5ea] flex flex-wrap gap-3 text-[13px]">
-              <Link className="text-[#1f2de6] hover:underline font-medium" href="/guides/how-to-improve-pubg-fps-and-reduce-lag">
-                How to reduce lag &amp; boost FPS
+          <div className="pt-4 border-t border-[#e2e5ea] space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-base font-semibold text-[#0b0c0e]">
+                Helpful {game.shortName} Optimization Guides
+              </h3>
+              <Link
+                className="text-[13px] font-medium text-[#1f2de6] hover:underline"
+                href={`/devices/${device.brandSlug}/${device.slug}`}
+              >
+                Full PUBG benchmark review →
               </Link>
-              <Link className="text-[#1f2de6] hover:underline font-medium" href="/guides/phones-that-never-drop-fps-in-pubg-mobile">
-                Zero-throttling gaming phones
-              </Link>
-              <Link className="text-[#1f2de6] hover:underline font-medium" href="/guides/mobile-gaming-cooling-and-thermal-throttling-guide">
-                Prevent overheating &amp; FPS drops
-              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-2.5">
+              {insights.recommendedGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/guides/${guide.slug}`}
+                  className="p-3.5 rounded bg-[#f6f7f9] hover:bg-[#eef0f3] transition-colors flex items-center justify-between gap-3"
+                >
+                  <div className="space-y-0.5">
+                    <span className="text-[12px] font-medium text-[#1f2de6]">
+                      {guide.category} &middot; {guide.readTime}
+                    </span>
+                    <div className="text-[14px] font-semibold text-[#0b0c0e] leading-snug">
+                      {guide.title}
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#525866] shrink-0" />
+                </Link>
+              ))}
             </div>
           </div>
         </div>
@@ -388,6 +405,29 @@ export default async function DevicePage({ params }: Props) {
           )}
         </section>
       )}
+
+      {/* Cross-Game Device Links */}
+      <section className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg sm:text-xl font-semibold text-[#0b0c0e]">
+            {`Check ${name} in All ${GAMES.length} Games`}
+          </h2>
+          <Link href="/games" className="text-[14px] font-medium text-[#1f2de6] hover:underline">
+            {`All ${GAMES.length} game catalogs`}
+          </Link>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {GAMES.filter((g) => g.slug !== game.slug).map((otherGame) => (
+            <Link
+              key={otherGame.slug}
+              href={gameDeviceUrl(otherGame.slug, device)}
+              className="px-3.5 py-2 rounded-md bg-[#f6f7f9] hover:bg-[#eef0f3] border border-[#e2e5ea] text-[14px] font-medium text-[#0b0c0e] transition-colors"
+            >
+              {name} in {otherGame.name} →
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <SiteQuickLinks includePopularBrands includeInfoPages />
     </div>

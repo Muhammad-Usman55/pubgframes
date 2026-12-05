@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: '%s | PUBGFrames'
   },
   description:
-    'Look up Verified PUBG Mobile FPS profiles plus Hardware-Based FPS across Call of Duty Mobile, Free Fire, Mobile Legends, Wild Rift, Pokémon UNITE & 2,380+ phones.',
+    'Look up Verified PUBG Mobile FPS profiles plus Hardware-Based FPS across Call of Duty Mobile, Free Fire, Mobile Legends, Wild Rift, Pokémon UNITE & 2,435+ phones.',
   keywords: [
     'PUBG FPS Checker',
     'PUBG Mobile FPS Calculator',
@@ -70,22 +70,13 @@ export const metadata: Metadata = {
     siteName: 'PUBGFrames',
     title: 'PUBGFrames — Mobile Game FPS Checker & Hardware Database',
     description:
-      'Verified PUBG Mobile FPS profiles plus Hardware-Based FPS across 13 mobile games and 2,380+ phones and tablets.',
-    images: [
-      {
-        url: '/hero-reference.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'PUBGFrames Mobile Gaming FPS Database'
-      }
-    ]
+      'Verified PUBG Mobile FPS profiles plus Hardware-Based FPS across 13 mobile games and 2,435+ phones and tablets.'
   },
   twitter: {
     card: 'summary_large_image',
     title: 'PUBGFrames — Mobile Game FPS Checker & Hardware Database',
     description:
-      'Verified PUBG FPS profiles plus Hardware-Based FPS across 13 mobile games and 2,380+ devices.',
-    images: ['/hero-reference.jpg']
+      'Verified PUBG FPS profiles plus Hardware-Based FPS across 13 mobile games and 2,435+ devices.'
   },
   icons: {
     icon: [
@@ -144,7 +135,7 @@ export default function RootLayout({
         url: siteUrl,
         name: 'PUBGFrames',
         description:
-          'PUBG Mobile frame rate and smartphone gaming hardware database for 2,380+ phones and tablets',
+          'Multi-game mobile FPS benchmark, thermal stability, and smartphone hardware database for 2,435+ phones and tablets across 13 games',
         publisher: {
           '@type': 'Organization',
           '@id': `${siteUrl}/#organization`,

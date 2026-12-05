@@ -2,31 +2,32 @@
 
 import Link from 'next/link';
 import { DEVICES_DATA } from '@/data/devices';
+import { GAMES } from '@/lib/games';
 import { soundEffects } from '@/utils/soundEffects';
 
 export const FeatureCards = () => {
   const pillars = [
     {
-      title: 'Frame caps across presets',
-      detail: 'Smooth, Balanced, HD, HDR & Ultra HD presets audited per processor whitelist.',
+      title: `Preset caps across all ${GAMES.length} games`,
+      detail: 'Smooth, Low, Balanced, HD, and Ultra presets evaluated with FPS range, stability, and frame-time cost per chipset.',
+      href: '/games',
+      linkLabel: 'Explore all games'
+    },
+    {
+      title: '60-minute thermal throttling curves',
+      detail: 'Simulate temperature rise, throttling drop percentage, and hourly battery drain over extended ranked sessions for every game.',
       href: '/fps-checker',
       linkLabel: 'Open FPS calculator'
     },
     {
-      title: '30-minute heat telemetry',
-      detail: 'Real cooling behavior and hourly cellular battery draw during hot-drops.',
+      title: 'Hardware gyroscope & cooling checks',
+      detail: 'Verify physical MEMS gyro sensors, vapor chambers, active fans, and bypass charging before choosing a phone.',
       href: '/devices',
-      linkLabel: 'Explore thermal ratings'
+      linkLabel: 'Browse all devices'
     },
     {
-      title: 'Gyroscope sensor check',
-      detail: 'Spot fast hardware MEMS gyroscopes vs delayed software emulation.',
-      href: '/devices',
-      linkLabel: 'Check your sensor'
-    },
-    {
-      title: 'Side-by-side comparison',
-      detail: `Put any two of our ${DEVICES_DATA.length.toLocaleString()} phones head-to-head on FPS and specs.`,
+      title: 'Side-by-side multi-game comparison',
+      detail: `Compare any two of our ${DEVICES_DATA.length.toLocaleString()} devices head-to-head across FPS charts, stability, thermals, and specs for any title.`,
       href: '/compare',
       linkLabel: 'Compare phones'
     }
@@ -40,7 +41,7 @@ export const FeatureCards = () => {
             What every benchmark covers
           </h2>
           <p className="text-base text-[#0b0c0e] leading-relaxed">
-            Simple, honest numbers measured against what actually affects your final-zone fights.
+            Clear, honest telemetry focused on what decides frame stability during heavy teamfights and final circles across all {GAMES.length} supported titles.
           </p>
         </div>
 

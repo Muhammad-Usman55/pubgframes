@@ -137,6 +137,17 @@ export default async function BrandPage({ params }: Props) {
                 </div>
 
                 <div className="text-[14px] text-[#525866] space-y-1 pt-2 tabular-nums">
+                  {result.fps !== null && result.fps > 0 ? (
+                    <div>
+                      {game.presets[0]} preset:{' '}
+                      <strong className="text-[#0b0c0e] font-medium">{result.fps} FPS</strong>
+                      {result.stability !== null ? ` (${result.stability}% stability · ${result.thermalRisk})` : ''}
+                    </div>
+                  ) : (
+                    <div className="text-[#b91c1c] font-medium">
+                      {result.confidence === 'Unsupported' ? 'Hardware unsupported' : 'Benchmark data pending'}
+                    </div>
+                  )}
                   <div>Display: {device.displayRefreshRate} Hz &middot; {device.ramOptions.join(' / ')}</div>
                   <div className="truncate">Cooling: {device.coolingSystem}</div>
                 </div>
@@ -144,7 +155,7 @@ export default async function BrandPage({ params }: Props) {
 
               <div className="pt-3 flex items-center justify-between text-[14px]">
                 <Link
-                  href={`/compare?phone1=${device.id}`}
+                  href={`/compare?game=${game.slug}&phone1=${device.id}`}
                   rel="nofollow"
                   className="text-[#525866] hover:text-[#0b0c0e] font-medium"
                 >

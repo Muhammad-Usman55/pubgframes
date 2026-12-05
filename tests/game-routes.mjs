@@ -62,10 +62,15 @@ for (const game of GAMES) {
   );
   if (game.slug !== 'pubg-mobile') {
     assert(checker.includes(`${game.name} ${game.modes[0]} FPS meter`), `${game.slug} missing mode meter label`);
-    assert(!checker.includes('Thermal preview') && !checker.includes('Combat range'), 'New games must not reuse PUBG telemetry');
   }
+  assert(
+    checker.includes('Thermal preview') && checker.includes('Stability') && checker.includes('Battery draw'),
+    `${game.slug}: Checker must provide full FPS, thermal, stability, and battery telemetry`
+  );
+  assert(checker.includes(`/compare?game=${game.slug}`), `${game.slug}: Checker must include game-specific compare link`);
   assert(!checker.includes('<select'), 'Checker must not ask for a graphics or mode selection');
-  await checkPage(`/${game.slug}/devices`, 'All brands');
+  const gameDevices = await checkPage(`/${game.slug}/devices`, 'All brands');
+  assert(gameDevices.includes('Gaming phones only'), `${game.slug}/devices must include full searchable & filterable device catalog`);
   for (const devicePath of [gamePaths[0], gamePaths.at(-1)]) {
     const html = await checkPage(devicePath, 'All graphics presets');
     for (const preset of game.presets) {
@@ -75,6 +80,8 @@ for (const game of GAMES) {
       assert(html.includes(`${mode} graphics results`), `${game.slug} must display ${mode} results`);
     }
     if (game.slug !== 'pubg-mobile') assert(html.includes('Hardware-Based FPS'));
+    assert(html.includes('Optimization Guides'), `${game.slug} device page must include optimization guides`);
+    assert(html.includes(`in All ${GAMES.length} Games`), `${game.slug} device page must link to all ${GAMES.length} games`);
     assert(html.includes('FAQPage'), `${game.slug} device page must include FAQPage schema`);
   }
   await checkPage(gamePaths.at(-1).split('/').slice(0, -1).join('/'), 'devices');

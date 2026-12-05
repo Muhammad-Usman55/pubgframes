@@ -1,7 +1,8 @@
 import type { DeviceInfo } from '@/types/device';
-import type { RecommendedSettingItem } from './devicePageInsights';
+import type { RelatedGuideLink, RecommendedSettingItem } from './devicePageInsights';
 import { getGame, type GameSlug } from './games';
 import { getGamePerformance } from './gamePerformance';
+import { getGuidesForGame } from '@/data/guides';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 
 export interface GameDeviceFaqItem {
@@ -18,6 +19,7 @@ export interface GameDeviceInsights {
   faqs: GameDeviceFaqItem[];
   sameBrandPeers: DeviceInfo[];
   similarTierPeers: DeviceInfo[];
+  recommendedGuides: RelatedGuideLink[];
 }
 
 interface EstimatedGameProfile {
@@ -198,6 +200,13 @@ export function buildGameDeviceInsights(
   const antutuText = device.antutuScore ? `${device.antutuScore.toLocaleString()} AnTuTu score` : 'listed SoC class';
   const isHardwareGyro = device.gyroscope.toLowerCase().includes('hardware');
 
+  const recommendedGuides: RelatedGuideLink[] = getGuidesForGame(gameSlug).map((guide) => ({
+    slug: guide.slug,
+    title: guide.title,
+    category: guide.category,
+    readTime: guide.readTime
+  }));
+
   if (gameSlug === 'call-of-duty-mobile') {
     const mpLow = getGamePerformance(device, 'call-of-duty-mobile', 'Low', 'Multiplayer');
     const mpHigh = getGamePerformance(device, 'call-of-duty-mobile', 'High', 'Multiplayer');
@@ -270,7 +279,7 @@ export function buildGameDeviceInsights(
             }
           ];
 
-    return { displayName, headlineBadge, summaryVerdict, recommendedSettings, analysisParagraphs, faqs, sameBrandPeers, similarTierPeers };
+    return { displayName, headlineBadge, summaryVerdict, recommendedSettings, analysisParagraphs, faqs, sameBrandPeers, similarTierPeers, recommendedGuides };
   }
 
   if (gameSlug === 'pubg-mobile') {
@@ -324,7 +333,7 @@ export function buildGameDeviceInsights(
           { label: 'Gyroscope & Cooling', value: device.gyroscope, detail: `${device.coolingSystem} with ${device.batteryCapacity.toLocaleString()} mAh cell.` }
         ];
 
-    return { displayName, headlineBadge, summaryVerdict, recommendedSettings, analysisParagraphs, faqs, sameBrandPeers, similarTierPeers };
+    return { displayName, headlineBadge, summaryVerdict, recommendedSettings, analysisParagraphs, faqs, sameBrandPeers, similarTierPeers, recommendedGuides };
   }
 
   // Uniform Hardware-Based games handler across all non-PUBG, non-COD titles
@@ -405,6 +414,7 @@ export function buildGameDeviceInsights(
     analysisParagraphs,
     faqs,
     sameBrandPeers,
-    similarTierPeers
+    similarTierPeers,
+    recommendedGuides
   };
 }

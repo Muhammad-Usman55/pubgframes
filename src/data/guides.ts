@@ -1,3 +1,5 @@
+import type { GameSlug } from '@/lib/games';
+
 export interface GuideArticle {
   id: string;
   slug: string;
@@ -7,6 +9,7 @@ export interface GuideArticle {
   readTime: string;
   category: 'Optimization' | 'Hardware' | 'Settings' | 'Competitive';
   publishedDate: string;
+  games?: GameSlug[];
   author: {
     name: string;
     role: string;
@@ -627,9 +630,176 @@ export const GUIDES_DATA: GuideArticle[] = [
         proTip: 'When recording scrim VODs directly on-device, set recording resolution to 1080p 60fps instead of native 1440p/4K and disable floating FPS/performance widgets that trigger Android compositor overhead.'
       }
     ]
+  },
+  {
+    id: 'guide-cod-mobile-mp-vs-br-settings',
+    slug: 'call-of-duty-mobile-120-fps-mp-vs-br-settings-guide',
+    title: 'COD Mobile FPS Settings: How to Hold 120 FPS in MP and Steady 60 FPS in Battle Royale',
+    subtitle: 'Why Multiplayer Ultra frame rate feels smooth while 100-player Battle Royale heats up phones twice as fast — plus the right shader preload settings.',
+    excerpt: 'Configure COD Mobile graphics, shader preload, depth of field, and frame rate limits cleanly for ranked Multiplayer and Isolated/Alcatraz Battle Royale.',
+    readTime: '5 min read',
+    category: 'Settings',
+    publishedDate: '2026-12-01',
+    games: ['call-of-duty-mobile'],
+    author: {
+      name: 'Ali Raza',
+      role: 'Esports Performance Analyst'
+    },
+    featured: true,
+    content: [
+      {
+        sectionTitle: 'Multiplayer 120 FPS vs Battle Royale Thermal Load',
+        paragraphs: [
+          'Call of Duty Mobile runs two very different GPU workloads under the same app. Compact 5v5 Multiplayer maps keep textures cached locally, letting capable 120Hz phones run Ultra frame rate cleanly. Isolated Battle Royale streams distant hills, helicopters, and 100 player models across a wide map, which doubles thermal buildup.',
+          'Switching Graphic Quality down to Low while lifting Frame Rate to Max or Ultra prevents late-match stutters when smoke grenades and scorestreaks stack on a hardpoint.'
+        ],
+        bulletPoints: [
+          'Graphic Quality: Low (unlocks Ultra 120 FPS on supported panels cleanly)',
+          'Depth of Field, Bloom & Water Reflection: Off — removes unnecessary pixel fill-rate cost',
+          'Shader Preload: Run once inside Audio & Graphics settings after every major season patch to stop first-match ADS stutters',
+          'Battle Royale Tip: Cap BR at Max (60 FPS) if your phone crosses 42°C during long squad matches'
+        ],
+        proTip: 'Running COD Mobile’s built-in Shader Preload tool after installing a seasonal update clears 90% of early micro-freezes in Ranked.'
+      }
+    ]
+  },
+  {
+    id: 'guide-mlbb-wild-rift-120fps-moba',
+    slug: 'mobile-legends-and-wild-rift-120-fps-teamfight-guide',
+    title: 'Mobile Legends & Wild Rift 120 FPS Guide: Fixing Late-Game Teamfight Drops',
+    subtitle: 'Prevent frame dips during 5v5 Lord and Baron fights with targeted shadow, outline, and post-processing adjustments.',
+    excerpt: 'Stabilize 90 FPS and 120 FPS Refresh Rate modes in Mobile Legends: Bang Bang and League of Legends: Wild Rift during particle-heavy 5v5 teamfights.',
+    readTime: '5 min read',
+    category: 'Competitive',
+    publishedDate: '2026-12-02',
+    games: ['mobile-legends-bang-bang', 'league-of-legends-wild-rift', 'pokemon-unite'],
+    author: {
+      name: 'Usman Khan',
+      role: 'Hardware Benchmarking Lead'
+    },
+    featured: true,
+    content: [
+      {
+        sectionTitle: 'Why 5v5 MOBA Laning Stays at 120 FPS While Lord Fights Dip',
+        paragraphs: [
+          'During early 1v1 or 2v2 laning, Mobile Legends, Wild Rift, and Pokémon UNITE barely push modern GPUs above 35% utilization. When all ten players unleash ultimates around Lord, Baron, or Rayquaza simultaneously, alpha particles and character outlines spike frame times.',
+          'Keeping particle fluff off ensures instant Flicker reactions, clean Smite/Retribution timing, and zero camera hitching when chasing through jungle walls.'
+        ],
+        bulletPoints: [
+          'Mobile Legends (MLBB): Set Refresh Rate to Ultra/Super, Graphics to Smooth or Medium, Outline Off, and Shadows Off',
+          'Wild Rift: Turn Post-Processing Off, Effects Quality Medium/Low, and lock 90 FPS or 120 FPS on compatible 120Hz displays',
+          'Pokémon UNITE: Set Frame Rate strictly to High (60 FPS) with Low/Medium Graphics Quality so final-stretch fights stay responsive',
+          'Turn off Network Boost / Dual Channel temporarily if switching between Wi-Fi and 4G triggers ping jumps'
+        ],
+        proTip: 'Check our Mobile Legends and Wild Rift FPS pages for your exact model before buying — some AMOLED phones restrict 120Hz inside MOBAs via battery manager unless Game Space Performance Mode is enabled.'
+      }
+    ]
+  },
+  {
+    id: 'guide-free-fire-blood-strike-standoff-optimization',
+    slug: 'free-fire-blood-strike-and-standoff-2-high-fps-guide',
+    title: 'Free Fire, Blood Strike & Standoff 2 Settings: Zero-Lag Competitive Setup',
+    subtitle: 'Fast-twitch FPS and arcade BR tuning for 60–120 FPS responsiveness across budget 4GB Android phones and 144Hz flagships.',
+    excerpt: 'Practical in-game and display settings for Free Fire (60 FPS), Blood Strike (120 FPS), Standoff 2 (120 FPS), and Critical Ops ranked matches.',
+    readTime: '5 min read',
+    category: 'Settings',
+    publishedDate: '2026-12-02',
+    games: ['free-fire', 'blood-strike', 'standoff-2', 'critical-ops'],
+    author: {
+      name: 'Ali Raza',
+      role: 'Esports Performance Analyst'
+    },
+    featured: false,
+    content: [
+      {
+        sectionTitle: 'Keeping Frame Delivery Ahead of Touch Input',
+        paragraphs: [
+          'Lightweight shooters like standard Garena Free Fire, Blood Strike, Standoff 2, and Critical Ops allow surprisingly smooth gameplay on mid-range hardware when unnecessary bloom and dynamic shadows stay disabled.',
+          'The biggest trap on 90Hz and 120Hz budget phones is Adaptive Refresh dropping back down to 60Hz during static screens — always force high refresh rate inside System Display Settings before opening Standoff 2 or Blood Strike.'
+        ],
+        bulletPoints: [
+          'Free Fire (Standard): Smooth or Standard graphics + High FPS On prevents touch delay during fast Gloo Wall placements on 4GB RAM devices',
+          'Blood Strike: Low or Medium shaders + Shadows Off delivers crisp 90–120 FPS during Squad Fight peeks',
+          'Standoff 2 & Critical Ops: Keep Shaders Very Low/Low and Particles Low so smoke grenades never drop frames below display refresh'
+        ],
+        proTip: 'If a budget Android phone has virtual RAM expansion enabled by default, turn it off — writing temporary textures to slower flash storage creates aim stutters during firefights.'
+      }
+    ]
+  },
+  {
+    id: 'guide-genshin-honkai-sustained-60fps',
+    slug: 'genshin-impact-and-honkai-star-rail-thermal-60-fps-guide',
+    title: 'Genshin Impact & Honkai Star Rail: Preventing Overheating at 60 FPS',
+    subtitle: 'Which visual sliders consume the most battery and heat in HoYoverse RPGs, and how to hold smoother frame pacing in Abyss & Penacony.',
+    excerpt: 'Optimize Render Resolution, Shadow Quality, Bloom, and Motion Blur in Genshin Impact and Honkai Star Rail for sustained 60 FPS with less heat.',
+    readTime: '6 min read',
+    category: 'Hardware',
+    publishedDate: '2026-12-03',
+    games: ['genshin-impact', 'honkai-star-rail'],
+    author: {
+      name: 'Usman Khan',
+      role: 'Hardware Benchmarking Lead'
+    },
+    featured: false,
+    content: [
+      {
+        sectionTitle: 'Why HoYoverse Games Heat Phones Faster Than Tactical Shooters',
+        paragraphs: [
+          'Genshin Impact and Honkai Star Rail sustain continuous complex shader passes, water reflections, and alpha-blended elemental bursts for minutes at a time without round breaks. That constant GPU load saturates thin phone coolers much faster than battle royale looting.',
+          'Dropping two high-cost sliders — Render Resolution and Shadow Quality — saves up to 25% GPU power while keeping character art sharp.'
+        ],
+        bulletPoints: [
+          'Render Resolution: Medium (0.8x) delivers near-native clarity while reducing thermal throttling by 4–6°C',
+          'Shadows & Volumetric Fog: Set both to Low or Off for cleaner exploration performance',
+          'Motion Blur & Bloom: Disable Motion Blur to eliminate camera smear during rapid team rotations',
+          'Sustained Hardware Pick: 8GB+ RAM phones with large vapor chambers (OnePlus 13R, iQOO 13, POCO F6 Pro, REDMAGIC 10 Pro) hold 55–60 FPS longest'
+        ],
+        proTip: 'Avoid wireless or 80W+ fast charging while farming Spiral Abyss or Simulated Universe — external charger heat stacks directly onto SoC throttling.'
+      }
+    ]
+  },
+  {
+    id: 'guide-fortnite-arena-breakout-high-ram',
+    slug: 'fortnite-mobile-and-arena-breakout-ram-fps-optimization',
+    title: 'Fortnite Mobile & Arena Breakout: RAM, 3D Resolution & Extraction Stability',
+    subtitle: 'Why 6GB–8GB RAM and shader caching matter most in Unreal Engine builds and multi-squad extraction raids.',
+    excerpt: 'Fix stuttering and texture streaming drops in Fortnite Mobile and Arena Breakout across mid-range and flagship smartphones.',
+    readTime: '5 min read',
+    category: 'Optimization',
+    publishedDate: '2026-12-03',
+    games: ['fortnite-mobile', 'arena-breakout'],
+    author: {
+      name: 'Ali Raza',
+      role: 'Esports Performance Analyst'
+    },
+    featured: false,
+    content: [
+      {
+        sectionTitle: 'Handling Heavy Streaming Maps on Mobile RAM',
+        paragraphs: [
+          'Both Fortnite Mobile (Unreal Engine) and Arena Breakout pack dense compound lighting, large draw distances, and high memory footprints compared with older mobile titles. Devices with only 4GB RAM frequently pause briefly when turning rapidly toward new squads or compound buildings.',
+          'Balancing 3D Resolution scaling and disabling background apps frees critical memory bandwidth.'
+        ],
+        bulletPoints: [
+          'Fortnite Mobile: Run Low quality preset with 75–85% 3D Resolution so Unreal shaders stabilize in end-game moving zones',
+          'Arena Breakout: Choose Balanced preset + Shadows Off + Anti-Aliasing Low on 6GB–8GB phones for crisp compound spotting',
+          'Free Storage: Leave 10GB+ free internal UFS storage so texture streaming and shader caches write without stalls'
+        ],
+        proTip: 'Close background social media and picture-in-picture video apps completely before queuing into Armory or Arena Breakout raids on 6GB RAM phones.'
+      }
+    ]
   }
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
   return GUIDES_DATA.find((g) => g.slug === slug);
+}
+
+export function getGuidesForGame(gameSlug: GameSlug): GuideArticle[] {
+  const matched = GUIDES_DATA.filter((g) => g.games?.includes(gameSlug));
+  if (matched.length >= 3) return matched.slice(0, 3);
+  const coolingGuide = GUIDES_DATA.find((g) => g.slug === 'mobile-gaming-cooling-and-thermal-throttling-guide');
+  const fpsGuide = GUIDES_DATA.find((g) => g.slug === 'how-to-improve-pubg-fps-and-reduce-lag');
+  const combined = [...matched, ...(coolingGuide ? [coolingGuide] : []), ...(fpsGuide ? [fpsGuide] : [])];
+  return Array.from(new Map(combined.map((g) => [g.slug, g])).values()).slice(0, 3);
 }

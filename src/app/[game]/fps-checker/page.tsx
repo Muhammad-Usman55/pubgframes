@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { GAMES, getGame } from '@/lib/games';
+import { GAMES, GAME_DETAIL_META, getGame } from '@/lib/games';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { GameLinks } from '@/components/GameLinks';
 import { GameFpsChecker } from '@/components/GameFpsChecker';
 import { GameMethodology } from '@/components/GameMethodology';
+import { GraphicsComparisonSection } from '@/components/GraphicsComparisonSection';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { ChevronRight } from 'lucide-react';
 
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = getGame((await params).game);
   if (!game) notFound();
-  const title = `${game.name} FPS Calculator`;
+  const title = `${game.name} FPS Calculator & Checker`;
   return {
     title,
     description: game.description,
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CheckerPage({ params }: Props) {
   const game = getGame((await params).game);
   if (!game) notFound();
+  const detailMeta = GAME_DETAIL_META[game.slug];
   const siteUrl = getSiteUrl();
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -43,7 +45,7 @@ export default async function CheckerPage({ params }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 space-y-6">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
@@ -68,9 +70,39 @@ export default async function CheckerPage({ params }: Props) {
 
       <GameFpsChecker key={game.slug} gameSlug={game.slug} />
 
-      <div>
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="p-6 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-2">
+          <h2 className="text-lg font-semibold text-[#0b0c0e]">
+            How {game.shortName} profiles work
+          </h2>
+          <p className="text-[15px] text-[#525866] leading-relaxed">
+            {detailMeta.howWorkSummary}
+          </p>
+        </div>
+
+        <div className="p-6 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-2">
+          <h2 className="text-lg font-semibold text-[#0b0c0e]">Heat and throttling</h2>
+          <p className="text-[15px] text-[#525866] leading-relaxed">
+            {detailMeta.thermalSummary}
+          </p>
+        </div>
+
+        <div className="p-6 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-2">
+          <h2 className="text-lg font-semibold text-[#0b0c0e]">Honest ceiling labels</h2>
+          <p className="text-[15px] text-[#525866] leading-relaxed">
+            {detailMeta.capHonestyNote}
+          </p>
+        </div>
+      </section>
+
+      <GraphicsComparisonSection initialGame={game.slug} />
+
+      <div className="flex flex-wrap gap-4">
         <Link className="inline-block font-medium text-[#1f2de6] underline" href={`/${game.slug}/devices`}>
           View all {game.name} device pages →
+        </Link>
+        <Link className="inline-block font-medium text-[#1f2de6] underline" href={`/compare?game=${game.slug}`}>
+          Compare two phones in {game.shortName} →
         </Link>
       </div>
 
