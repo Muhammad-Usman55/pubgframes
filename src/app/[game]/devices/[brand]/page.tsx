@@ -32,13 +32,14 @@ function resolve(gameSlug: string, brandSlug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
   const { game, brand } = resolve(p.game, p.brand);
+  const canonicalPath = game.slug === 'pubg-mobile' ? `/devices/${brand.brandSlug}` : `/${game.slug}/devices/${brand.brandSlug}`;
   const title = `${brand.brand} ${game.name} FPS – All Devices`;
   const description = `Browse ${brand.count} ${brand.brand} devices and their ${game.name} ${game.slug === 'pubg-mobile' ? 'Verified FPS profiles' : 'Hardware-Based FPS profiles'}.`;
   return {
     title,
     description,
-    alternates: { canonical: `/${game.slug}/devices/${brand.brandSlug}` },
-    openGraph: { title, description, url: `/${game.slug}/devices/${brand.brandSlug}` },
+    alternates: { canonical: canonicalPath },
+    openGraph: { title, description, url: canonicalPath },
     twitter: { title, description }
   };
 }

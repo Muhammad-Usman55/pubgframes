@@ -16,8 +16,8 @@ export function GameLinks({
         const href = device
           ? gameDeviceUrl(game.slug, device)
           : brandSlug
-            ? `/${game.slug}/devices/${brandSlug}`
-            : `/${game.slug}/fps-checker`;
+            ? (game.slug === 'pubg-mobile' ? `/devices/${brandSlug}` : `/${game.slug}/devices/${brandSlug}`)
+            : (game.slug === 'pubg-mobile' ? '/fps-checker' : `/${game.slug}/fps-checker`);
 
         return (
           <Link

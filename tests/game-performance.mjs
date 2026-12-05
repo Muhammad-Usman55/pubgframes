@@ -16,15 +16,28 @@ require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(f
 const { DEVICES_DATA } = require('../src/data/devices.ts');
 const { GAMES, getGame, gameDeviceUrl } = require('../src/lib/games.ts');
 const { getGamePerformance } = require('../src/lib/gamePerformance.ts');
-const { getGamesSitemapEntries } = require('../src/lib/sitemapData.ts');
+const { getGamesSitemapEntries, getAllSitemapEntries } = require('../src/lib/sitemapData.ts');
 assert.equal(getGame('unknown-game'), undefined);
 const urls = getGamesSitemapEntries('https://example.com').map((entry) => entry.url);
+const allUrls = getAllSitemapEntries('https://example.com').map((entry) => entry.url);
 assert.equal(new Set(urls).size, urls.length, 'No duplicate game URLs');
+assert.equal(new Set(allUrls).size, allUrls.length, 'No duplicate combined URLs');
 let checked = 0;
 let estimated = 0;
 for (const game of GAMES) {
   for (const device of DEVICES_DATA) {
-    assert(urls.includes(`https://example.com${gameDeviceUrl(game.slug, device)}`), `Missing route for ${game.slug}/${device.id}`);
+    const targetUrl = `https://example.com${gameDeviceUrl(game.slug, device)}`;
+    const hasEstimate =
+      game.slug === 'pubg-mobile' ||
+      (typeof device.antutuScore === 'number' && Number.isFinite(device.antutuScore) && device.antutuScore > 0);
+    if (game.slug === 'pubg-mobile') {
+      assert(allUrls.includes(targetUrl), `Missing canonical PUBG route ${targetUrl}`);
+      assert(!urls.includes(`https://example.com/pubg-mobile/devices/${device.brandSlug}/${device.slug}`), 'Duplicate /pubg-mobile/devices route must not appear in games sitemap');
+    } else if (hasEstimate) {
+      assert(urls.includes(targetUrl), `Missing route for ${game.slug}/${device.id}`);
+    } else {
+      assert(!urls.includes(targetUrl), `Missing-AnTuTu noindex route must be excluded from sitemap: ${targetUrl}`);
+    }
     for (const mode of game.modes) {
       let previous = Infinity;
       for (const preset of game.presets) {

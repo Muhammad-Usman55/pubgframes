@@ -12,7 +12,12 @@ export const Navbar = () => {
   const [soundActive, setSoundActive] = useState(true);
   const pathname = usePathname();
   const currentGame = getGame(pathname.split('/')[1]);
-  const checkerUrl = currentGame ? `/${currentGame.slug}/fps-checker` : '/games';
+  const checkerUrl =
+    currentGame && currentGame.slug !== 'pubg-mobile'
+      ? `/${currentGame.slug}/fps-checker`
+      : currentGame?.slug === 'pubg-mobile'
+        ? '/fps-checker'
+        : '/games';
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -38,8 +43,14 @@ export const Navbar = () => {
   const navLinks = [
     { label: 'Home', href: '/' },
     { label: 'Games', href: '/games' },
-    { label: 'FPS Checker', href: currentGame ? `/${currentGame.slug}/fps-checker` : '/fps-checker' },
-    { label: 'Devices', href: currentGame ? `/${currentGame.slug}/devices` : '/devices' },
+    {
+      label: 'FPS Checker',
+      href: currentGame && currentGame.slug !== 'pubg-mobile' ? `/${currentGame.slug}/fps-checker` : '/fps-checker'
+    },
+    {
+      label: 'Devices',
+      href: currentGame && currentGame.slug !== 'pubg-mobile' ? `/${currentGame.slug}/devices` : '/devices'
+    },
     { label: 'Compare', href: '/compare' },
     { label: 'Guides', href: '/guides' }
   ];

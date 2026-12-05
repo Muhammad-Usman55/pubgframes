@@ -19,12 +19,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = getGame((await params).game);
   if (!game) notFound();
+  const canonicalPath = game.slug === 'pubg-mobile' ? '/fps-checker' : `/${game.slug}/fps-checker`;
   const title = `${game.name} FPS Calculator & Checker`;
   return {
     title,
     description: game.description,
-    alternates: { canonical: `/${game.slug}/fps-checker` },
-    openGraph: { title, description: game.description, url: `/${game.slug}/fps-checker` },
+    alternates: { canonical: canonicalPath },
+    openGraph: { title, description: game.description, url: canonicalPath },
     twitter: { title, description: game.description }
   };
 }

@@ -920,5 +920,8 @@ export function getGame(slug: string): Game | undefined {
 }
 
 export function gameDeviceUrl(game: GameSlug, device: { brandSlug: string; slug: string }): string {
+  if (game === 'pubg-mobile') {
+    return `/devices/${device.brandSlug}/${device.slug}`;
+  }
   return `/${game}/devices/${device.brandSlug}/${device.slug}`;
 }

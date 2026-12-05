@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { GAMES, getGame, gameDeviceUrl } from '@/lib/games';
 import { DEVICES_DATA } from '@/data/devices';
 import { buildGameDeviceInsights } from '@/lib/gamePageInsights';
+import { getGamePerformance } from '@/lib/gamePerformance';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { AdBanner } from '@/components/AdBanner';
@@ -38,13 +39,25 @@ function resolve(p: Params) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { game, device, name } = resolve(await params);
+  const canonicalPath = gameDeviceUrl(game.slug, device);
+  const hasEstimate =
+    game.slug === 'pubg-mobile' ||
+    getGamePerformance(device, game.slug, game.presets[0], game.modes[0]).fps !== null;
   const title = `${name} ${game.name} ${game.slug === 'pubg-mobile' ? 'Verified FPS Profile' : 'Hardware-Based FPS'}`;
   const description = `${name} with ${device.chipset}: explore ${game.name} FPS by graphics preset, hardware specs, recommended settings, and FAQ${game.slug !== 'pubg-mobile' ? '. Hardware-Based FPS profiles; actual performance and game compatibility may vary' : ''}.`;
   return {
     title,
     description,
-    alternates: { canonical: gameDeviceUrl(game.slug, device) },
-    openGraph: { title, description, url: gameDeviceUrl(game.slug, device) },
+    ...(hasEstimate
+      ? {}
+      : {
+          robots: {
+            index: false,
+            follow: true
+          }
+        }),
+    alternates: { canonical: canonicalPath },
+    openGraph: { title, description, url: canonicalPath },
     twitter: { title, description }
   };
 }

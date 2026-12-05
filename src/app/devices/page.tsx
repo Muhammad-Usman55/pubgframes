@@ -31,7 +31,7 @@ export default function DevicesCatalogPage() {
           {GAMES.map((game) => (
             <Link
               key={game.slug}
-              href={`/${game.slug}/devices`}
+              href={game.slug === 'pubg-mobile' ? '/devices' : `/${game.slug}/devices`}
               className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
                 game.slug === 'pubg-mobile'
                   ? 'bg-[#1f2de6] text-white'

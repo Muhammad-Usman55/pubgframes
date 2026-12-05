@@ -167,12 +167,33 @@ export function getAllSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {
 export function getGamesSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {
   const base = baseUrl.replace(/\/+$/, '');
   const brands = Array.from(new Set(DEVICES_DATA.map((device) => device.brandSlug))).sort();
-  const paths = ['/games', ...GAMES.flatMap((game) => [
-    `/${game.slug}`, `/${game.slug}/fps-checker`, `/${game.slug}/devices`,
-    ...brands.map((brand) => `/${game.slug}/devices/${brand}`),
-    ...DEVICES_DATA.map((device) => gameDeviceUrl(game.slug, device))
-  ])];
-  return paths.map((path) => ({ url: `${base}${path}`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: 'weekly', priority: 0.8 }));
+  const estimateEligibleDevices = DEVICES_DATA.filter(
+    (device) => typeof device.antutuScore === 'number' && Number.isFinite(device.antutuScore) && device.antutuScore > 0
+  );
+
+  // Exclude redundant `/pubg-mobile/devices*` & `/pubg-mobile/fps-checker` URLs whose canonicals resolve to `/devices*` & `/fps-checker`,
+  // and exclude non-PUBG devices without AnTuTu metadata (`noindex` Soft-404 guard).
+  const paths = [
+    '/games',
+    ...GAMES.flatMap((game) => {
+      if (game.slug === 'pubg-mobile') {
+        return [`/${game.slug}`];
+      }
+      return [
+        `/${game.slug}`,
+        `/${game.slug}/fps-checker`,
+        `/${game.slug}/devices`,
+        ...brands.map((brand) => `/${game.slug}/devices/${brand}`),
+        ...estimateEligibleDevices.map((device) => gameDeviceUrl(game.slug, device))
+      ];
+    })
+  ];
+  return paths.map((path) => ({
+    url: `${base}${path}`,
+    lastModified: CATALOG_LAST_MODIFIED,
+    changeFrequency: 'weekly',
+    priority: 0.8
+  }));
 }
 
 export function buildUrlsetXml(entries: MetadataRoute.Sitemap): string {

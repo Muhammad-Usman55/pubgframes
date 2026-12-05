@@ -342,7 +342,7 @@ export const GraphicsComparisonSection = ({
 
           <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
             <Link
-              href={`/${selectedGame}/fps-checker`}
+              href={selectedGame === 'pubg-mobile' ? '/fps-checker' : `/${selectedGame}/fps-checker`}
               onClick={() => soundEffects.playClick()}
               className="text-base font-medium text-[#1f2de6] hover:underline"
             >

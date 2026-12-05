@@ -146,7 +146,7 @@ export const Hero = () => {
                 <span>Live Telemetry Matrix &middot; {GAMES.length} Games</span>
               </div>
               <Link
-                href={`/${previewGame.slug}/fps-checker`}
+                href={previewGame.slug === 'pubg-mobile' ? '/fps-checker' : `/${previewGame.slug}/fps-checker`}
                 onClick={() => soundEffects.playClick()}
                 className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-white hover:text-[#93c5fd]"
               >

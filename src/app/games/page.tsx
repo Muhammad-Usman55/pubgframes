@@ -93,10 +93,10 @@ export default function GamesPage() {
                   Presets: {game.presets.join(', ')} &middot; Modes: {game.modes.join(', ')}
                 </p>
                 <div className="flex items-center gap-4 pt-1 text-sm">
-                  <Link href={`/${game.slug}/fps-checker`} className="text-[#1f2de6] font-medium hover:underline">
+                  <Link href={game.slug === 'pubg-mobile' ? '/fps-checker' : `/${game.slug}/fps-checker`} className="text-[#1f2de6] font-medium hover:underline">
                     Calculator
                   </Link>
-                  <Link href={`/${game.slug}/devices`} className="text-[#0b0c0e] font-medium hover:underline">
+                  <Link href={game.slug === 'pubg-mobile' ? '/devices' : `/${game.slug}/devices`} className="text-[#0b0c0e] font-medium hover:underline">
                     Browse Devices
                   </Link>
                 </div>
@@ -131,10 +131,10 @@ export default function GamesPage() {
                         : 'Hardware-Based FPS (AnTuTu, RAM & display Hz)'}
                     </td>
                     <td className="py-4 pl-4 text-right whitespace-nowrap space-x-3">
-                      <Link href={`/${game.slug}/fps-checker`} className="text-[#1f2de6] font-medium hover:underline">
+                      <Link href={game.slug === 'pubg-mobile' ? '/fps-checker' : `/${game.slug}/fps-checker`} className="text-[#1f2de6] font-medium hover:underline">
                         Calculator
                       </Link>
-                      <Link href={`/${game.slug}/devices`} className="text-[#0b0c0e] font-medium hover:underline">
+                      <Link href={game.slug === 'pubg-mobile' ? '/devices' : `/${game.slug}/devices`} className="text-[#0b0c0e] font-medium hover:underline">
                         Devices
                       </Link>
                     </td>

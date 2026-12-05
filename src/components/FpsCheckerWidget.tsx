@@ -841,7 +841,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
               ) : (
                 <>
                   <Link
-                    href={`/${selectedGame}/devices`}
+                    href={selectedGame === 'pubg-mobile' ? '/devices' : `/${selectedGame}/devices`}
                     onClick={() => soundEffects.playClick()}
                     className="text-base font-medium text-[#1f2de6] hover:underline inline-flex items-center gap-1"
                   >

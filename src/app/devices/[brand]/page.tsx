@@ -20,8 +20,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: BrandPageProps): Promise<Metadata> {
   const { brand } = await params;
   const brandDevices = getDevicesByBrand(brand);
-  const brandName = brandDevices.length > 0 ? brandDevices[0].brand : brand.toUpperCase();
-  const canonicalSlug = brandDevices.length > 0 ? brandDevices[0].brandSlug : brand.toLowerCase();
+  if (brandDevices.length === 0) {
+    notFound();
+  }
+  const brandName = brandDevices[0].brand;
+  const canonicalSlug = brandDevices[0].brandSlug;
 
   const title = `Best ${brandName} Phones for PUBG Mobile (60, 90 & 120 FPS)`;
   const description = `Complete list of ${brandName} smartphones tested for PUBG Mobile gaming performance. Check real-world FPS, thermal stability, and recommended graphics modes.`;

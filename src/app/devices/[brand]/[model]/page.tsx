@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DEVICES_DATA, getDeviceBySlug } from '@/data/devices';
+import { DEVICES_DATA, resolveDeviceForBrandRoute } from '@/data/devices';
 import { buildDevicePageInsights } from '@/lib/devicePageInsights';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { formatDeviceName } from '@/utils/formatDeviceName';
@@ -25,8 +25,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: DeviceDetailProps): Promise<Metadata> {
   const { brand, model } = await params;
-  const device = getDeviceBySlug(model, brand);
-  if (!device) return { title: 'Device Not Found' };
+  const resolved = resolveDeviceForBrandRoute(brand, model);
+  if (!resolved) notFound();
+  const device = resolved.device;
 
   const siteUrl = getSiteUrl();
   const displayName = formatDeviceName(device.brand, device.model);
@@ -52,11 +53,12 @@ export async function generateMetadata({ params }: DeviceDetailProps): Promise<M
 
 export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
   const { brand, model } = await params;
-  const device = getDeviceBySlug(model, brand);
+  const resolved = resolveDeviceForBrandRoute(brand, model);
 
-  if (!device) {
+  if (!resolved) {
     notFound();
   }
+  const device = resolved.device;
 
   const siteUrl = getSiteUrl();
   const tiers: GraphicsTier[] = ['Smooth', 'Balanced', 'HD', 'HDR', 'Ultra HD'];

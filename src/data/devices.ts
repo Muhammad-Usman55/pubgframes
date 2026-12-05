@@ -1364,20 +1364,58 @@ export const DEVICES_DATA: DeviceInfo[] = RAW_DEVICES.filter((d) => {
 
 export const ALL_BRANDS = Array.from(new Set(DEVICES_DATA.map((d) => d.brand))).sort();
 
-/** Looks up a device preferring exact (brandSlug, slug) route matches before id fallback. */
+/** Looks up a device; when `brand` is provided, requires matching canonical `brandSlug`. */
 export function getDeviceBySlug(slug: string, brand?: string): DeviceInfo | undefined {
   const lowerSlug = slug.toLowerCase();
   if (brand) {
     const lowerBrand = brand.toLowerCase();
-    const exactRouteMatch = DEVICES_DATA.find(
+    return DEVICES_DATA.find(
       (d) => d.brandSlug.toLowerCase() === lowerBrand && d.slug.toLowerCase() === lowerSlug
     );
-    if (exactRouteMatch) return exactRouteMatch;
   }
   return (
     DEVICES_DATA.find((d) => d.slug.toLowerCase() === lowerSlug) ||
     DEVICES_DATA.find((d) => d.id.toLowerCase() === lowerSlug)
   );
+}
+
+/**
+ * Resolves `/devices/[brand]/[model]` strictly, allowing 308 redirects only for recognized brand aliases
+ * (e.g. `pixel` -> `google`, `rog` -> `asus`, `mi` -> `xiaomi`) instead of serving HTTP 200 on arbitrary wrong brands.
+ */
+export function resolveDeviceForBrandRoute(
+  brandParam: string,
+  modelParam: string
+): { device: DeviceInfo; canonicalRedirect: string | null } | null {
+  const lowerBrand = brandParam.toLowerCase();
+  const lowerModel = modelParam.toLowerCase();
+
+  const exact = DEVICES_DATA.find(
+    (d) => d.brandSlug.toLowerCase() === lowerBrand && d.slug.toLowerCase() === lowerModel
+  );
+  if (exact) {
+    return { device: exact, canonicalRedirect: null };
+  }
+
+  // Check if brandParam is a known brand alias whose canonical brand owns this model slug.
+  for (const [canonical, aliases] of Object.entries(BRAND_ALIAS_GROUPS)) {
+    if (canonical === lowerBrand || aliases.includes(lowerBrand)) {
+      const aliasSet = new Set([canonical, ...aliases]);
+      const matched = DEVICES_DATA.find(
+        (d) =>
+          (aliasSet.has(d.brandSlug.toLowerCase()) || aliasSet.has(d.brand.toLowerCase())) &&
+          d.slug.toLowerCase() === lowerModel
+      );
+      if (matched) {
+        return {
+          device: matched,
+          canonicalRedirect: `/devices/${matched.brandSlug}/${matched.slug}`
+        };
+      }
+    }
+  }
+
+  return null;
 }
 
 const BRAND_ALIAS_GROUPS: Record<string, string[]> = {
