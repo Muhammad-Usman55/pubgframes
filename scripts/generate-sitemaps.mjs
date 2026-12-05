@@ -46,24 +46,8 @@ const {
 
 const baseUrl = getSiteUrl();
 const coreEntries = getCoreSitemapEntries(baseUrl);
-const devicesCatalogEntries = [
-  {
-    url: `${baseUrl}/devices`,
-    lastModified: new Date(`${CATALOG_LAST_MODIFIED_DATE}T00:00:00.000Z`),
-    changeFrequency: 'daily',
-    priority: 0.8
-  },
-  ...getDevicesSitemapEntries(baseUrl)
-];
-const guidesCatalogEntries = [
-  {
-    url: `${baseUrl}/guides`,
-    lastModified: new Date(`${CATALOG_LAST_MODIFIED_DATE}T00:00:00.000Z`),
-    changeFrequency: 'weekly',
-    priority: 0.8
-  },
-  ...getGuidesSitemapEntries(baseUrl)
-];
+const devicesCatalogEntries = getDevicesSitemapEntries(baseUrl);
+const guidesCatalogEntries = getGuidesSitemapEntries(baseUrl);
 
 // Primary `/sitemap.xml` focuses on concise core + guides + PUBG devices (~2.6K URLs, <550 KB),
 // while `/sitemap-index.xml` indexes every sharded sub-sitemap including all 12 per-game sitemaps.

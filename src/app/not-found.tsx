@@ -45,7 +45,7 @@ export default function NotFound() {
         </div>
       </div>
 
-      <SiteQuickLinks includePopularBrands includeInfoPages />
+      <SiteQuickLinks compact />
     </div>
   );
 }

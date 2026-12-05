@@ -242,30 +242,73 @@ function classifyCooling(coolingSystem: string): 'active' | 'vapor' | 'passive' 
   return 'passive';
 }
 
+type GamePeerIndex = {
+  byBrand: Map<string, DeviceInfo[]>;
+  byPopularity: DeviceInfo[];
+};
+
+const GAME_PEER_INDEX_CACHE = new WeakMap<DeviceInfo[], GamePeerIndex>();
+
+function getGamePeerIndex(allDevices: DeviceInfo[]): GamePeerIndex {
+  const cached = GAME_PEER_INDEX_CACHE.get(allDevices);
+  if (cached) return cached;
+
+  const byBrand = new Map<string, DeviceInfo[]>();
+  for (const candidate of allDevices) {
+    const bucket = byBrand.get(candidate.brandSlug);
+    if (bucket) bucket.push(candidate);
+    else byBrand.set(candidate.brandSlug, [candidate]);
+  }
+  const byPopularity = [...allDevices].sort((a, b) => a.popularityRank - b.popularityRank);
+
+  const index: GamePeerIndex = { byBrand, byPopularity };
+  GAME_PEER_INDEX_CACHE.set(allDevices, index);
+  return index;
+}
+
 function getPeerDevices(
   device: DeviceInfo,
   allDevices: DeviceInfo[]
 ): { sameBrandPeers: DeviceInfo[]; similarTierPeers: DeviceInfo[] } {
-  const sameBrandPeers = allDevices
-    .filter((candidate) => candidate.brandSlug === device.brandSlug && candidate.id !== device.id)
-    .sort((a, b) => {
-      const yearDiff = Math.abs(a.releaseYear - device.releaseYear) - Math.abs(b.releaseYear - device.releaseYear);
-      if (yearDiff !== 0) return yearDiff;
-      return b.overallGamingRating - a.overallGamingRating;
-    })
-    .slice(0, 4);
+  const { byBrand, byPopularity } = getGamePeerIndex(allDevices);
 
-  const similarTierPeers = allDevices
-    .filter(
-      (candidate) =>
-        candidate.brandSlug !== device.brandSlug &&
-        candidate.id !== device.id &&
-        Math.abs(candidate.overallGamingRating - device.overallGamingRating) <= 0.6
-    )
-    .sort((a, b) => a.popularityRank - b.popularityRank)
-    .slice(0, 4);
+  const brandCandidates = byBrand.get(device.brandSlug) ?? [];
+  const brandTop: Array<{ device: DeviceInfo; yearDiff: number }> = [];
+  for (const candidate of brandCandidates) {
+    if (candidate.id === device.id) continue;
+    const yearDiff = Math.abs(candidate.releaseYear - device.releaseYear);
+    const isBetter = (entry: { device: DeviceInfo; yearDiff: number }) =>
+      yearDiff < entry.yearDiff ||
+      (yearDiff === entry.yearDiff && candidate.overallGamingRating > entry.device.overallGamingRating);
 
-  return { sameBrandPeers, similarTierPeers };
+    if (brandTop.length >= 4 && !isBetter(brandTop[brandTop.length - 1])) continue;
+    let insertIdx = brandTop.length;
+    for (let i = 0; i < brandTop.length; i++) {
+      if (isBetter(brandTop[i])) {
+        insertIdx = i;
+        break;
+      }
+    }
+    brandTop.splice(insertIdx, 0, { device: candidate, yearDiff });
+    if (brandTop.length > 4) brandTop.pop();
+  }
+
+  const similarTierPeers: DeviceInfo[] = [];
+  for (const candidate of byPopularity) {
+    if (
+      candidate.brandSlug !== device.brandSlug &&
+      candidate.id !== device.id &&
+      Math.abs(candidate.overallGamingRating - device.overallGamingRating) <= 0.6
+    ) {
+      similarTierPeers.push(candidate);
+      if (similarTierPeers.length === 4) break;
+    }
+  }
+
+  return {
+    sameBrandPeers: brandTop.map((entry) => entry.device),
+    similarTierPeers
+  };
 }
 
 function buildPeerComparisons(

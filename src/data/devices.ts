@@ -1364,60 +1364,6 @@ export const DEVICES_DATA: DeviceInfo[] = RAW_DEVICES.filter((d) => {
 
 export const ALL_BRANDS = Array.from(new Set(DEVICES_DATA.map((d) => d.brand))).sort();
 
-/** Looks up a device; when `brand` is provided, requires matching canonical `brandSlug`. */
-export function getDeviceBySlug(slug: string, brand?: string): DeviceInfo | undefined {
-  const lowerSlug = slug.toLowerCase();
-  if (brand) {
-    const lowerBrand = brand.toLowerCase();
-    return DEVICES_DATA.find(
-      (d) => d.brandSlug.toLowerCase() === lowerBrand && d.slug.toLowerCase() === lowerSlug
-    );
-  }
-  return (
-    DEVICES_DATA.find((d) => d.slug.toLowerCase() === lowerSlug) ||
-    DEVICES_DATA.find((d) => d.id.toLowerCase() === lowerSlug)
-  );
-}
-
-/**
- * Resolves `/devices/[brand]/[model]` strictly, allowing 308 redirects only for recognized brand aliases
- * (e.g. `pixel` -> `google`, `rog` -> `asus`, `mi` -> `xiaomi`) instead of serving HTTP 200 on arbitrary wrong brands.
- */
-export function resolveDeviceForBrandRoute(
-  brandParam: string,
-  modelParam: string
-): { device: DeviceInfo; canonicalRedirect: string | null } | null {
-  const lowerBrand = brandParam.toLowerCase();
-  const lowerModel = modelParam.toLowerCase();
-
-  const exact = DEVICES_DATA.find(
-    (d) => d.brandSlug.toLowerCase() === lowerBrand && d.slug.toLowerCase() === lowerModel
-  );
-  if (exact) {
-    return { device: exact, canonicalRedirect: null };
-  }
-
-  // Check if brandParam is a known brand alias whose canonical brand owns this model slug.
-  for (const [canonical, aliases] of Object.entries(BRAND_ALIAS_GROUPS)) {
-    if (canonical === lowerBrand || aliases.includes(lowerBrand)) {
-      const aliasSet = new Set([canonical, ...aliases]);
-      const matched = DEVICES_DATA.find(
-        (d) =>
-          (aliasSet.has(d.brandSlug.toLowerCase()) || aliasSet.has(d.brand.toLowerCase())) &&
-          d.slug.toLowerCase() === lowerModel
-      );
-      if (matched) {
-        return {
-          device: matched,
-          canonicalRedirect: `/devices/${matched.brandSlug}/${matched.slug}`
-        };
-      }
-    }
-  }
-
-  return null;
-}
-
 const BRAND_ALIAS_GROUPS: Record<string, string[]> = {
   google: ['google', 'pixel', 'google-pixel'],
   xiaomi: ['xiaomi', 'mi'],
@@ -1462,21 +1408,121 @@ const BRAND_ALIAS_GROUPS: Record<string, string[]> = {
   xtouch: ['xtouch', 'x-touch']
 };
 
-export function getDevicesByBrand(brand: string): DeviceInfo[] {
-  const b = brand.toLowerCase();
-  const aliasTargets = new Set<string>([b]);
-  for (const [canonical, aliases] of Object.entries(BRAND_ALIAS_GROUPS)) {
-    if (canonical === b || aliases.includes(b)) {
-      aliasTargets.add(canonical);
-      for (const a of aliases) aliasTargets.add(a);
+// Precomputed O(1) lookup indexes to avoid linear catalog scans on dynamic SSR/ISR routes.
+const DEVICE_BY_BRAND_MODEL_MAP = new Map<string, DeviceInfo>();
+const DEVICE_BY_SLUG_MAP = new Map<string, DeviceInfo>();
+const DEVICE_BY_ID_MAP = new Map<string, DeviceInfo>();
+const DEVICES_BY_BRAND_KEY_MAP = new Map<string, DeviceInfo[]>();
+const ALIAS_DEVICE_BY_KEY_MODEL_MAP = new Map<string, DeviceInfo>();
+
+for (const device of DEVICES_DATA) {
+  const brandSlugLower = device.brandSlug.toLowerCase();
+  const brandLower = device.brand.toLowerCase();
+  const slugLower = device.slug.toLowerCase();
+  const idLower = device.id.toLowerCase();
+
+  const brandModelKey = `${brandSlugLower}/${slugLower}`;
+  if (!DEVICE_BY_BRAND_MODEL_MAP.has(brandModelKey)) {
+    DEVICE_BY_BRAND_MODEL_MAP.set(brandModelKey, device);
+  }
+  if (!DEVICE_BY_SLUG_MAP.has(slugLower)) {
+    DEVICE_BY_SLUG_MAP.set(slugLower, device);
+  }
+  if (!DEVICE_BY_ID_MAP.has(idLower)) {
+    DEVICE_BY_ID_MAP.set(idLower, device);
+  }
+
+  const byBrand = DEVICES_BY_BRAND_KEY_MAP.get(brandLower);
+  if (byBrand) {
+    byBrand.push(device);
+  } else {
+    DEVICES_BY_BRAND_KEY_MAP.set(brandLower, [device]);
+  }
+
+  if (brandSlugLower !== brandLower) {
+    const bySlug = DEVICES_BY_BRAND_KEY_MAP.get(brandSlugLower);
+    if (bySlug) {
+      bySlug.push(device);
+    } else {
+      DEVICES_BY_BRAND_KEY_MAP.set(brandSlugLower, [device]);
+    }
+  }
+}
+
+for (const [canonical, aliases] of Object.entries(BRAND_ALIAS_GROUPS)) {
+  const groupKeys = Array.from(new Set([canonical, ...aliases]));
+  const seenIds = new Set<string>();
+  const groupDevices: DeviceInfo[] = [];
+
+  for (const key of groupKeys) {
+    const matches = DEVICES_BY_BRAND_KEY_MAP.get(key);
+    if (!matches) continue;
+    for (const device of matches) {
+      if (!seenIds.has(device.id)) {
+        seenIds.add(device.id);
+        groupDevices.push(device);
+      }
     }
   }
 
-  return DEVICES_DATA.filter((d) => {
-    const brandLower = d.brand.toLowerCase();
-    const slugLower = d.brandSlug.toLowerCase();
-    return aliasTargets.has(brandLower) || aliasTargets.has(slugLower);
-  });
+  for (const key of groupKeys) {
+    const existing = DEVICES_BY_BRAND_KEY_MAP.get(key);
+    if (existing && existing.length === groupDevices.length) {
+      // already exact match
+    } else {
+      const mergedIds = new Set(groupDevices.map((d) => d.id));
+      const merged = existing
+        ? [...groupDevices, ...existing.filter((d) => !mergedIds.has(d.id))]
+        : [...groupDevices];
+      DEVICES_BY_BRAND_KEY_MAP.set(key, merged);
+    }
+
+    for (const device of groupDevices) {
+      const aliasKey = `${key}/${device.slug.toLowerCase()}`;
+      if (!ALIAS_DEVICE_BY_KEY_MODEL_MAP.has(aliasKey)) {
+        ALIAS_DEVICE_BY_KEY_MODEL_MAP.set(aliasKey, device);
+      }
+    }
+  }
+}
+
+/** Looks up a device in O(1); when `brand` is provided, requires matching canonical `brandSlug`. */
+export function getDeviceBySlug(slug: string, brand?: string): DeviceInfo | undefined {
+  const lowerSlug = slug.toLowerCase();
+  if (brand) {
+    return DEVICE_BY_BRAND_MODEL_MAP.get(`${brand.toLowerCase()}/${lowerSlug}`);
+  }
+  return DEVICE_BY_SLUG_MAP.get(lowerSlug) ?? DEVICE_BY_ID_MAP.get(lowerSlug);
+}
+
+/**
+ * Resolves `/devices/[brand]/[model]` strictly in O(1), allowing 308 redirects only for recognized brand aliases
+ * (e.g. `pixel` -> `google`, `rog` -> `asus`, `mi` -> `xiaomi`) instead of serving HTTP 200 on arbitrary wrong brands.
+ */
+export function resolveDeviceForBrandRoute(
+  brandParam: string,
+  modelParam: string
+): { device: DeviceInfo; canonicalRedirect: string | null } | null {
+  const key = `${brandParam.toLowerCase()}/${modelParam.toLowerCase()}`;
+
+  const exact = DEVICE_BY_BRAND_MODEL_MAP.get(key);
+  if (exact) {
+    return { device: exact, canonicalRedirect: null };
+  }
+
+  const matched = ALIAS_DEVICE_BY_KEY_MODEL_MAP.get(key);
+  if (matched) {
+    return {
+      device: matched,
+      canonicalRedirect: `/devices/${matched.brandSlug}/${matched.slug}`
+    };
+  }
+
+  return null;
+}
+
+export function getDevicesByBrand(brand: string): DeviceInfo[] {
+  return DEVICES_BY_BRAND_KEY_MAP.get(brand.toLowerCase()) ?? [];
 }
 
 export interface BrandDirectoryEntry {

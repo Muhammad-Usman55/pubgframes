@@ -76,37 +76,104 @@ function getHigherTierSummary(device: DeviceInfo): string {
     .concat('.');
 }
 
+type DevicePeerIndex = {
+  byBrand: Map<string, DeviceInfo[]>;
+  byFpsTier: Map<number, DeviceInfo[]>;
+};
+
+const DEVICE_PEER_INDEX_CACHE = new WeakMap<DeviceInfo[], DevicePeerIndex>();
+
+function getDevicePeerIndex(allDevices: DeviceInfo[]): DevicePeerIndex {
+  const cached = DEVICE_PEER_INDEX_CACHE.get(allDevices);
+  if (cached) return cached;
+
+  const byBrand = new Map<string, DeviceInfo[]>();
+  const byFpsTier = new Map<number, DeviceInfo[]>();
+
+  for (const candidate of allDevices) {
+    const brandList = byBrand.get(candidate.brandSlug);
+    if (brandList) brandList.push(candidate);
+    else byBrand.set(candidate.brandSlug, [candidate]);
+
+    if (!candidate.isUnsupportedHardware) {
+      const tierList = byFpsTier.get(candidate.maxSupportedFps);
+      if (tierList) tierList.push(candidate);
+      else byFpsTier.set(candidate.maxSupportedFps, [candidate]);
+    }
+  }
+
+  // Pre-sort tier buckets by popularityRank once so tie-breaking needs no sort on hot requests.
+  for (const tierList of byFpsTier.values()) {
+    tierList.sort((a, b) => a.popularityRank - b.popularityRank);
+  }
+
+  const index: DevicePeerIndex = { byBrand, byFpsTier };
+  DEVICE_PEER_INDEX_CACHE.set(allDevices, index);
+  return index;
+}
+
+function insertTopCandidate(
+  top: Array<{ device: DeviceInfo; primary: number; secondary: number }>,
+  candidate: DeviceInfo,
+  primary: number,
+  secondary: number,
+  secondarySign: 1 | -1,
+  limit = 4
+) {
+  const isBetter = (a: { primary: number; secondary: number }) =>
+    primary < a.primary || (primary === a.primary && (secondary - a.secondary) * secondarySign < 0);
+
+  if (top.length >= limit && !isBetter(top[top.length - 1])) {
+    return;
+  }
+
+  let insertIdx = top.length;
+  for (let i = 0; i < top.length; i++) {
+    if (isBetter(top[i])) {
+      insertIdx = i;
+      break;
+    }
+  }
+  top.splice(insertIdx, 0, { device: candidate, primary, secondary });
+  if (top.length > limit) top.pop();
+}
+
 function pickRelatedDevices(
   device: DeviceInfo,
   allDevices: DeviceInfo[]
 ): { sameBrandPeers: DeviceInfo[]; sameTierPeers: DeviceInfo[] } {
-  const sameBrandPeers = allDevices
-    .filter((candidate) => candidate.brandSlug === device.brandSlug && candidate.id !== device.id)
-    .sort((a, b) => {
-      const aYearDiff = Math.abs(a.releaseYear - device.releaseYear);
-      const bYearDiff = Math.abs(b.releaseYear - device.releaseYear);
-      if (aYearDiff !== bYearDiff) return aYearDiff - bYearDiff;
-      return b.overallGamingRating - a.overallGamingRating;
-    })
-    .slice(0, 4);
+  const { byBrand, byFpsTier } = getDevicePeerIndex(allDevices);
 
-  const sameTierPeers = allDevices
-    .filter(
-      (candidate) =>
-        candidate.brandSlug !== device.brandSlug &&
-        candidate.id !== device.id &&
-        !candidate.isUnsupportedHardware &&
-        candidate.maxSupportedFps === device.maxSupportedFps
-    )
-    .sort((a, b) => {
-      const aDiff = Math.abs(a.overallGamingRating - device.overallGamingRating);
-      const bDiff = Math.abs(b.overallGamingRating - device.overallGamingRating);
-      if (aDiff !== bDiff) return aDiff - bDiff;
-      return a.popularityRank - b.popularityRank;
-    })
-    .slice(0, 4);
+  const brandCandidates = byBrand.get(device.brandSlug) ?? [];
+  const brandTop: Array<{ device: DeviceInfo; primary: number; secondary: number }> = [];
+  for (const candidate of brandCandidates) {
+    if (candidate.id === device.id) continue;
+    insertTopCandidate(
+      brandTop,
+      candidate,
+      Math.abs(candidate.releaseYear - device.releaseYear),
+      candidate.overallGamingRating,
+      -1
+    );
+  }
 
-  return { sameBrandPeers, sameTierPeers };
+  const tierCandidates = byFpsTier.get(device.maxSupportedFps) ?? [];
+  const tierTop: Array<{ device: DeviceInfo; primary: number; secondary: number }> = [];
+  for (const candidate of tierCandidates) {
+    if (candidate.brandSlug === device.brandSlug || candidate.id === device.id) continue;
+    insertTopCandidate(
+      tierTop,
+      candidate,
+      Math.abs(candidate.overallGamingRating - device.overallGamingRating),
+      candidate.popularityRank,
+      1
+    );
+  }
+
+  return {
+    sameBrandPeers: brandTop.map((entry) => entry.device),
+    sameTierPeers: tierTop.map((entry) => entry.device)
+  };
 }
 
 function selectRelevantGuides(

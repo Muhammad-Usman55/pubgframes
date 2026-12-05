@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GAMES, getGame, gameDeviceUrl } from '@/lib/games';
-import { DEVICES_DATA } from '@/data/devices';
+import { DEVICES_DATA, getDeviceBySlug } from '@/data/devices';
 import { buildGameDeviceInsights } from '@/lib/gamePageInsights';
 import { getGamePerformance } from '@/lib/gamePerformance';
 import { formatDeviceName } from '@/utils/formatDeviceName';
@@ -30,10 +30,8 @@ export function generateStaticParams() {
 
 function resolve(p: Params) {
   const game = getGame(p.game);
-  const device = DEVICES_DATA.find(
-    (candidate) => candidate.brandSlug === p.brand && candidate.slug === p.model
-  );
-  if (!game || !device) notFound();
+  const device = getDeviceBySlug(p.model, p.brand);
+  if (!game || !device || device.brandSlug !== p.brand || device.slug !== p.model) notFound();
   return { game, device, name: formatDeviceName(device.brand, device.model) };
 }
 

@@ -14,6 +14,7 @@
     "test:games": "node tests/game-performance.mjs",
     "test:game-routes": "node tests/game-routes.mjs",
     "test:qa": "node tests/qa-verification.mjs",
+    "test:seo": "node tests/seo-audit.mjs",
     "generate:sitemaps": "node scripts/generate-sitemaps.mjs"
   },
   "dependencies": {

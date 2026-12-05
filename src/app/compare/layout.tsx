@@ -3,8 +3,7 @@ import { getSiteUrl } from '@/lib/siteConfig';
 import { GAMES } from '@/lib/games';
 
 const title = 'Compare Phone Gaming FPS & Hardware Specs Side by Side';
-const description =
-  `Compare any two smartphones or tablets head-to-head across ${GAMES.length} mobile games including PUBG Mobile, COD Mobile, Free Fire, Mobile Legends, Wild Rift, Genshin Impact & more — with FPS presets, thermal stability, cooling systems, and battery draw.`;
+const description = `Compare two phones or tablets side-by-side across ${GAMES.length} mobile games with FPS presets, thermal stability, cooling specs & battery draw.`;
 
 export const metadata: Metadata = {
   title,

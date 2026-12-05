@@ -9,7 +9,7 @@ import { ChevronRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: '13 Mobile Game FPS Checkers & Device Matrix',
-  description: `Compare Verified PUBG FPS profiles and Hardware-Based FPS across ${GAMES.length} games including PUBG Mobile, Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite Mobile, Genshin Impact, Honkai Star Rail, Mobile Legends: Bang Bang, League of Legends: Wild Rift, and Pokémon UNITE across ${DEVICES_DATA.length.toLocaleString()} devices.`,
+  description: `Compare Verified PUBG FPS profiles and Hardware-Based FPS across ${GAMES.length} mobile games and ${DEVICES_DATA.length.toLocaleString()}+ phones with thermal and battery notes.`,
   alternates: { canonical: '/games' },
   openGraph: {
     title: `${GAMES.length} Mobile Game FPS Checkers — PUBGFrames`,
