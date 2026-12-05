@@ -155,6 +155,9 @@ export default async function DevicePage({ params }: Props) {
               <span className="px-2.5 py-1 rounded bg-[#f6f7f9] text-[#3d4350]">
                 {game.name}
               </span>
+              <span className="px-2.5 py-1 rounded bg-[#eef0f3] text-[#3d4350]">
+                {insights.dataBasisLabel}
+              </span>
             </div>
 
             <h1 className="text-[28px] sm:text-[46px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
@@ -169,10 +172,8 @@ export default async function DevicePage({ params }: Props) {
               {insights.summaryVerdict}
             </p>
 
-            <p className="text-sm font-semibold text-[#1f2de6]">
-              {game.slug === 'pubg-mobile'
-                ? 'Verified PUBG Mobile device profile'
-                : 'Hardware-Based FPS — modeled from SoC, GPU, RAM & display Hz'}
+            <p className="text-xs sm:text-[13px] text-[#525866] leading-relaxed">
+              <strong className="font-semibold text-[#0b0c0e]">Data basis:</strong> {insights.provenanceNote}
             </p>
           </div>
 
@@ -314,6 +315,50 @@ export default async function DevicePage({ params }: Props) {
               <p key={idx}>{paragraph}</p>
             ))}
           </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div className="p-4 rounded bg-[#f6f7f9] space-y-1">
+              <div className="text-[12px] font-semibold uppercase tracking-wide text-[#525866]">
+                Thermal Endurance ({insights.bottleneckLabel})
+              </div>
+              <p className="text-[13px] text-[#272b33] leading-relaxed">{insights.thermalSummary}</p>
+            </div>
+            <div className="p-4 rounded bg-[#f6f7f9] space-y-1">
+              <div className="text-[12px] font-semibold uppercase tracking-wide text-[#525866]">
+                Battery Consumption Estimate
+              </div>
+              <p className="text-[13px] text-[#272b33] leading-relaxed">{insights.batterySummary}</p>
+            </div>
+          </div>
+
+          <div className="p-4 rounded bg-[#fff7ed] border border-[#fed7aa] space-y-1.5">
+            <h3 className="text-[13px] font-semibold text-[#9a3412]">
+              Device-Specific {game.shortName} Limitations
+            </h3>
+            <ul className="list-disc list-inside space-y-1 text-[13px] text-[#7c2d12]">
+              {insights.limitations.map((item, idx) => (
+                <li key={idx}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          {insights.peerComparisons.length > 0 && (
+            <div className="p-4 rounded bg-[#f6f7f9] space-y-2">
+              <h3 className="text-[14px] font-semibold text-[#0b0c0e]">
+                Similar Device Comparison ({game.shortName})
+              </h3>
+              <ul className="space-y-1.5 text-[13px] text-[#3d4350]">
+                {insights.peerComparisons.map((peer) => (
+                  <li key={peer.slugUrl}>
+                    <Link href={peer.slugUrl} className="font-semibold text-[#1f2de6] hover:underline">
+                      {peer.name}
+                    </Link>{' '}
+                    <span className="text-[#525866]">({peer.relationship}):</span> {peer.deltaText}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="pt-4 border-t border-[#e2e5ea] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-base font-semibold text-[#0b0c0e]">

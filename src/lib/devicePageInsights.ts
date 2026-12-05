@@ -1,4 +1,5 @@
 import { DeviceInfo, GraphicsTier } from '@/types/device';
+import { getGameThermalThrottledFps } from '@/lib/gamePerformance';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 
 export interface RecommendedSettingItem {
@@ -19,9 +20,23 @@ export interface RelatedGuideLink {
   readTime: string;
 }
 
+export interface DevicePeerComparison {
+  name: string;
+  href: string;
+  relationship: 'Same Brand' | 'Same FPS Tier';
+  deltaText: string;
+}
+
 export interface DevicePageInsights {
   displayName: string;
   productCategory: 'Tablet' | 'Smartphone';
+  dataBasisLabel: string;
+  provenanceNote: string;
+  bottleneckLabel: string;
+  thermalSummary: string;
+  batterySummary: string;
+  limitations: string[];
+  peerComparisons: DevicePeerComparison[];
   recommendedSettings: RecommendedSettingItem[];
   analysisParagraphs: string[];
   faqs: DeviceFaqItem[];
@@ -274,9 +289,120 @@ export function buildDevicePageInsights(
   const { sameBrandPeers, sameTierPeers } = pickRelatedDevices(device, allDevices);
   const recommendedGuides = selectRelevantGuides(device, isTablet);
 
+  const hasCommunitySource = /community/i.test(device.benchmarkSource);
+  const dataBasisLabel = isUnsupported
+    ? 'Catalog-Verified Unsupported Hardware'
+    : smooth?.confidenceLevel === 'Verified'
+      ? hasCommunitySource
+        ? 'Catalog-Verified Profile & Community Benchmarks'
+        : 'Catalog-Verified PUBG Mobile Profile'
+      : 'Estimated PUBG Profile';
+
+  const provenanceNote = `Manufacturer specs (${device.chipset}, ${device.gpu}, ${ramText}, ${device.displayRefreshRate}Hz, ${device.batteryCapacity} mAh) combined with ${device.benchmarkSource} (logged ${device.benchmarkDate}).`;
+
+  const curve30 = getGameThermalThrottledFps(
+    isUnsupported ? 0 : smooth?.estimatedFps ?? 0,
+    smooth?.thermalRisk ?? 'Moderate',
+    30
+  );
+  const curve60 = getGameThermalThrottledFps(
+    isUnsupported ? 0 : smooth?.estimatedFps ?? 0,
+    smooth?.thermalRisk ?? 'Moderate',
+    60
+  );
+  const mahPer30m =
+    !isUnsupported && smooth?.batteryDrainPerHour
+      ? Math.round(device.batteryCapacity * (smooth.batteryDrainPerHour / 100) * 0.5)
+      : null;
+
+  const thermalSummary = isUnsupported
+    ? `${displayName} uses ${device.coolingSystem}; extended 3D PUBG play is not recommended on this hardware.`
+    : curve30.throttlingPercent === 0
+      ? `${device.coolingSystem} maintains Smooth ${device.maxSupportedFps} FPS around ~${curve30.temperature}°C after 30 minutes (~${curve30.throttledFps} FPS sustained; ~${curve60.throttledFps} FPS at 60m).`
+      : `Over a 30-minute classic match with ${device.coolingSystem}, chassis heat nears ~${curve30.temperature}°C, throttling output by roughly ${curve30.throttlingPercent}% (down to ~${curve30.throttledFps} FPS; ~${curve60.throttledFps} FPS at 60m).`;
+
+  const batterySummary =
+    !isUnsupported && estimatedHours && mahPer30m
+      ? `At ~${smooth.batteryDrainPerHour}%/hr draw in Smooth mode, the ${device.batteryCapacity.toLocaleString()} mAh battery runs ~${estimatedHours} hours per charge (~${mahPer30m.toLocaleString()} mAh per 30m match).`
+      : `Equipped with a ${device.batteryCapacity.toLocaleString()} mAh cell; battery efficiency depends on active screen brightness and cellular reception.`;
+
+  const coolingLower = device.coolingSystem.toLowerCase();
+  const isActiveCooling = coolingLower.includes('fan') || coolingLower.includes('gamecool') || coolingLower.includes('ice');
+  const isVaporCooling = coolingLower.includes('vapor') || coolingLower.includes('vc') || coolingLower.includes('liquid');
+
+  let bottleneckLabel = 'Balanced 60 FPS Pacing';
+  if (isUnsupported) {
+    bottleneckLabel = 'Minimum 64-Bit / RAM Baseline';
+  } else if (device.displayRefreshRate <= 60 && (device.antutuScore ?? 0) >= 650000) {
+    bottleneckLabel = `Display Refresh Cap (${device.displayRefreshRate}Hz Panel)`;
+  } else if (!isActiveCooling && !isVaporCooling && device.maxSupportedFps >= 90) {
+    bottleneckLabel = 'Thermal Dissipation Over Marathon Play';
+  } else if (!isHardwareGyro) {
+    bottleneckLabel = 'Virtual Gyroscope Aim Latency';
+  } else if (device.maxSupportedFps >= 120) {
+    bottleneckLabel = isActiveCooling ? 'Zero-Drop Flagship Headroom' : 'High-Preset (HD/HDR) Client Caps';
+  } else {
+    bottleneckLabel = 'SoC Client FPS Whitelist Cap';
+  }
+
+  const limitations: string[] = [];
+  if (isUnsupported) {
+    limitations.push('Fails minimum 64-bit / 3GB+ RAM baseline needed for standard Erangel & Livik ranked play.');
+  }
+  if (!isHardwareGyro) {
+    limitations.push(`${device.gyroscope} exhibits measurable input delay and axis drift during continuous spray transfers.`);
+  }
+  if (!isUnsupported && !isActiveCooling && !isVaporCooling && smooth?.thermalRisk !== 'Low') {
+    limitations.push(`Passive cooling (${device.coolingSystem}) heats up noticeably in warm rooms (>30°C) during back-to-back ranked matches.`);
+  }
+  if (!isUnsupported && !hd?.supported) {
+    limitations.push('High visual tiers (HD / HDR / Ultra HD) are locked or restricted to protect thermal stability.');
+  }
+  if (isTablet) {
+    limitations.push(`${device.screenSize} tablet dimensions enhance multi-finger claw visibility, though weight limits handheld gyro fatigue endurance.`);
+  }
+  if (limitations.length === 0) {
+    limitations.push('Actual Extreme/Extreme+ slider availability remains subject to PUBG Mobile seasonal patch whitelists.');
+  }
+
+  const peerComparisons: DevicePeerComparison[] = [
+    ...sameBrandPeers.slice(0, 2).map((peer) => {
+      const peerName = formatDeviceName(peer.brand, peer.model);
+      const diff = peer.maxSupportedFps - device.maxSupportedFps;
+      const deltaText =
+        diff === 0
+          ? `Matches ${peer.maxSupportedFps} FPS cap (${peer.chipset}, ${peer.batteryCapacity.toLocaleString()} mAh)`
+          : diff > 0
+            ? `Unlocks +${diff} FPS higher (${peer.maxSupportedFps} FPS max) via ${peer.chipset}`
+            : `Caps ${Math.abs(diff)} FPS lower (${peer.maxSupportedFps} FPS) on ${peer.chipset}`;
+      return {
+        name: peerName,
+        href: `/devices/${peer.brandSlug}/${peer.slug}`,
+        relationship: 'Same Brand' as const,
+        deltaText
+      };
+    }),
+    ...sameTierPeers.slice(0, 2).map((peer) => {
+      const peerName = formatDeviceName(peer.brand, peer.model);
+      return {
+        name: peerName,
+        href: `/devices/${peer.brandSlug}/${peer.slug}`,
+        relationship: 'Same FPS Tier' as const,
+        deltaText: `${peer.chipset} · ${peer.displayRefreshRate}Hz · ${peer.batteryCapacity.toLocaleString()} mAh (${peer.overallGamingRating}/10)`
+      };
+    })
+  ];
+
   return {
     displayName,
     productCategory,
+    dataBasisLabel,
+    provenanceNote,
+    bottleneckLabel,
+    thermalSummary,
+    batterySummary,
+    limitations,
+    peerComparisons,
     recommendedSettings,
     analysisParagraphs,
     faqs,
