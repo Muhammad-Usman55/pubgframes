@@ -62,7 +62,7 @@ export default async function BrandCatalogPage({ params }: BrandPageProps) {
   const otherBrands =
     brandDirectory.length <= 1
       ? []
-      : Array.from({ length: Math.min(12, brandDirectory.length - 1) }, (_, offset) => {
+      : Array.from({ length: Math.min(8, brandDirectory.length - 1) }, (_, offset) => {
           const idx = ((currentIndex >= 0 ? currentIndex : 0) + offset + 1) % brandDirectory.length;
           return brandDirectory[idx];
         }).filter((entry) => entry.brandSlug !== canonicalBrandSlug);
@@ -210,7 +210,7 @@ export default async function BrandCatalogPage({ params }: BrandPageProps) {
         </section>
       )}
 
-      <SiteQuickLinks includeInfoPages />
+      <SiteQuickLinks compact gameSlug="pubg-mobile" />
     </div>
   );
 }

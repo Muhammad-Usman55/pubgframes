@@ -578,6 +578,7 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
           {GAMES.filter((g) => g.slug !== 'pubg-mobile').map((game) => (
             <Link
               key={game.slug}
+              prefetch={false}
               href={gameDeviceUrl(game.slug, device)}
               className="px-3.5 py-2 rounded-md bg-[#f6f7f9] hover:bg-[#eef0f3] border border-[#e2e5ea] text-[14px] font-medium text-[#0b0c0e] transition-colors"
             >
@@ -587,7 +588,7 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
         </div>
       </section>
 
-      <SiteQuickLinks includePopularBrands includeInfoPages />
+      <SiteQuickLinks compact gameSlug="pubg-mobile" />
     </div>
   );
 }

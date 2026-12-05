@@ -23,6 +23,7 @@ export function GameLinks({
           <Link
             key={game.slug}
             href={href}
+            prefetch={false}
             aria-current={current === game.slug ? 'page' : undefined}
             className={`rounded-md border px-3 py-2 sm:py-1.5 whitespace-nowrap shrink-0 text-xs sm:text-sm font-semibold transition-colors ${
               current === game.slug

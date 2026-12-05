@@ -54,7 +54,7 @@ export default async function BrandPage({ params }: Props) {
   const otherBrands =
     brandDirectory.length <= 1
       ? []
-      : Array.from({ length: Math.min(12, brandDirectory.length - 1) }, (_, offset) => {
+      : Array.from({ length: Math.min(8, brandDirectory.length - 1) }, (_, offset) => {
           const idx = ((currentIdx >= 0 ? currentIdx : 0) + offset + 1) % brandDirectory.length;
           return brandDirectory[idx];
         }).filter((entry) => entry.brandSlug !== brand.brandSlug);
@@ -196,7 +196,7 @@ export default async function BrandPage({ params }: Props) {
         </section>
       )}
 
-      <SiteQuickLinks includePopularBrands includeInfoPages />
+      <SiteQuickLinks compact gameSlug={game.slug} />
     </div>
   );
 }

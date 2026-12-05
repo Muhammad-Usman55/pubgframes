@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { GAMES } from '@/lib/games';
+import { GAMES, getGame, type GameSlug } from '@/lib/games';
 
 interface QuickLinkItem {
   label: string;
@@ -46,6 +46,8 @@ interface SiteQuickLinksProps {
   excludePath?: string;
   includeInfoPages?: boolean;
   includePopularBrands?: boolean;
+  compact?: boolean;
+  gameSlug?: GameSlug;
 }
 
 /** Shared internal-link hub connecting tools, brand directories, guides, and reference pages. */
@@ -54,12 +56,36 @@ export function SiteQuickLinks({
   description = 'Navigate directly to our FPS calculator, side-by-side comparison tool, full phone catalog, and optimization guides.',
   excludePath,
   includeInfoPages = false,
-  includePopularBrands = false
+  includePopularBrands = false,
+  compact = false,
+  gameSlug
 }: SiteQuickLinksProps) {
-  const mainLinks = CORE_LINKS.filter((item) => item.href !== excludePath);
-  const policyLinks = includeInfoPages
-    ? INFO_POLICY_LINKS.filter((item) => item.href !== excludePath)
-    : [];
+  const activeGame = gameSlug ? getGame(gameSlug) : undefined;
+  const compactLinks: QuickLinkItem[] = activeGame
+    ? [
+        {
+          label: `${activeGame.shortName} FPS Checker`,
+          href: activeGame.slug === 'pubg-mobile' ? '/fps-checker' : `/${activeGame.slug}/fps-checker`
+        },
+        {
+          label: `All ${activeGame.shortName} Devices`,
+          href: activeGame.slug === 'pubg-mobile' ? '/devices' : `/${activeGame.slug}/devices`
+        },
+        { label: `Compare in ${activeGame.shortName}`, href: `/compare?game=${activeGame.slug}` },
+        { label: 'Optimization Guides', href: '/guides' }
+      ]
+    : [
+        { label: 'FPS Checker', href: '/fps-checker' },
+        { label: 'All Devices', href: '/devices' },
+        { label: 'Compare Phones', href: '/compare' },
+        { label: 'Optimization Guides', href: '/guides' }
+      ];
+
+  const mainLinks = (compact ? compactLinks : CORE_LINKS).filter((item) => item.href !== excludePath);
+  const policyLinks =
+    !compact && includeInfoPages
+      ? INFO_POLICY_LINKS.filter((item) => item.href !== excludePath)
+      : [];
 
   return (
     <section
@@ -92,7 +118,7 @@ export function SiteQuickLinks({
         ))}
       </div>
 
-      {includePopularBrands && (
+      {!compact && includePopularBrands && (
         <div className="pt-4 border-t border-[#e2e5ea] space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-[14px] font-semibold text-[#0b0c0e]">Popular Brand Directories</h3>
