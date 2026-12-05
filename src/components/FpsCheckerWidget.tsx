@@ -218,7 +218,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
 
   return (
     <section id="fps-calculator" aria-label={`${game.name} FPS calculator`} className={embedded ? 'scroll-mt-12' : 'max-w-[1440px] mx-auto px-4 sm:px-8 py-4 sm:py-6 scroll-mt-12'}>
-      <div className="rounded-lg bg-[#ffffff] p-4 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
+      <div className="rounded-lg bg-[#ffffff] p-4 sm:p-8 lg:p-10 space-y-6 sm:space-y-8 w-full min-w-0">
         {/* Top Row: Heading & Quick Picks */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-1 sm:pb-2">
           <div className="space-y-1.5">
@@ -249,12 +249,12 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
           </div>
         </div>
 
-        <fieldset className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <fieldset className="space-y-3 min-w-0 w-full">
+          <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
             <legend className="text-sm font-semibold text-[#0b0c0e]">
               Select game ({GAMES.length} games)
             </legend>
-            <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 pb-1 sm:pb-0 no-scrollbar w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto min-w-0">
               {(showAllGames || !initialVisibleGames
                 ? GAMES
                 : (() => {
@@ -301,7 +301,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                 ref={gameSearchInputRef}
                 id="fps-game-search"
                 type="text"
-                placeholder={`Select or search game (currently: ${game.name})...`}
+                placeholder={`Search or select game (${game.shortName})...`}
                 value={gameQuery}
                 onFocus={() => setIsGameDropdownOpen(true)}
                 onClick={() => setIsGameDropdownOpen(true)}
@@ -310,7 +310,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                   setIsGameDropdownOpen(true);
                 }}
                 aria-label="Search or select game"
-                className="w-full pl-10 pr-24 py-3 text-base rounded-md bg-[#eef0f3] text-[#0b0c0e] placeholder-[#3d4350] focus:outline-none focus:ring-2 focus:ring-[#1f2de6]"
+                className="w-full pl-10 pr-28 py-3 text-sm sm:text-base rounded-md bg-[#eef0f3] text-[#0b0c0e] placeholder-[#3d4350] focus:outline-none focus:ring-2 focus:ring-[#1f2de6]"
                 autoComplete="off"
               />
               <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -350,9 +350,9 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
               }}
               className="mt-2 w-full flex items-center justify-between gap-3 p-3.5 rounded-md bg-[#eef0f3] hover:bg-[#e2e5ea] transition-colors cursor-pointer"
             >
-              <div className="flex items-center gap-3 overflow-hidden">
+              <div className="flex items-center gap-3 min-w-0 flex-1 overflow-hidden">
                 <Gamepad2 className="w-5 h-5 shrink-0 text-[#1f2de6]" />
-                <div className="truncate">
+                <div className="min-w-0 flex-1">
                   <div className="text-base font-semibold text-[#0b0c0e] truncate">{game.name}</div>
                   <div className="text-sm text-[#3d4350] truncate">
                     {game.presets.join(', ')} &middot; {game.modes.join(', ')}
@@ -424,7 +424,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
         {/* Main Interactive Calculator Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Left / Middle Controls */}
-          <div data-ui="fps-controls" className="lg:col-span-7 space-y-5">
+          <div data-ui="fps-controls" className="lg:col-span-7 space-y-5 min-w-0">
             {/* Search Box ABOVE Device Name */}
             <div className="space-y-3" ref={dropdownRef}>
               <div className="relative">
@@ -574,11 +574,11 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                   !selectedDevice ? 'cursor-pointer hover:bg-[#e2e5ea] transition-colors duration-150' : ''
                 }`}
               >
-                <div className="flex items-center gap-3 overflow-hidden">
+                <div className="flex items-center gap-3 min-w-0 flex-1 overflow-hidden">
                   <Smartphone
                     className={`w-5 h-5 shrink-0 ${selectedDevice ? 'text-[#1f2de6]' : 'text-[#3d4350]'}`}
                   />
-                  <div className="truncate">
+                  <div className="min-w-0 flex-1">
                     {selectedDevice && selectedFullName ? (
                       <>
                         <div className="text-base font-semibold text-[#0b0c0e] truncate">
@@ -679,7 +679,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
           </div>
 
           {/* Right Panel: Instant Live Readout */}
-          <div data-ui="fps-readout" aria-live="polite" className="lg:col-span-5 rounded-lg bg-[#eef0f3] p-5 sm:p-6 space-y-5">
+          <div data-ui="fps-readout" aria-live="polite" className="lg:col-span-5 min-w-0 rounded-lg bg-[#eef0f3] p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-[#3d4350]">
                 {game.presets[0]} preset &middot; {isPubg ? 'Verified FPS' : `${game.shortName} Hardware-Based`} &middot; Thermal preview
