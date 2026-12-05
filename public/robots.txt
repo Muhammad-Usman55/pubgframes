@@ -2,4 +2,18 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://pubgframes.vercel.app/sitemap-index.xml
+Sitemap: https://pubgframes.vercel.app/sitemap-core.xml
+Sitemap: https://pubgframes.vercel.app/devices/sitemap.xml
+Sitemap: https://pubgframes.vercel.app/guides/sitemap.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/call-of-duty-mobile.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/free-fire.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/blood-strike.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/arena-breakout.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/standoff-2.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/critical-ops.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/fortnite-mobile.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/genshin-impact.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/honkai-star-rail.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/mobile-legends-bang-bang.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/league-of-legends-wild-rift.xml
+Sitemap: https://pubgframes.vercel.app/games/sitemaps/pokemon-unite.xml

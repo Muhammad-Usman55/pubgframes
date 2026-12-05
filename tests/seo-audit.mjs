@@ -128,10 +128,20 @@ async function runSeoAudit() {
   check(/Allow:\s*\//i.test(robots.text), 'robots.txt explicitly sets Allow: /');
   check(/Disallow:\s*\/api\//i.test(robots.text), 'robots.txt blocks /api/ endpoints');
   check(!/Disallow:\s*\/_next\//i.test(robots.text), 'robots.txt does not block /_next/ assets');
-  check(
-    robots.text.includes('Sitemap: https://pubgframes.vercel.app/sitemap-index.xml'),
-    'robots.txt advertises canonical sitemap-index.xml'
-  );
+  const expectedRobotsSitemaps = [
+    'https://pubgframes.vercel.app/sitemap-core.xml',
+    'https://pubgframes.vercel.app/devices/sitemap.xml',
+    'https://pubgframes.vercel.app/guides/sitemap.xml',
+    ...GAMES.filter((g) => g.slug !== 'pubg-mobile').map(
+      (g) => `https://pubgframes.vercel.app/games/sitemaps/${g.slug}.xml`
+    )
+  ];
+  for (const sitemapUrl of expectedRobotsSitemaps) {
+    check(
+      robots.text.includes(`Sitemap: ${sitemapUrl}`),
+      `robots.txt advertises ${new URL(sitemapUrl).pathname}`
+    );
+  }
   check(
     !robots.text.includes('/games/sitemap.xml'),
     'robots.txt no longer advertises legacy monolithic /games/sitemap.xml'

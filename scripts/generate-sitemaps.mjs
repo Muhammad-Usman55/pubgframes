@@ -98,13 +98,20 @@ writePublicFile(
   ])
 );
 
-// Advertise only the canonical sitemap index in robots.txt (avoid duplicate sitemap parsing).
+const childSitemapUrls = [
+  `${baseUrl}/sitemap-core.xml`,
+  `${baseUrl}/devices/sitemap.xml`,
+  `${baseUrl}/guides/sitemap.xml`,
+  ...gameSitemapIndexEntries.map(({ url }) => url)
+];
+
+// Advertise the 15 non-overlapping category/game sitemaps directly in robots.txt.
 const robotsTxt = [
   'User-agent: *',
   'Allow: /',
   'Disallow: /api/',
   '',
-  `Sitemap: ${baseUrl}/sitemap-index.xml`,
+  ...childSitemapUrls.map((url) => `Sitemap: ${url}`),
   ''
 ].join('\n');
 
