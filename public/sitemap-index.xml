@@ -2,18 +2,62 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://pubgframes.vercel.app/sitemap-core.xml</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://pubgframes.vercel.app/devices/sitemap.xml</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://pubgframes.vercel.app/guides/sitemap.xml</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://pubgframes.vercel.app/games/sitemap.xml</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/call-of-duty-mobile.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/free-fire.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/blood-strike.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/arena-breakout.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/standoff-2.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/critical-ops.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/fortnite-mobile.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/genshin-impact.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/honkai-star-rail.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/mobile-legends-bang-bang.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/league-of-legends-wild-rift.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pubgframes.vercel.app/games/sitemaps/pokemon-unite.xml</loc>
+    <lastmod>2026-12-05</lastmod>
   </sitemap>
 </sitemapindex>

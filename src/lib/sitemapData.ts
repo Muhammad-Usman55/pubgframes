@@ -1,9 +1,9 @@
 import { MetadataRoute } from 'next';
 import { DEVICES_DATA } from '@/data/devices';
 import { GUIDES_DATA } from '@/data/guides';
-import { GAMES, gameDeviceUrl } from '@/lib/games';
+import { GAMES, gameDeviceUrl, type GameSlug } from '@/lib/games';
 
-export const CATALOG_LAST_MODIFIED_DATE = '2026-12-04';
+export const CATALOG_LAST_MODIFIED_DATE = '2026-12-05';
 const CATALOG_LAST_MODIFIED = new Date(`${CATALOG_LAST_MODIFIED_DATE}T00:00:00.000Z`);
 
 function escapeXml(value: string): string {
@@ -32,6 +32,18 @@ export function getCoreSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {
       lastModified: CATALOG_LAST_MODIFIED,
       changeFrequency: 'daily',
       priority: 1.0
+    },
+    {
+      url: `${cleanBase}/games`,
+      lastModified: CATALOG_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.9
+    },
+    {
+      url: `${cleanBase}/pubg-mobile`,
+      lastModified: CATALOG_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.9
     },
     {
       url: `${cleanBase}/fps-checker`,
@@ -164,36 +176,59 @@ export function getAllSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {
   return Array.from(uniqueByUrl.values());
 }
 
-export function getGamesSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {
+export function getGameSitemapEntries(baseUrl: string, gameSlug: Exclude<GameSlug, 'pubg-mobile'>): MetadataRoute.Sitemap {
   const base = baseUrl.replace(/\/+$/, '');
   const brands = Array.from(new Set(DEVICES_DATA.map((device) => device.brandSlug))).sort();
   const estimateEligibleDevices = DEVICES_DATA.filter(
     (device) => typeof device.antutuScore === 'number' && Number.isFinite(device.antutuScore) && device.antutuScore > 0
   );
 
-  // Exclude redundant `/pubg-mobile/devices*` & `/pubg-mobile/fps-checker` URLs whose canonicals resolve to `/devices*` & `/fps-checker`,
-  // and exclude non-PUBG devices without AnTuTu metadata (`noindex` Soft-404 guard).
-  const paths = [
-    '/games',
-    ...GAMES.flatMap((game) => {
-      if (game.slug === 'pubg-mobile') {
-        return [`/${game.slug}`];
-      }
-      return [
-        `/${game.slug}`,
-        `/${game.slug}/fps-checker`,
-        `/${game.slug}/devices`,
-        ...brands.map((brand) => `/${game.slug}/devices/${brand}`),
-        ...estimateEligibleDevices.map((device) => gameDeviceUrl(game.slug, device))
-      ];
-    })
+  const entries: MetadataRoute.Sitemap = [
+    {
+      url: `${base}/${gameSlug}`,
+      lastModified: CATALOG_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.9
+    },
+    {
+      url: `${base}/${gameSlug}/fps-checker`,
+      lastModified: CATALOG_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.8
+    },
+    {
+      url: `${base}/${gameSlug}/devices`,
+      lastModified: CATALOG_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.8
+    },
+    ...brands.map((brand) => ({
+      url: `${base}/${gameSlug}/devices/${brand}`,
+      lastModified: CATALOG_LAST_MODIFIED,
+      changeFrequency: 'weekly' as const,
+      priority: 0.7
+    }))
   ];
-  return paths.map((path) => ({
-    url: `${base}${path}`,
-    lastModified: CATALOG_LAST_MODIFIED,
-    changeFrequency: 'weekly',
-    priority: 0.8
-  }));
+
+  for (const device of estimateEligibleDevices) {
+    const parsed = new Date(device.benchmarkDate);
+    entries.push({
+      url: `${base}${gameDeviceUrl(gameSlug, device)}`,
+      lastModified: Number.isNaN(parsed.getTime()) ? CATALOG_LAST_MODIFIED : parsed,
+      changeFrequency: 'weekly',
+      priority: 0.8
+    });
+  }
+
+  return entries;
+}
+
+export function getGamesSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {
+  const nonPubgGames = GAMES.filter(
+    (game): game is (typeof GAMES)[number] & { slug: Exclude<GameSlug, 'pubg-mobile'> } =>
+      game.slug !== 'pubg-mobile'
+  );
+  return nonPubgGames.flatMap((game) => getGameSitemapEntries(baseUrl, game.slug));
 }
 
 export function buildUrlsetXml(entries: MetadataRoute.Sitemap): string {

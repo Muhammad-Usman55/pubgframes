@@ -3,4 +3,3 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://pubgframes.vercel.app/sitemap-index.xml
-Sitemap: https://pubgframes.vercel.app/sitemap.xml

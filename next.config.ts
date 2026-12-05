@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }
         ]
       },
-      ...['/sitemap.xml', '/sitemap-index.xml', '/sitemap-core.xml', '/devices/sitemap.xml', '/guides/sitemap.xml', '/games/sitemap.xml'].map(
+      ...['/sitemap.xml', '/sitemap-index.xml', '/sitemap-core.xml', '/devices/sitemap.xml', '/guides/sitemap.xml', '/games/sitemaps/:slug'].map(
         (source) => ({ source, headers: xmlHeaders })
       ),
       {
@@ -46,12 +46,6 @@ const nextConfig: NextConfig = {
         headers: [
           { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
           { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }
-        ]
-      },
-      {
-        source: '/gameplay/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }
         ]
       }
     ];
@@ -94,7 +88,13 @@ const nextConfig: NextConfig = {
       ['goldiran', 'gplus']
     ];
 
-    return brandAliases.flatMap(([alias, target]) => [
+    return [
+      {
+        source: '/games/sitemap.xml',
+        destination: '/sitemap-index.xml',
+        permanent: true
+      },
+      ...brandAliases.flatMap(([alias, target]) => [
       {
         source: `/devices/${alias}`,
         destination: `/devices/${target}`,
@@ -115,7 +115,8 @@ const nextConfig: NextConfig = {
         destination: `/:game/devices/${target}/:model`,
         permanent: true
       }
-    ]);
+    ])
+    ];
   }
 };
 

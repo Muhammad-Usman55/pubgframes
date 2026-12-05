@@ -28,8 +28,14 @@ const { DEVICES_DATA } = require('../src/data/devices.ts');
 const { GAMES } = require('../src/lib/games.ts');
 
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:3100';
-const xml = fs.readFileSync('public/games/sitemap.xml', 'utf8');
-const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+const gameShardDir = path.join('public', 'games', 'sitemaps');
+const shardFiles = fs.existsSync(gameShardDir)
+  ? fs.readdirSync(gameShardDir).filter((file) => file.endsWith('.xml'))
+  : [];
+const paths = shardFiles.flatMap((file) => {
+  const xml = fs.readFileSync(path.join(gameShardDir, file), 'utf8');
+  return [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+});
 let checks = 0;
 
 async function checkPage(routePath, expected, expectedCanonicalPath = routePath) {
@@ -139,8 +145,26 @@ for (const badPath of [
   checks++;
 }
 
-const sitemap = await fetch(`${base}/games/sitemap.xml`);
-assert(sitemap.headers.get('content-type').includes('xml'));
-assert.equal((await sitemap.text()).match(/<loc>/g).length, paths.length);
+// Verify sharded per-game sitemaps via HTTP, sitemap-index references, robots.txt cleanliness, and legacy redirect
+const indexRes = await fetch(`${base}/sitemap-index.xml`);
+assert.equal(indexRes.status, 200);
+const indexText = await indexRes.text();
+assert(indexText.includes('/sitemap-core.xml') && indexText.includes('/devices/sitemap.xml') && indexText.includes('/guides/sitemap.xml'));
+for (const game of GAMES.filter((g) => g.slug !== 'pubg-mobile')) {
+  const shardPath = `/games/sitemaps/${game.slug}.xml`;
+  assert(indexText.includes(shardPath), `sitemap-index.xml missing ${shardPath}`);
+  const shardRes = await fetch(`${base}${shardPath}`);
+  assert.equal(shardRes.status, 200, `${shardPath} HTTP 200`);
+  assert((shardRes.headers.get('content-type') || '').includes('xml'), `${shardPath} XML Content-Type`);
+  const shardXml = await shardRes.text();
+  const count = (shardXml.match(/<loc>/g) || []).length;
+  assert(count > 100 && count <= 50000, `${shardPath} count out of range: ${count}`);
+  const lastmodSet = new Set([...shardXml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]));
+  assert(lastmodSet.size > 3, `${shardPath} must use real varied per-device lastmod dates`);
+  checks++;
+}
+const legacySitemapRes = await fetch(`${base}/games/sitemap.xml`, { redirect: 'manual' });
+assert.equal(legacySitemapRes.status, 308, '/games/sitemap.xml should 308 redirect to /sitemap-index.xml');
+assert.equal(legacySitemapRes.headers.get('location'), '/sitemap-index.xml');
 checks++;
-console.log(`PASS: ${checks} production route checks across all ${GAMES.length} games, including on-demand device pages, legacy PUBG routes, canonical URLs, invalid routes, and sitemap delivery.`);
+console.log(`PASS: ${checks} production route checks across all ${GAMES.length} games, including on-demand device pages, legacy PUBG routes, canonical URLs, invalid routes, and sharded sitemap delivery.`);
