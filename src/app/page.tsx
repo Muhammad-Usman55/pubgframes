@@ -10,7 +10,7 @@ import { AdBanner } from '@/components/AdBanner';
 import { GameDirectory } from '@/components/GameDirectory';
 
 export const metadata: Metadata = {
-  title: 'PUBG, COD Mobile, Free Fire, Mobile Legends & Mobile Game FPS Checker',
+  title: 'PUBG, CODM, MLBB & 13 Mobile Game FPS Checkers',
   description:
     'Explore Verified PUBG Mobile FPS profiles plus Hardware-Based FPS for Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite Mobile, Genshin Impact, Honkai Star Rail, Mobile Legends: Bang Bang, League of Legends: Wild Rift & Pokémon UNITE.',
   openGraph: {

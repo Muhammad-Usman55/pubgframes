@@ -2,8 +2,9 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
+import { getSiteUrl } from '@/lib/siteConfig';
 
-const title = 'Cookie Policy — PUBGFrames';
+const title = 'Cookie Policy';
 const description =
   'Learn how PUBGFrames, Google Analytics 4, and Google AdSense partners use cookies and how to manage or opt out of cookie storage.';
 
@@ -25,8 +26,32 @@ export const metadata: Metadata = {
 };
 
 export default function CookiePolicyPage() {
+  const siteUrl = getSiteUrl();
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Cookie Policy', item: `${siteUrl}/cookie-policy` }
+        ]
+      },
+      {
+        '@type': 'WebPage',
+        name: title,
+        url: `${siteUrl}/cookie-policy`,
+        description
+      }
+    ]
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <div className="space-y-2">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-[#525866]">
           <Link href="/" className="hover:text-[#0b0c0e]">Home</Link>

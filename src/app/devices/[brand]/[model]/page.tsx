@@ -29,24 +29,29 @@ export async function generateMetadata({ params }: DeviceDetailProps): Promise<M
   if (!resolved) notFound();
   const device = resolved.device;
 
-  const siteUrl = getSiteUrl();
+  const canonicalPath = `/devices/${device.brandSlug}/${device.slug}`;
   const displayName = formatDeviceName(device.brand, device.model);
   const fpsHeadline = device.maxSupportedFps === 0 ? 'Compatibility' : `${device.maxSupportedFps} FPS`;
 
+  // Budget <= 47 chars before ` | PUBGFrames` (13 chars) -> stays <= 60 chars in SERPs
+  const candidateLong = `${displayName} PUBG ${fpsHeadline} Review`;
+  const title = candidateLong.length <= 47 ? candidateLong : `${displayName} PUBG ${fpsHeadline}`;
+  const description = `PUBG Mobile FPS on ${displayName} (${device.chipset}, ${device.displayRefreshRate}Hz): ${device.maxSupportedFps === 0 ? 'hardware compatibility notes' : `${device.maxSupportedFps} FPS limits`}, thermal curves, battery draw & best settings.`;
+
   return {
-    title: `${displayName} PUBG Mobile ${fpsHeadline} & Performance Review`,
-    description: `Does ${displayName} support 90 FPS or 120 FPS in PUBG Mobile? Read full ${device.chipset} benchmark tests, thermal throttling analysis, recommended settings, and FAQ.`,
+    title,
+    description,
     alternates: {
-      canonical: `${siteUrl}/devices/${device.brandSlug}/${device.slug}`
+      canonical: canonicalPath
     },
     openGraph: {
-      title: `${displayName} PUBG Mobile FPS Review`,
-      description: `Verified ${device.maxSupportedFps} FPS benchmark, thermal throttling data, and competitive graphics modes for ${displayName}.`,
-      url: `${siteUrl}/devices/${device.brandSlug}/${device.slug}`
+      title,
+      description,
+      url: canonicalPath
     },
     twitter: {
-      title: `${displayName} PUBG Mobile ${fpsHeadline} & Performance Review`,
-      description: `Verified ${device.maxSupportedFps} FPS benchmark, thermal throttling data, and competitive graphics modes for ${displayName}.`
+      title,
+      description
     }
   };
 }
@@ -78,23 +83,23 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
         ]
       },
       {
-        '@type': 'Product',
-        name: insights.displayName,
-        description: `${insights.displayName} PUBG Mobile gaming performance benchmark. Supports up to ${device.maxSupportedFps} FPS with ${device.chipset}.`,
-        category: insights.productCategory,
-        brand: { '@type': 'Brand', name: device.brand },
-        review: {
-          '@type': 'Review',
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue: device.overallGamingRating.toString(),
-            bestRating: '10',
-            worstRating: '1'
-          },
-          author: { '@type': 'Organization', name: 'PUBGFrames' },
-          datePublished: device.benchmarkDate,
-          reviewBody: device.verdict
-        }
+        '@type': 'TechArticle',
+        headline: `${insights.displayName} PUBG Mobile ${device.maxSupportedFps === 0 ? 'Compatibility' : `${device.maxSupportedFps} FPS`} & Thermal Analysis`,
+        description: `${insights.displayName} PUBG Mobile gaming performance profile. ${device.maxSupportedFps === 0 ? 'Hardware unsupported.' : `Supports up to ${device.maxSupportedFps} FPS with ${device.chipset}.`}`,
+        image: `${siteUrl}/opengraph-image`,
+        datePublished: device.benchmarkDate,
+        dateModified: device.benchmarkDate,
+        author: { '@type': 'Organization', name: 'PUBGFrames' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'PUBGFrames',
+          logo: { '@type': 'ImageObject', url: `${siteUrl}/icon.svg` }
+        },
+        about: {
+          '@type': 'Thing',
+          name: `${insights.displayName} (${insights.productCategory})`
+        },
+        mainEntityOfPage: `${siteUrl}/devices/${device.brandSlug}/${device.slug}`
       },
       {
         '@type': 'FAQPage',

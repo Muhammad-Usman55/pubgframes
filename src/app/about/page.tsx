@@ -6,7 +6,7 @@ import { GAMES } from '@/lib/games';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
-const title = 'About PUBGFrames — Smartphone Gaming Performance Reference';
+const title = 'About Us & Benchmarking Methodology';
 const description =
   'Learn how PUBGFrames tests and documents Verified PUBG Mobile FPS profiles, Hardware-Based FPS across 13 mobile games, thermal throttling, and editorial standards.';
 

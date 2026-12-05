@@ -40,11 +40,20 @@ function resolve(p: Params) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { game, device, name } = resolve(await params);
   const canonicalPath = gameDeviceUrl(game.slug, device);
-  const hasEstimate =
-    game.slug === 'pubg-mobile' ||
-    getGamePerformance(device, game.slug, game.presets[0], game.modes[0]).fps !== null;
-  const title = `${name} ${game.name} ${game.slug === 'pubg-mobile' ? 'Verified FPS Profile' : 'Hardware-Based FPS'}`;
-  const description = `${name} with ${device.chipset}: explore ${game.name} FPS by graphics preset, hardware specs, recommended settings, and FAQ${game.slug !== 'pubg-mobile' ? '. Hardware-Based FPS profiles; actual performance and game compatibility may vary' : ''}.`;
+  const primaryPerf = getGamePerformance(device, game.slug, game.presets[0], game.modes[0]);
+  const hasEstimate = game.slug === 'pubg-mobile' || primaryPerf.fps !== null;
+  const fpsLabel =
+    primaryPerf.fps && primaryPerf.fps > 0
+      ? `${primaryPerf.fps} FPS`
+      : primaryPerf.confidence === 'Unsupported'
+        ? 'Compatibility'
+        : 'Specs & FPS';
+
+  // Keep under ~47 chars before ` | PUBGFrames` template suffix so rendered SERP titles fit cleanly <= 60 chars
+  const fullNameTitle = `${name} ${game.name} ${fpsLabel}`;
+  const shortTitle = `${name} ${game.shortName} ${fpsLabel}`;
+  const title = fullNameTitle.length <= 47 ? fullNameTitle : shortTitle;
+  const description = `${name} (${device.chipset}, ${device.displayRefreshRate}Hz): ${game.name} ${game.slug === 'pubg-mobile' ? 'Verified FPS profile' : 'Hardware-Based FPS estimate'}, thermal throttling, battery endurance, and settings.`;
   return {
     title,
     description,
@@ -87,23 +96,23 @@ export default async function DevicePage({ params }: Props) {
         }))
       },
       {
-        '@type': 'Product',
-        name: `${name} (${game.name})`,
-        description: `${name} ${game.name} hardware specifications and FPS expectations powered by ${device.chipset}.`,
-        category: 'Smartphone',
-        brand: { '@type': 'Brand', name: device.brand },
-        review: {
-          '@type': 'Review',
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue: device.overallGamingRating.toString(),
-            bestRating: '10',
-            worstRating: '1'
-          },
-          author: { '@type': 'Organization', name: 'PUBGFrames' },
-          datePublished: device.benchmarkDate,
-          reviewBody: insights.summaryVerdict
-        }
+        '@type': 'TechArticle',
+        headline: `${name} ${game.name} FPS, Thermal Endurance & Recommended Settings`,
+        description: `${name} ${game.name} hardware specifications, battery endurance, and FPS analysis powered by ${device.chipset}.`,
+        image: `${siteUrl}/opengraph-image`,
+        datePublished: device.benchmarkDate,
+        dateModified: device.benchmarkDate,
+        author: { '@type': 'Organization', name: 'PUBGFrames' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'PUBGFrames',
+          logo: { '@type': 'ImageObject', url: `${siteUrl}/icon.svg` }
+        },
+        about: {
+          '@type': 'Thing',
+          name: `${name} — ${game.name}`
+        },
+        mainEntityOfPage: `${siteUrl}${gameDeviceUrl(game.slug, device)}`
       },
       {
         '@type': 'FAQPage',

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: GuideArticleProps): Promise<M
   if (!guide) return { title: 'Guide Not Found' };
 
   return {
-    title: `${guide.title} — PUBGFrames`,
+    title: guide.title,
     description: guide.excerpt,
     alternates: {
       canonical: `/guides/${guide.slug}`
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: GuideArticleProps): Promise<M
       publishedTime: guide.publishedDate
     },
     twitter: {
-      title: `${guide.title} — PUBGFrames`,
+      title: guide.title,
       description: guide.excerpt
     }
   };
@@ -74,7 +74,9 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
         '@type': 'Article',
         headline: guide.title,
         description: guide.excerpt,
+        image: `${siteUrl}/opengraph-image`,
         datePublished: guide.publishedDate,
+        dateModified: guide.publishedDate,
         author: {
           '@type': 'Person',
           name: guide.author.name,

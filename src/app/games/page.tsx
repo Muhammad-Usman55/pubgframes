@@ -8,7 +8,7 @@ import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { ChevronRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'PUBG, COD Mobile, Mobile Legends, Wild Rift & 13 Mobile Game FPS Checkers',
+  title: '13 Mobile Game FPS Checkers & Device Matrix',
   description: `Compare Verified PUBG FPS profiles and Hardware-Based FPS across ${GAMES.length} games including PUBG Mobile, Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite Mobile, Genshin Impact, Honkai Star Rail, Mobile Legends: Bang Bang, League of Legends: Wild Rift, and Pokémon UNITE across ${DEVICES_DATA.length.toLocaleString()} devices.`,
   alternates: { canonical: '/games' },
   openGraph: {
