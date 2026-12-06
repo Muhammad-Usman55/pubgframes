@@ -10,14 +10,6 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp']
   },
-  turbopack: {
-    rules: {
-      '*.css': {
-        loaders: ['@tailwindcss/turbopack'],
-        as: '*.css'
-      }
-    }
-  },
   async headers() {
     const xmlHeaders = [
       { key: 'Content-Type', value: 'application/xml; charset=utf-8' },
