@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { DEVICES_DATA } from '@/data/devices';
 import { GAMES } from '@/lib/games';
+import { BrandLogo } from './BrandLogo';
 
 const FEATURED_DEVICES = [
   { label: 'Galaxy S27 Ultra', href: '/devices/samsung/galaxy-s27-ultra' },
@@ -20,15 +21,8 @@ export const Footer = () => {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-4 gap-y-7 sm:gap-8 min-w-0">
           {/* Brand Summary */}
           <div className="col-span-2 lg:col-span-3 space-y-4 min-w-0">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="32" height="32" rx="6" fill="#ffffff" />
-                <path d="M10 14v-4h4M22 10h4v4M10 22v4h4M22 26h4v-4" stroke="#111317" strokeWidth="2.2" strokeLinecap="round" />
-                <circle cx="18" cy="18" r="3" fill="#1f2de6" />
-              </svg>
-              <span className="text-xl font-semibold tracking-[-0.02em] text-white">
-                PUBGFrames
-              </span>
+            <Link href="/" className="inline-flex items-center">
+              <BrandLogo variant="dark" size="md" />
             </Link>
             <p className="text-sm text-[#c5cbd4] leading-relaxed max-w-[38ch]">
               Independent mobile gaming performance database covering Verified PUBG Mobile FPS profiles and Hardware-Based FPS across {GAMES.length} games and {DEVICES_DATA.length.toLocaleString()} devices.

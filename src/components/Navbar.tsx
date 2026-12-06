@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, Volume2, VolumeX } from 'lucide-react';
 import { soundEffects } from '@/utils/soundEffects';
 import { getGame } from '@/lib/games';
+import { BrandLogo } from './BrandLogo';
 
 export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -67,16 +68,9 @@ export const Navbar = () => {
         <Link
           href="/"
           onClick={() => soundEffects.playClick()}
-          className="flex items-center gap-2.5 shrink-0"
+          className="flex items-center shrink-0"
         >
-          <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="32" height="32" rx="6" fill="#0b0c0e" />
-            <path d="M10 14v-4h4M22 10h4v4M10 22v4h4M22 26h4v-4" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
-            <circle cx="18" cy="18" r="3" fill="#1f2de6" />
-          </svg>
-          <span className="text-xl font-semibold tracking-[-0.02em] text-[#0b0c0e]">
-            PUBGFrames
-          </span>
+          <BrandLogo variant="light" size="md" />
         </Link>
 
         {/* Desktop Navigation */}
