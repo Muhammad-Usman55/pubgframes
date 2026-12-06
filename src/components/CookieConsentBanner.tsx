@@ -59,7 +59,7 @@ export function CookieConsentBanner() {
       <div className="space-y-1">
         <p className="text-sm font-semibold text-[#0b0c0e]">Cookies &amp; Advertising Notice</p>
         <p className="text-xs sm:text-[13px] text-[#3d4350] leading-relaxed">
-          PUBGFrames uses essential storage plus Google Analytics and Google AdSense cookies to measure performance and keep all FPS tools free. Review our{' '}
+          Aimrox uses essential storage plus Google Analytics and Google AdSense cookies to measure performance and keep all FPS tools free. Review our{' '}
           <Link href="/privacy-policy" className="text-[#1f2de6] hover:underline font-medium">
             Privacy Policy
           </Link>{' '}

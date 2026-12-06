@@ -10,7 +10,7 @@ import { AdBanner } from '@/components/AdBanner';
 import { GameDirectory } from '@/components/GameDirectory';
 
 export const metadata: Metadata = {
-  title: 'PUBG, CODM, MLBB & 13 Mobile Game FPS Checkers',
+  title: 'Aimrox — PUBG, CODM & 13 Mobile Game FPS Checkers',
   description:
     'Check Verified PUBG Mobile FPS profiles plus Hardware-Based FPS for COD Mobile, Free Fire, MLBB, Wild Rift & 13 mobile games across 2,435+ phones.',
   openGraph: {

@@ -51,10 +51,11 @@ export const MobileBottomNav = () => {
     setSoundEnabled(nextState);
   };
 
+  const isAlternateGame = Boolean(currentGame && currentGame.slug !== 'pubg-mobile');
   const navItems = [
     { label: 'Choose Game', href: '/games', icon: Menu },
-    { label: 'FPS Checker', href: currentGame ? `/${currentGame.slug}/fps-checker` : '/fps-checker', icon: Zap },
-    { label: 'All Devices', href: currentGame ? `/${currentGame.slug}/devices` : '/devices', icon: Smartphone },
+    { label: 'FPS Checker', href: isAlternateGame && currentGame ? `/${currentGame.slug}/fps-checker` : '/fps-checker', icon: Zap },
+    { label: 'All Devices', href: isAlternateGame && currentGame ? `/${currentGame.slug}/devices` : '/devices', icon: Smartphone },
     { label: 'Compare Phones', href: '/compare', icon: Scale },
     { label: 'Guides', href: '/guides', icon: BookOpen }
   ];

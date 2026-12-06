@@ -1,4 +1,4 @@
-# PUBGFrames (PUBG Mobile FPS & Hardware Gaming Database)
+# Aimrox (Multi-Game Mobile FPS & Hardware Gaming Database)
 
 ## Multi-game pages
 
@@ -27,7 +27,7 @@ For production route checks, start the built app on port 3100 and run `npm run t
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-**PUBGFrames** is the definitive, hardware-verified PUBG Mobile gaming telemetry and FPS benchmarking platform. Covering **over 1,630+ smartphones and tablets worldwide**, it gives competitive esports athletes, scrim players, and mobile gamers precise frame rate targets, thermal throttling curves, gyroscope latency audits, and optimal graphics configurations without risky GFX tools or third-party APKs.
+**Aimrox** is an independent, hardware-verified mobile gaming telemetry and FPS benchmarking platform. Covering **2,435+ smartphones and tablets across 13 mobile games**, it gives competitive esports athletes, scrim players, and mobile gamers precise frame rate targets, thermal throttling curves, gyroscope latency audits, and optimal graphics configurations without risky GFX tools or third-party APKs.
 
 ---
 
@@ -35,7 +35,7 @@ For production route checks, start the built app on port 3100 and run `npm run t
 
 - 🎮 **Instant PUBG Mobile FPS Calculator**: Select any smartphone or tablet and simulate real-time FPS performance across Smooth, Balanced, HD, HDR, and Ultra HD graphics tiers.
 - 🔍 **Relative & Fuzzy Typo Search**: Search by full name, partial model code, or with typos (e.g. `note 12`, `edmi note 12`, `s24 ultra`, `pokoe x6`). Powered by an ultra-fast Levenshtein and n-gram relevance ranking engine.
-- 📱 **Exhaustive 1,630+ Global Device Master Database**:
+- 📱 **Exhaustive 2,435+ Global Device Master Database**:
   - **Samsung**: 258 models (Galaxy S, Note, A, M, F, Z Fold/Flip, J, C, On, Grand)
   - **Xiaomi**: 127 models (Mi flagship series to Xiaomi 18)
   - **Redmi**: 226 models (Number, Note, K, Turbo, A, Y, S, Go, R)
@@ -88,7 +88,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to experie
 ### Production Build
 
 ```bash
-# Compile and prerender all 1,730+ static device pages
+# Compile sitemaps and production static/PPR bundles (2,435+ devices × 13 games)
 npm run build
 
 # Start production server daemon

@@ -1,5 +1,5 @@
 -- ==============================================================================
--- PUBGFRAMES — COMPLETE PRODUCTION SUPABASE SCHEMA (ZERO DUMMY DATA)
+-- AIMROX — COMPLETE PRODUCTION SUPABASE SCHEMA (ZERO DUMMY DATA)
 -- Run this script once in Supabase Dashboard -> SQL Editor -> New Query
 -- ==============================================================================
 
@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS public.devices (
     overall_gaming_rating NUMERIC(3, 1) DEFAULT 8.0,
     popularity_rank INTEGER DEFAULT 100,
     benchmark_date DATE DEFAULT CURRENT_DATE,
-    benchmark_source TEXT DEFAULT 'PUBGFrames Admin Verified Benchmark',
+    benchmark_source TEXT DEFAULT 'Aimrox Admin Verified Benchmark',
     graphics_modes JSONB DEFAULT '{}'::jsonb,
     pros JSONB DEFAULT '[]'::jsonb,
     cons JSONB DEFAULT '[]'::jsonb,
