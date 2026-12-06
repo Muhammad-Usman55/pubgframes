@@ -23,23 +23,19 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <svg width="52" height="52" viewBox="0 0 40 40" fill="none">
-            <rect x="2" y="2" width="36" height="36" rx="10" fill="#1f2de6" />
-            <rect x="2.75" y="2.75" width="34.5" height="34.5" rx="9.25" stroke="#ffffff" strokeOpacity="0.22" strokeWidth="1.5" />
-            <path
-              d="M9 14.5V10.5A1.5 1.5 0 0 1 10.5 9h4M25.5 9h4A1.5 1.5 0 0 1 31 10.5v4M9 25.5v4A1.5 1.5 0 0 0 10.5 31h4M25.5 31h4A1.5 1.5 0 0 0 31 29.5v-4"
-              stroke="#ffffff"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <rect x="12.5" y="21.5" width="3.6" height="5.5" rx="1.5" fill="#ffffff" fillOpacity="0.68" />
-            <rect x="18.2" y="17.5" width="3.6" height="9.5" rx="1.5" fill="#ffffff" fillOpacity="0.92" />
-            <rect x="23.9" y="13" width="3.6" height="14" rx="1.5" fill="#34d399" />
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#0d1017" />
+            <rect x="3" y="3" width="58" height="58" rx="15" stroke="#2e3852" strokeWidth="2" />
+            <path d="M 18.56 47.44 A 19 19 0 1 1 45.44 47.44" stroke="#232b3e" strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M 18.56 47.44 A 19 19 0 0 1 39.2 16.4" stroke="#2563eb" strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M 46.2 21.3 A 19 19 0 0 1 45.44 47.44" stroke="#34d399" strokeWidth="5.5" strokeLinecap="round" />
+            <line x1="32" y1="34" x2="43.5" y2="24.6" stroke="#ffffff" strokeWidth="3.8" strokeLinecap="round" />
+            <circle cx="32" cy="34" r="5" fill="#ffffff" />
+            <circle cx="32" cy="34" r="2.2" fill="#1f2de6" />
           </svg>
           <div style={{ display: 'flex', fontSize: '32px', fontWeight: 700, letterSpacing: '-0.02em' }}>
             <span>PUBG</span>
-            <span style={{ color: '#93c5fd' }}>Frames</span>
+            <span style={{ color: '#60a5fa' }}>Frames</span>
           </div>
         </div>
 
