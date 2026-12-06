@@ -5,6 +5,7 @@ interface Bucket {
   resetAt: number;
 }
 
+const MAX_BUCKETS = 5000;
 const buckets = new Map<string, Bucket>();
 
 /** Extracts client IP behind proxies safely for in-memory rate limiting. */
@@ -19,7 +20,7 @@ export function getClientIp(request: NextRequest): string {
 
 /**
  * Simple fixed-window in-memory rate limiter for auth & public form endpoints.
- * Bounds map size to avoid unbounded memory growth under spray traffic.
+ * Bounds map size strictly to avoid memory growth on long-running Node servers.
  */
 export function checkRateLimit(
   key: string,
@@ -27,9 +28,14 @@ export function checkRateLimit(
   windowMs: number
 ): { allowed: boolean; retryAfterSeconds: number } {
   const now = Date.now();
-  if (buckets.size > 5000) {
+  if (buckets.size >= MAX_BUCKETS) {
     for (const [entryKey, entry] of buckets) {
       if (now >= entry.resetAt) buckets.delete(entryKey);
+    }
+    while (buckets.size >= MAX_BUCKETS) {
+      const oldestKey = buckets.keys().next().value;
+      if (!oldestKey) break;
+      buckets.delete(oldestKey);
     }
   }
 

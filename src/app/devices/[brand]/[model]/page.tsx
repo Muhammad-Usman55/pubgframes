@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
+import { cacheLife } from 'next/cache';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DEVICES_DATA, resolveDeviceForBrandRoute } from '@/data/devices';
+import { DEVICES_DATA, getDeviceBySlug, resolveDeviceForBrandRoute } from '@/data/devices';
 import { buildDevicePageInsights } from '@/lib/devicePageInsights';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { formatDeviceName } from '@/utils/formatDeviceName';
@@ -63,7 +64,24 @@ export default async function DeviceDetailPage({ params }: DeviceDetailProps) {
   if (!resolved) {
     notFound();
   }
-  const device = resolved.device;
+
+  return <CachedDeviceDetailBody brandSlug={resolved.device.brandSlug} modelSlug={resolved.device.slug} />;
+}
+
+async function CachedDeviceDetailBody({
+  brandSlug,
+  modelSlug
+}: {
+  brandSlug: string;
+  modelSlug: string;
+}) {
+  'use cache';
+  cacheLife('days');
+
+  const device = getDeviceBySlug(modelSlug, brandSlug);
+  if (!device) {
+    notFound();
+  }
 
   const siteUrl = getSiteUrl();
   const tiers: GraphicsTier[] = ['Smooth', 'Balanced', 'HD', 'HDR', 'Ultra HD'];

@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { cacheLife } from 'next/cache';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GUIDES_DATA, getGuideBySlug } from '@/data/guides';
@@ -48,6 +49,18 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
 
+  if (!guide) {
+    notFound();
+  }
+
+  return <CachedGuideArticleBody slug={guide.slug} />;
+}
+
+async function CachedGuideArticleBody({ slug }: { slug: string }) {
+  'use cache';
+  cacheLife('days');
+
+  const guide = getGuideBySlug(slug);
   if (!guide) {
     notFound();
   }

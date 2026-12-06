@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { cacheLife } from 'next/cache';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GAMES, getGame, gameDeviceUrl } from '@/lib/games';
@@ -70,7 +71,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function DevicePage({ params }: Props) {
-  const { game, device, name } = resolve(await params);
+  const { game, device } = resolve(await params);
+  return (
+    <CachedGameDeviceBody
+      gameSlug={game.slug}
+      brandSlug={device.brandSlug}
+      modelSlug={device.slug}
+    />
+  );
+}
+
+async function CachedGameDeviceBody({
+  gameSlug,
+  brandSlug,
+  modelSlug
+}: {
+  gameSlug: string;
+  brandSlug: string;
+  modelSlug: string;
+}) {
+  'use cache';
+  cacheLife('days');
+
+  const { game, device, name } = resolve({
+    game: gameSlug,
+    brand: brandSlug,
+    model: modelSlug
+  });
   const siteUrl = getSiteUrl();
   const insights = buildGameDeviceInsights(device, game.slug, DEVICES_DATA);
 

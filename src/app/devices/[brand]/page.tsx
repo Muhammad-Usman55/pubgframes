@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { cacheLife } from 'next/cache';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DEVICES_DATA, getDevicesByBrand, getBrandDirectory } from '@/data/devices';
@@ -53,14 +54,24 @@ export async function generateMetadata({ params }: BrandPageProps): Promise<Meta
 
 export default async function BrandCatalogPage({ params }: BrandPageProps) {
   const { brand } = await params;
-  const devices = getDevicesByBrand(brand);
+  const matched = getDevicesByBrand(brand);
 
-  if (devices.length === 0) {
+  if (matched.length === 0) {
     notFound();
   }
 
+  return <CachedBrandCatalogBody canonicalBrandSlug={matched[0].brandSlug} />;
+}
+
+async function CachedBrandCatalogBody({ canonicalBrandSlug }: { canonicalBrandSlug: string }) {
+  'use cache';
+  cacheLife('days');
+
+  const devices = getDevicesByBrand(canonicalBrandSlug);
+  if (devices.length === 0) {
+    notFound();
+  }
   const brandName = devices[0].brand;
-  const canonicalBrandSlug = devices[0].brandSlug;
   const brandSummary = buildBrandGamingSummary(brandName, devices, 'pubg-mobile');
   const brandDirectory = getBrandDirectory();
   const currentIndex = brandDirectory.findIndex((entry) => entry.brandSlug === canonicalBrandSlug);
