@@ -2,11 +2,14 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GUIDES_DATA, getGuideBySlug } from '@/data/guides';
-import { GAMES } from '@/lib/games';
+import { DEVICES_DATA } from '@/data/devices';
+import { GAMES, getGame, gameDeviceUrl, type GameSlug } from '@/lib/games';
+import { getDeviceGameMaxFps, formatGameConfidenceLabel } from '@/lib/gamePerformance';
+import { formatDeviceName } from '@/utils/formatDeviceName';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 import { AdBanner } from '@/components/AdBanner';
 import { getSiteUrl } from '@/lib/siteConfig';
-import { Clock, Calendar, ChevronRight, Check } from 'lucide-react';
+import { Clock, Calendar, ChevronRight, Check, ArrowUpRight } from 'lucide-react';
 
 interface GuideArticleProps {
   params: Promise<{ slug: string }>;
@@ -58,7 +61,26 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
           return GUIDES_DATA[idx];
         });
 
+  const primaryGameSlug: GameSlug = guide.games?.[0] ?? 'pubg-mobile';
+  const primaryGame = getGame(primaryGameSlug) ?? GAMES[0];
+
+  const isTabletGuide = guide.slug.includes('ipad') || guide.slug.includes('tablet');
+  const isBudgetGuide = guide.slug.includes('budget-and-midrange');
+  const isCoolingGuide = guide.slug.includes('cooling') || guide.slug.includes('never-drop');
+
+  const referenceDevices = [...DEVICES_DATA]
+    .filter((d) => {
+      if (d.isUnsupportedHardware || d.maxSupportedFps === 0) return false;
+      if (isTabletGuide) return /ipad|pad|tab/i.test(`${d.brand} ${d.model}`);
+      if (isBudgetGuide) return d.maxSupportedFps >= 60 && d.maxSupportedFps <= 90;
+      if (isCoolingGuide) return /fan|vapor|vc|liquid|ice|cryo|gamecool/i.test(d.coolingSystem) && d.maxSupportedFps >= 90;
+      return d.maxSupportedFps >= 90;
+    })
+    .sort((a, b) => a.popularityRank - b.popularityRank)
+    .slice(0, 5);
+
   const siteUrl = getSiteUrl();
+  const faqItems = guide.faq ?? [];
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -76,7 +98,7 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
         description: guide.excerpt,
         image: `${siteUrl}/opengraph-image`,
         datePublished: guide.publishedDate,
-        dateModified: guide.publishedDate,
+        dateModified: guide.updatedDate ?? guide.publishedDate,
         author: {
           '@type': 'Person',
           name: guide.author.name,
@@ -91,7 +113,22 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
           }
         },
         mainEntityOfPage: `${siteUrl}/guides/${guide.slug}`
-      }
+      },
+      ...(faqItems.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: faqItems.map((item) => ({
+                '@type': 'Question',
+                name: item.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: item.answer
+                }
+              }))
+            }
+          ]
+        : [])
     ]
   };
 
@@ -121,7 +158,7 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
           </span>
           <span className="inline-flex items-center gap-1.5 tabular-nums">
             <Calendar className="w-3.5 h-3.5" />
-            {guide.publishedDate}
+            Updated {guide.updatedDate ?? guide.publishedDate}
           </span>
         </div>
 
@@ -133,20 +170,54 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
           {guide.subtitle}
         </p>
 
-        <div className="pt-2 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#111317] text-white flex items-center justify-center font-medium text-xs">
+        <div className="pt-2 flex items-start gap-3">
+          <div className="w-10 h-10 rounded-full bg-[#111317] text-white flex items-center justify-center font-medium text-xs shrink-0">
             {guide.author.name.slice(0, 2).toUpperCase()}
           </div>
           <div>
             <div className="text-[14px] font-semibold text-[#0b0c0e]">{guide.author.name}</div>
             <div className="text-[13px] text-[#525866]">{guide.author.role}</div>
+            {guide.author.bio && (
+              <p className="text-[13px] text-[#525866] mt-0.5 leading-snug max-w-2xl">{guide.author.bio}</p>
+            )}
           </div>
         </div>
       </header>
 
+      {guide.keyTakeaways && guide.keyTakeaways.length > 0 && (
+        <section aria-label="Key takeaways" className="p-5 sm:p-6 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-3">
+          <h2 className="text-base font-semibold uppercase tracking-wide text-[#1f2de6]">
+            Key Takeaways
+          </h2>
+          <ul className="space-y-2 text-[15px] text-[#0b0c0e]">
+            {guide.keyTakeaways.map((point, idx) => (
+              <li key={idx} className="flex items-start gap-2.5">
+                <Check className="w-4 h-4 text-[#15803d] shrink-0 mt-1" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <nav aria-label="Table of contents" className="p-4 rounded-lg bg-[#f6f7f9] border border-[#e2e5ea] space-y-2">
+        <div className="text-xs font-semibold uppercase tracking-wide text-[#525866]">
+          In This Guide
+        </div>
+        <ol className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[14px]">
+          {guide.content.map((sec, idx) => (
+            <li key={idx}>
+              <a href={`#section-${idx + 1}`} className="text-[#1f2de6] hover:underline font-medium">
+                {idx + 1}. {sec.sectionTitle}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
       <div className="space-y-8 text-[#0b0c0e] leading-relaxed text-[16px] sm:text-[17px]">
         {guide.content.map((section, idx) => (
-          <section key={idx} className="space-y-4">
+          <section id={`section-${idx + 1}`} key={idx} className="space-y-4 scroll-mt-16">
             <h2 className="text-2xl font-semibold tracking-tight text-[#0b0c0e]">
               {section.sectionTitle}
             </h2>
@@ -177,6 +248,100 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
           </section>
         ))}
       </div>
+
+      {guide.comparisonTable && (
+        <section className="rounded-lg bg-[#ffffff] border border-[#e2e5ea] overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#e2e5ea]">
+            <h2 className="text-lg font-semibold text-[#0b0c0e]">{guide.comparisonTable.caption}</h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-[14px]">
+              <thead className="bg-[#f6f7f9] text-[#525866]">
+                <tr>
+                  {guide.comparisonTable.columns.map((col) => (
+                    <th key={col} className="px-4 py-3 font-semibold whitespace-nowrap">
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e2e5ea]">
+                {guide.comparisonTable.rows.map((row, rIdx) => (
+                  <tr key={rIdx} className="hover:bg-[#f9fafb]">
+                    {row.map((cell, cIdx) => (
+                      <td key={cIdx} className={`px-4 py-3 ${cIdx === 0 ? 'font-medium text-[#0b0c0e]' : 'text-[#3d4350]'}`}>
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {referenceDevices.length > 0 && (
+        <section className="rounded-lg bg-[#ffffff] border border-[#e2e5ea] p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-semibold text-[#0b0c0e]">
+                Catalog Hardware Reference ({primaryGame.shortName})
+              </h2>
+              <p className="text-[13px] text-[#525866]">
+                Representative devices from our hardware catalog for hands-on comparison.
+              </p>
+            </div>
+            <Link
+              href={primaryGameSlug === 'pubg-mobile' ? '/devices' : `/${primaryGameSlug}/devices`}
+              className="text-[13px] font-semibold text-[#1f2de6] hover:underline inline-flex items-center gap-1"
+            >
+              <span>Browse full catalog</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {referenceDevices.map((dev) => {
+              const fps = getDeviceGameMaxFps(dev, primaryGameSlug);
+              const basis = formatGameConfidenceLabel(primaryGameSlug === 'pubg-mobile' ? 'Verified' : 'Estimated');
+              return (
+                <Link
+                  key={dev.id}
+                  href={gameDeviceUrl(primaryGameSlug, dev)}
+                  prefetch={false}
+                  className="p-3.5 rounded-md bg-[#f6f7f9] hover:bg-[#eef0f3] border border-[#e2e5ea] transition-colors space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[14px] font-semibold text-[#0b0c0e] truncate">
+                      {formatDeviceName(dev.brand, dev.model)}
+                    </span>
+                    <span className="text-[12px] font-semibold text-[#1f2de6] tabular-nums shrink-0">
+                      {fps} FPS
+                    </span>
+                  </div>
+                  <div className="text-[12px] text-[#525866] truncate">
+                    {dev.chipset} &middot; {dev.displayRefreshRate}Hz &middot; {basis}
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {faqItems.length > 0 && (
+        <section className="rounded-lg bg-[#ffffff] border border-[#e2e5ea] p-5 sm:p-6 space-y-4">
+          <h2 className="text-xl font-semibold text-[#0b0c0e]">Frequently Asked Questions</h2>
+          <div className="divide-y divide-[#e2e5ea]">
+            {faqItems.map((item, idx) => (
+              <div key={idx} className="py-3.5 first:pt-0 last:pb-0 space-y-1">
+                <h3 className="text-[15px] font-semibold text-[#0b0c0e]">{item.question}</h3>
+                <p className="text-[14px] text-[#3d4350] leading-relaxed">{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <AdBanner format="in-feed" slot="pubgframes_guide_mid" />
 
@@ -242,7 +407,7 @@ export default async function GuideDetailPage({ params }: GuideArticleProps) {
         </section>
       )}
 
-      <SiteQuickLinks includePopularBrands includeInfoPages />
+      <SiteQuickLinks compact />
     </article>
   );
 }

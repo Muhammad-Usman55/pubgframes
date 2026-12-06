@@ -19,18 +19,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/360-mobile</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/8848</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/acer</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -43,12 +31,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/ai-plus</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/alcatel</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -56,12 +38,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/alldocube</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/amazon</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -91,12 +67,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/blackberry</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/blackview</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -115,55 +85,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/boox</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/cat</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/chuwi</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/condor</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/consumer-cellular</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/coolpad</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/cricket</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/crosscall</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/cubot</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -181,31 +109,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/digit</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/doogee</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/doov</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/essential</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/eurostar</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -217,31 +121,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/fujitsu</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/g-tab</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/gfive</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/gigaset</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/gionee</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -265,12 +145,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/hisense</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/hmd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -278,12 +152,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/honor</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/hotwav</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -313,12 +181,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/intex</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/iqoo</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -331,19 +193,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/jio</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/karbonn</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/konka</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -361,12 +211,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/leeco</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/lenovo</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -374,30 +218,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/lg</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/light</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/lyf</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/marshal</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/maxwest</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -415,25 +235,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/microsoft</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/minimal</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/motorola</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/mudita</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -452,12 +254,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/nuu</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/nvidia</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -487,19 +283,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/orod</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/oukitel</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/palm</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -511,31 +295,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/positivo</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/punkt</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/purism</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/qmobile</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/razer</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -559,49 +319,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/rivo</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/royole</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/samsung</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/schok</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/sego</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/sharp</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/sico</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/smartisan</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -625,12 +349,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/symphony</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/t-mobile</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -643,19 +361,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/teclast</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/tecno</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/teracube</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -679,12 +385,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/vertu</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/vgo-tel</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -697,25 +397,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/voice</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/walton</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/wiko</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/xiaolajiao</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -727,19 +409,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/xolo</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/xtouch</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/honkai-star-rail/devices/yu</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

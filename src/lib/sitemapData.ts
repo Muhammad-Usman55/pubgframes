@@ -1,7 +1,8 @@
 import { MetadataRoute } from 'next';
-import { DEVICES_DATA } from '@/data/devices';
+import { DEVICES_DATA, getBrandDirectory } from '@/data/devices';
 import { GUIDES_DATA } from '@/data/guides';
 import { GAMES, gameDeviceUrl, type GameSlug } from '@/lib/games';
+import { INDEXABLE_BRAND_MIN_DEVICES } from '@/lib/brandInsights';
 
 export const CATALOG_LAST_MODIFIED_DATE = '2026-12-05';
 const CATALOG_LAST_MODIFIED = new Date(`${CATALOG_LAST_MODIFIED_DATE}T00:00:00.000Z`);
@@ -110,13 +111,9 @@ export function getCoreSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {
 
 export function getDevicesSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {
   const cleanBase = baseUrl.replace(/\/+$/, '');
-  const brandSlugs = Array.from(
-    new Set(
-      DEVICES_DATA.map((d) => d.brandSlug?.trim()).filter(
-        (slug): slug is string => Boolean(slug && /^[a-z0-9-]+$/i.test(slug))
-      )
-    )
-  ).sort();
+  const brandSlugs = getBrandDirectory()
+    .filter((entry) => entry.count >= INDEXABLE_BRAND_MIN_DEVICES)
+    .map((entry) => entry.brandSlug);
 
   const brandRoutes: MetadataRoute.Sitemap = brandSlugs.map((brandSlug) => ({
     url: `${cleanBase}/devices/${brandSlug}`,
@@ -178,7 +175,9 @@ export function getAllSitemapEntries(baseUrl: string): MetadataRoute.Sitemap {
 
 export function getGameSitemapEntries(baseUrl: string, gameSlug: Exclude<GameSlug, 'pubg-mobile'>): MetadataRoute.Sitemap {
   const base = baseUrl.replace(/\/+$/, '');
-  const brands = Array.from(new Set(DEVICES_DATA.map((device) => device.brandSlug))).sort();
+  const brands = getBrandDirectory()
+    .filter((entry) => entry.count >= INDEXABLE_BRAND_MIN_DEVICES)
+    .map((entry) => entry.brandSlug);
   const estimateEligibleDevices = DEVICES_DATA.filter(
     (device) => typeof device.antutuScore === 'number' && Number.isFinite(device.antutuScore) && device.antutuScore > 0
   );

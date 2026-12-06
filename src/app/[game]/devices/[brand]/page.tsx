@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { GAMES, getGame, gameDeviceUrl } from '@/lib/games';
 import { formatGameConfidenceLabel, getGamePerformance } from '@/lib/gamePerformance';
 import { DEVICES_DATA, getBrandDirectory } from '@/data/devices';
+import { buildBrandGamingSummary, INDEXABLE_BRAND_MIN_DEVICES } from '@/lib/brandInsights';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { GameLinks } from '@/components/GameLinks';
@@ -38,6 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    ...(brand.count < INDEXABLE_BRAND_MIN_DEVICES
+      ? { robots: { index: false, follow: true } }
+      : {}),
     alternates: { canonical: canonicalPath },
     openGraph: { title, description, url: canonicalPath },
     twitter: { title, description }
@@ -48,6 +52,7 @@ export default async function BrandPage({ params }: Props) {
   const p = await params;
   const { game, brand, brandDirectory } = resolve(p.game, p.brand);
   const devices = DEVICES_DATA.filter((device) => device.brandSlug === brand.brandSlug);
+  const brandSummary = buildBrandGamingSummary(brand.brand, devices, game.slug);
   const siteUrl = getSiteUrl();
 
   const currentIdx = brandDirectory.findIndex((entry) => entry.brandSlug === brand.brandSlug);
@@ -89,26 +94,47 @@ export default async function BrandPage({ params }: Props) {
 
       <GameLinks current={game.slug} brandSlug={brand.brandSlug} />
 
-      <div className="p-6 sm:p-10 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[14px] font-medium text-[#1f2de6] tabular-nums">
-            {devices.length} catalog devices
+      <div className="p-6 sm:p-10 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-5">
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[14px] font-medium text-[#1f2de6] tabular-nums">
+              {devices.length} catalog devices &middot; Peak {brandSummary.topFps > 0 ? `${brandSummary.topFps} FPS` : 'Baseline'}
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link className="text-[14px] font-medium text-[#0b0c0e] hover:text-[#1f2de6] hover:underline" href={`/devices/${brand.brandSlug}`}>
+                Main {brand.brand} PUBG hub →
+              </Link>
+              <Link className="text-[14px] font-medium text-[#1f2de6] hover:underline" href={`/${game.slug}/devices`}>
+                ← All {brandDirectory.length} brands
+              </Link>
+            </div>
+          </div>
+          <h1 className="text-[32px] sm:text-[44px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
+            {brand.brand} {game.name} FPS
+          </h1>
+          <p className="text-[16px] text-[#3d4350] max-w-[66ch] leading-relaxed">
+            {brandSummary.editorialSummary}
           </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link className="text-[14px] font-medium text-[#0b0c0e] hover:text-[#1f2de6] hover:underline" href={`/devices/${brand.brandSlug}`}>
-              Main {brand.brand} PUBG hub →
-            </Link>
-            <Link className="text-[14px] font-medium text-[#1f2de6] hover:underline" href={`/${game.slug}/devices`}>
-              ← All {brandDirectory.length} brands
-            </Link>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#e2e5ea]">
+          <div className="p-3 rounded bg-[#f6f7f9]">
+            <div className="text-[12px] text-[#525866]">High-FPS Models (90+)</div>
+            <div className="text-[16px] font-semibold text-[#0b0c0e] tabular-nums">{brandSummary.highFpsCount} / {brandSummary.totalModels}</div>
+          </div>
+          <div className="p-3 rounded bg-[#f6f7f9]">
+            <div className="text-[12px] text-[#525866]">Hardware Gyroscope</div>
+            <div className="text-[16px] font-semibold text-[#0b0c0e] tabular-nums">{brandSummary.hardwareGyroCount} models</div>
+          </div>
+          <div className="p-3 rounded bg-[#f6f7f9]">
+            <div className="text-[12px] text-[#525866]">Vapor / Fan Cooling</div>
+            <div className="text-[16px] font-semibold text-[#0b0c0e] tabular-nums">{brandSummary.coolingSystemsCount} models</div>
+          </div>
+          <div className="p-3 rounded bg-[#f6f7f9]">
+            <div className="text-[12px] text-[#525866]">Max Panel Refresh</div>
+            <div className="text-[16px] font-semibold text-[#0b0c0e] tabular-nums">{brandSummary.maxRefreshHz}Hz</div>
           </div>
         </div>
-        <h1 className="text-[32px] sm:text-[44px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
-          {brand.brand} {game.name} FPS
-        </h1>
-        <p className="text-[16px] text-[#525866] max-w-[58ch] leading-relaxed">
-          Dedicated {game.name} device pages for {devices.length} {brand.brand} models ({game.presets[0]} graphics, {game.modes[0]}){game.slug !== 'pubg-mobile' ? ' — hardware-based estimates, not measured benchmarks.' : '.'}
-        </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

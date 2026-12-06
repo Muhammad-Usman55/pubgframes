@@ -103,6 +103,26 @@ export default function AboutPage() {
         </ol>
       </div>
 
+      <div className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-4">
+        <h2 className="text-xl font-semibold text-[#0b0c0e]">Editorial team &amp; review standards</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-4 rounded-md bg-[#f6f7f9] space-y-1">
+            <div className="text-[15px] font-semibold text-[#0b0c0e]">Usman Khan</div>
+            <div className="text-[12px] font-medium text-[#1f2de6]">Hardware Benchmarking Lead</div>
+            <p className="text-[14px] text-[#3d4350] leading-relaxed pt-1">
+              Audits SoC thermal dissipation, display ProMotion/LTPO refresh behavior, vapor chamber scaling, and multi-game stability across {DEVICES_DATA.length.toLocaleString()}+ hardware profiles.
+            </p>
+          </div>
+          <div className="p-4 rounded-md bg-[#f6f7f9] space-y-1">
+            <div className="text-[15px] font-semibold text-[#0b0c0e]">Ali Raza</div>
+            <div className="text-[12px] font-medium text-[#1f2de6]">Esports Performance Analyst</div>
+            <p className="text-[14px] text-[#3d4350] leading-relaxed pt-1">
+              Covers competitive 4-finger claw layouts, physical MEMS gyroscope tuning, network jitter reduction, and graphics preset clarity across battle royale and MOBA titles.
+            </p>
+          </div>
+        </div>
+      </div>
+
       <div className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-3">
         <h2 className="text-xl font-semibold text-[#0b0c0e]">Editorial transparency &amp; corrections</h2>
         <p className="text-[15px] text-[#3d4350] leading-relaxed">

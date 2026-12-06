@@ -19,18 +19,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/360-mobile</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/8848</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/acer</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -43,12 +31,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/ai-plus</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/alcatel</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -56,12 +38,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/alldocube</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/amazon</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -91,12 +67,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/blackberry</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/blackview</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -115,55 +85,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/boox</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/cat</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/chuwi</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/condor</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/consumer-cellular</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/coolpad</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/cricket</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/crosscall</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/cubot</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -181,31 +109,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/digit</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/doogee</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/doov</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/essential</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/eurostar</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -217,31 +121,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/fujitsu</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/g-tab</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/gfive</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/gigaset</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/gionee</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -265,12 +145,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/hisense</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/hmd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -278,12 +152,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/honor</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/hotwav</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -313,12 +181,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/intex</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/iqoo</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -331,19 +193,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/jio</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/karbonn</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/konka</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -361,12 +211,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/leeco</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/lenovo</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -374,30 +218,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/lg</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/light</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/lyf</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/marshal</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/maxwest</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -415,25 +235,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/microsoft</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/minimal</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/motorola</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/mudita</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -452,12 +254,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/nuu</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/nvidia</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -487,19 +283,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/orod</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/oukitel</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/palm</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -511,31 +295,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/positivo</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/punkt</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/purism</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/qmobile</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/razer</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -559,49 +319,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/rivo</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/royole</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/samsung</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/schok</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/sego</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/sharp</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/sico</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/smartisan</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -625,12 +349,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/symphony</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/t-mobile</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -643,19 +361,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/teclast</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/tecno</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/teracube</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -679,12 +385,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/vertu</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/vgo-tel</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -697,25 +397,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/voice</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/walton</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/wiko</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/xiaolajiao</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -727,19 +409,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/xolo</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/blood-strike/devices/xtouch</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/blood-strike/devices/yu</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

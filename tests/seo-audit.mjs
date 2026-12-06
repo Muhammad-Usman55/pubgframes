@@ -28,8 +28,9 @@ require.extensions['.ts'] = (mod, filename) =>
     filename
   );
 
-const { DEVICES_DATA } = require('../src/data/devices.ts');
+const { DEVICES_DATA, getBrandDirectory } = require('../src/data/devices.ts');
 const { GAMES } = require('../src/lib/games.ts');
+const { INDEXABLE_BRAND_MIN_DEVICES } = require('../src/lib/brandInsights.ts');
 
 const BASE_URL = process.env.TEST_BASE_URL || 'http://127.0.0.1:3100';
 
@@ -170,6 +171,8 @@ async function runSeoAudit() {
   const missingAntutuPaths = new Set(
     missingAntutuDevices.map((d) => `${d.brandSlug}/${d.slug}`)
   );
+  const tinyBrands = getBrandDirectory().filter((b) => b.count < INDEXABLE_BRAND_MIN_DEVICES);
+  const tinyBrandSlugs = new Set(tinyBrands.map((b) => b.brandSlug));
 
   const allSitemapUrls = new Set();
   const distinctDeviceLastmods = new Set();
@@ -188,6 +191,7 @@ async function runSeoAudit() {
     let duplicatesInShard = 0;
     let leakedPubgDupes = 0;
     let leakedMissingAntutu = 0;
+    let leakedTinyBrandHubs = 0;
 
     for (const loc of locs) {
       if (allSitemapUrls.has(loc)) duplicatesInShard++;
@@ -196,8 +200,17 @@ async function runSeoAudit() {
       if (pathname.startsWith('/pubg-mobile/devices') || pathname === '/pubg-mobile/fps-checker') {
         leakedPubgDupes++;
       }
+      if (shardPath === '/devices/sitemap.xml') {
+        const parts = pathname.split('/').filter(Boolean); // ['devices', brand]
+        if (parts.length === 2 && tinyBrandSlugs.has(parts[1])) {
+          leakedTinyBrandHubs++;
+        }
+      }
       if (shardPath.startsWith('/games/sitemaps/')) {
-        const parts = pathname.split('/').filter(Boolean); // [game, 'devices', brand, model]
+        const parts = pathname.split('/').filter(Boolean); // [game, 'devices', brand, model?]
+        if (parts.length === 3 && tinyBrandSlugs.has(parts[2])) {
+          leakedTinyBrandHubs++;
+        }
         if (parts.length === 4 && missingAntutuPaths.has(`${parts[2]}/${parts[3]}`)) {
           leakedMissingAntutu++;
         }
@@ -207,6 +220,7 @@ async function runSeoAudit() {
     check(duplicatesInShard === 0, `${shardPath} has 0 duplicate URLs across global sitemap set`);
     check(leakedPubgDupes === 0, `${shardPath} excludes duplicate /pubg-mobile/devices* URLs`);
     check(leakedMissingAntutu === 0, `${shardPath} excludes ${missingAntutuPaths.size} low-data noindex devices`);
+    check(leakedTinyBrandHubs === 0, `${shardPath} excludes ${tinyBrandSlugs.size} thin (<3 devices) brand hubs`);
 
     if (shardPath === '/devices/sitemap.xml') {
       for (const lm of shardRes.text.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) {
@@ -363,6 +377,16 @@ async function runSeoAudit() {
     check(
       hasNoindexMeta(soft404Res.text),
       `Missing-AnTuTu ${soft404Route} sets <meta name="robots" content="noindex, follow"> to prevent Soft 404 indexing`
+    );
+  }
+
+  if (tinyBrands.length > 0) {
+    const tinyRoute = `/devices/${tinyBrands[0].brandSlug}`;
+    const tinyRes = await fetchRaw(tinyRoute);
+    check(tinyRes.status === 200, `Tiny brand hub ${tinyRoute} (${tinyBrands[0].count} model) returns HTTP 200`);
+    check(
+      hasNoindexMeta(tinyRes.text),
+      `Tiny brand hub ${tinyRoute} emits <meta name="robots" content="noindex, follow"> to prevent thin-page indexing`
     );
   }
 

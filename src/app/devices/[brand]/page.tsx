@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DEVICES_DATA, getDevicesByBrand, getBrandDirectory } from '@/data/devices';
+import { buildBrandGamingSummary, INDEXABLE_BRAND_MIN_DEVICES } from '@/lib/brandInsights';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 import { GameLinks } from '@/components/GameLinks';
@@ -32,6 +33,9 @@ export async function generateMetadata({ params }: BrandPageProps): Promise<Meta
   return {
     title,
     description,
+    ...(brandDevices.length < INDEXABLE_BRAND_MIN_DEVICES
+      ? { robots: { index: false, follow: true } }
+      : {}),
     alternates: {
       canonical: `/devices/${canonicalSlug}`
     },
@@ -57,6 +61,7 @@ export default async function BrandCatalogPage({ params }: BrandPageProps) {
 
   const brandName = devices[0].brand;
   const canonicalBrandSlug = devices[0].brandSlug;
+  const brandSummary = buildBrandGamingSummary(brandName, devices, 'pubg-mobile');
   const brandDirectory = getBrandDirectory();
   const currentIndex = brandDirectory.findIndex((entry) => entry.brandSlug === canonicalBrandSlug);
   const otherBrands =
@@ -104,16 +109,37 @@ export default async function BrandCatalogPage({ params }: BrandPageProps) {
 
       <GameLinks current="pubg-mobile" brandSlug={canonicalBrandSlug} />
 
-      <div className="p-6 sm:p-10 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-3">
-        <p className="text-[14px] font-medium text-[#1f2de6] tabular-nums">
-          {devices.length} verified devices
-        </p>
-        <h1 className="text-[32px] sm:text-[44px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
-          {brandName} phones for PUBG Mobile
-        </h1>
-        <p className="text-[16px] text-[#525866] max-w-[54ch] leading-relaxed">
-          Frame rate limits, display refresh rates, cooling hardware, and graphics preset support across every tested {brandName} model.
-        </p>
+      <div className="p-6 sm:p-10 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-5">
+        <div className="space-y-3">
+          <p className="text-[14px] font-medium text-[#1f2de6] tabular-nums">
+            {devices.length} verified devices &middot; Peak {brandSummary.topFps > 0 ? `${brandSummary.topFps} FPS` : 'Baseline'}
+          </p>
+          <h1 className="text-[32px] sm:text-[44px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
+            {brandName} phones for PUBG Mobile
+          </h1>
+          <p className="text-[16px] text-[#3d4350] max-w-[66ch] leading-relaxed">
+            {brandSummary.editorialSummary}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#e2e5ea]">
+          <div className="p-3 rounded bg-[#f6f7f9]">
+            <div className="text-[12px] text-[#525866]">High-FPS Models (90+)</div>
+            <div className="text-[16px] font-semibold text-[#0b0c0e] tabular-nums">{brandSummary.highFpsCount} / {brandSummary.totalModels}</div>
+          </div>
+          <div className="p-3 rounded bg-[#f6f7f9]">
+            <div className="text-[12px] text-[#525866]">Hardware Gyroscope</div>
+            <div className="text-[16px] font-semibold text-[#0b0c0e] tabular-nums">{brandSummary.hardwareGyroCount} models</div>
+          </div>
+          <div className="p-3 rounded bg-[#f6f7f9]">
+            <div className="text-[12px] text-[#525866]">Vapor / Fan Cooling</div>
+            <div className="text-[16px] font-semibold text-[#0b0c0e] tabular-nums">{brandSummary.coolingSystemsCount} models</div>
+          </div>
+          <div className="p-3 rounded bg-[#f6f7f9]">
+            <div className="text-[12px] text-[#525866]">Max Panel Refresh</div>
+            <div className="text-[16px] font-semibold text-[#0b0c0e] tabular-nums">{brandSummary.maxRefreshHz}Hz</div>
+          </div>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

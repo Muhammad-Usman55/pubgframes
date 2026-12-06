@@ -19,18 +19,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/360-mobile</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/8848</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/acer</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -43,12 +31,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/ai-plus</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/alcatel</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -56,12 +38,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/alldocube</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/amazon</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -91,12 +67,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/blackberry</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/blackview</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -115,55 +85,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/boox</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/cat</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/chuwi</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/condor</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/consumer-cellular</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/coolpad</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/cricket</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/crosscall</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/cubot</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -181,31 +109,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/digit</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/doogee</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/doov</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/essential</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/eurostar</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -217,31 +121,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/fujitsu</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/g-tab</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/gfive</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/gigaset</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/gionee</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -265,12 +145,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/hisense</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/hmd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -278,12 +152,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/honor</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/hotwav</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -313,12 +181,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/intex</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/iqoo</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -331,19 +193,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/jio</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/karbonn</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/konka</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -361,12 +211,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/leeco</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/lenovo</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -374,30 +218,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/lg</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/light</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/lyf</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/marshal</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/maxwest</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -415,25 +235,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/microsoft</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/minimal</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/motorola</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/mudita</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -452,12 +254,6 @@
   </url>
   <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/nuu</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/nvidia</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -487,19 +283,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/orod</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/oukitel</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/palm</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -511,31 +295,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/positivo</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/punkt</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/purism</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/qmobile</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/razer</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -559,49 +319,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/rivo</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/royole</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/samsung</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/schok</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/sego</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/sharp</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/sico</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/smartisan</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -625,12 +349,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/symphony</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/t-mobile</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -643,19 +361,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/teclast</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/tecno</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/teracube</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -679,12 +385,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/vertu</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/vgo-tel</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -697,25 +397,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/voice</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/walton</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/wiko</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/xiaolajiao</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -727,19 +409,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/xolo</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://pubgframes.vercel.app/pokemon-unite/devices/xtouch</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pubgframes.vercel.app/pokemon-unite/devices/yu</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
