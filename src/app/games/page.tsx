@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: `Compare Verified PUBG FPS profiles and Hardware-Based FPS across ${GAMES.length} mobile games and ${DEVICES_DATA.length.toLocaleString()}+ phones with thermal and battery notes.`,
   alternates: { canonical: '/games' },
   openGraph: {
-    title: `${GAMES.length} Mobile Game FPS Checkers — PUBGFrames`,
+    title: `${GAMES.length} Mobile Game FPS Checkers — Aimrox`,
     description: `Dedicated frame rate tools and ${DEVICES_DATA.length.toLocaleString()}+ device pages across PUBG, COD Mobile, Free Fire, Blood Strike, Mobile Legends, Wild Rift, Pokémon UNITE, Fortnite & Genshin Impact.`,
     url: '/games'
   }

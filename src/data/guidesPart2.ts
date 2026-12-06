@@ -56,7 +56,7 @@ export const GUIDES_PART_2: GuideArticle[] = [
       {
         sectionTitle: 'How to Evaluate Any Phone Before Buying',
         paragraphs: [
-          'Compare candidate phones side-by-side inside PUBGFrames Compare rather than relying solely on AnTuTu burst scores. Look closely at cooling architecture, battery capacity (5,500mAh+ helps spread heat and lasts longer), physical gyroscope support, and simulated 30–60 minute thermal drift.'
+          'Compare candidate phones side-by-side inside Aimrox Compare rather than relying solely on AnTuTu burst scores. Look closely at cooling architecture, battery capacity (5,500mAh+ helps spread heat and lasts longer), physical gyroscope support, and simulated 30–60 minute thermal drift.'
         ]
       }
     ],
@@ -112,7 +112,7 @@ export const GUIDES_PART_2: GuideArticle[] = [
           'Checking all seven checkpoints below before handing over money eliminates buyer’s remorse across budget, mid-range, and flagship brackets alike.'
         ],
         bulletPoints: [
-          '1. Genuine Hardware Gyroscope: Confirm "Hardware Gyro" on PUBGFrames — models relying on Virtual/Software Gyro lag and drift during 4x sprays',
+          '1. Genuine Hardware Gyroscope: Confirm "Hardware Gyro" on Aimrox — models relying on Virtual/Software Gyro lag and drift during 4x sprays',
           '2. Verified FPS vs Display Refresh Rate: A 120Hz screen on an entry-level Helio G85 or Snapdragon 685 chip still locks at 40 FPS inside PUBG Mobile',
           '3. TSMC 3nm/4nm SoC Node: Snapdragon 8 Elite, 8 Gen 3, 8s Gen 3, 7+ Gen 3, and Dimensity 8300/8400/9400 run markedly cooler than legacy nodes',
           '4. Vapor Chamber Surface Area: Aim for explicit vapor chamber cooling specs above 4,500mm² for hour-long sessions',
@@ -120,7 +120,7 @@ export const GUIDES_PART_2: GuideArticle[] = [
           '6. Touch Sampling Rate (240Hz+): Keeps rapid 4-finger claw crouch-peek combos immediate',
           '7. Battery Capacity & Bypass Charging: 5,000mAh+ capacity plus bypass power lets ranked sessions finish without frantic mid-game plugging'
         ],
-        proTip: 'Search the exact regional model name (watch 4G vs 5G and Global vs India/China variants) in PUBGFrames FPS Checker before paying — identical marketing names occasionally carry different SoCs across regions.'
+        proTip: 'Search the exact regional model name (watch 4G vs 5G and Global vs India/China variants) in Aimrox FPS Checker before paying — identical marketing names occasionally carry different SoCs across regions.'
       },
       {
         sectionTitle: 'Verifying Regional Sub-Models (4G vs 5G & Global vs China)',
@@ -183,7 +183,7 @@ export const GUIDES_PART_2: GuideArticle[] = [
           'Value 120 FPS Leaders: POCO X7 Pro 5G, Infinix GT 20 Pro (bypass charging), OnePlus Nord 4 5G, and POCO F6',
           'Flagship-Killer Sustained 120 FPS: OnePlus 13R & iQOO Neo 10'
         ],
-        proTip: 'Compare any two candidates head-to-head on PUBGFrames Compare before buying — switching from an entry 40 FPS model to a verified 90 FPS value phone makes the single largest visual and reaction upgrade for your budget.'
+        proTip: 'Compare any two candidates head-to-head on Aimrox Compare before buying — switching from an entry 40 FPS model to a verified 90 FPS value phone makes the single largest visual and reaction upgrade for your budget.'
       },
       {
         sectionTitle: 'Smart Trade-Offs Under Tight Budgets',

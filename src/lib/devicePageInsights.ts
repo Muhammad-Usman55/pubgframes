@@ -1,6 +1,7 @@
 import { DeviceInfo, GraphicsTier } from '@/types/device';
 import { getGameThermalThrottledFps } from '@/lib/gamePerformance';
 import { formatDeviceName } from '@/utils/formatDeviceName';
+import { formatBenchmarkSource } from '@/lib/siteConfig';
 
 export interface RecommendedSettingItem {
   label: string;
@@ -365,7 +366,8 @@ export function buildDevicePageInsights(
         : 'Catalog-Verified PUBG Mobile Profile'
       : 'Estimated PUBG Profile';
 
-  const provenanceNote = `Manufacturer specs (${device.chipset}, ${device.gpu}, ${ramText}, ${device.displayRefreshRate}Hz, ${device.batteryCapacity} mAh) combined with ${device.benchmarkSource} (logged ${device.benchmarkDate}).`;
+  const sourceLabel = formatBenchmarkSource(device.benchmarkSource);
+  const provenanceNote = `Manufacturer specs (${device.chipset}, ${device.gpu}, ${ramText}, ${device.displayRefreshRate}Hz, ${device.batteryCapacity} mAh) combined with ${sourceLabel} (logged ${device.benchmarkDate}).`;
 
   const curve30 = getGameThermalThrottledFps(
     isUnsupported ? 0 : smooth?.estimatedFps ?? 0,

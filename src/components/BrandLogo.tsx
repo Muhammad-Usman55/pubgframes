@@ -4,7 +4,7 @@ interface BrandLogoProps {
   showTagline?: boolean;
 }
 
-/** Shared PUBGFrames precision FPS tachometer & high-frame-rate emblem + wordmark. */
+/** Shared Aimrox precision FPS tachometer & high-frame-rate emblem + wordmark. */
 export function BrandLogo({ variant = 'light', size = 'md', showTagline = false }: BrandLogoProps) {
   const iconSize = size === 'sm' ? 'w-7 h-7' : 'w-8 h-8 sm:w-9 sm:h-9';
   const wordmarkColor = variant === 'dark' ? 'text-white' : 'text-[#0b0c0e]';
@@ -73,7 +73,7 @@ export function BrandLogo({ variant = 'light', size = 'md', showTagline = false 
 
       <span className="flex flex-col leading-none">
         <span className={`text-[18px] sm:text-xl font-semibold tracking-[-0.025em] ${wordmarkColor}`}>
-          PUBG<span className={variant === 'dark' ? 'text-[#60a5fa]' : 'text-[#1f2de6]'}>Frames</span>
+          Aim<span className={variant === 'dark' ? 'text-[#60a5fa]' : 'text-[#1f2de6]'}>rox</span>
         </span>
         {showTagline && (
           <span className={`text-[10px] font-medium tracking-wide uppercase mt-0.5 ${subtextColor}`}>

@@ -1,7 +1,7 @@
 import { searchDevices } from '../src/data/devices.js';
 
 console.log('====================================================');
-console.log('   PUBGFRAMES RELATIVE & FUZZY SEARCH TEST SUITE    ');
+console.log('   AIMROX RELATIVE & FUZZY SEARCH TEST SUITE        ');
 console.log('====================================================');
 
 const testCases = [

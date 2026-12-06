@@ -25,7 +25,7 @@ export const Footer = () => {
               <BrandLogo variant="dark" size="md" />
             </Link>
             <p className="text-sm text-[#c5cbd4] leading-relaxed max-w-[38ch]">
-              Independent mobile gaming performance database covering Verified PUBG Mobile FPS profiles and Hardware-Based FPS across {GAMES.length} games and {DEVICES_DATA.length.toLocaleString()} devices.
+              Aimrox is an independent mobile gaming performance database covering Verified PUBG Mobile FPS profiles and Hardware-Based FPS across {GAMES.length} games and {DEVICES_DATA.length.toLocaleString()} devices.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <Link
@@ -114,7 +114,7 @@ export const Footer = () => {
         {/* Independent Platform Notice */}
         <div className="p-4 sm:p-5 rounded-lg bg-[#1a1d24] text-xs sm:text-sm text-[#c5cbd4] leading-relaxed">
           <p className="max-w-none">
-            <strong className="text-white font-medium">Independent Reference Notice:</strong> PUBGFrames is an independent mobile gaming performance reference covering PUBG Mobile, Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite Mobile, Genshin Impact, Honkai Star Rail, Mobile Legends: Bang Bang, League of Legends: Wild Rift, and Pokémon UNITE. Not affiliated with or endorsed by Krafton, Tencent, Activision, Garena, NetEase, MoreFun, Axlebolt, Critical Force, Epic Games, HoYoverse, Moonton, Riot Games, or The Pokémon Company. All device trademarks belong to their respective manufacturers.
+            <strong className="text-white font-medium">Independent Reference Notice:</strong> Aimrox is an independent mobile gaming performance reference covering PUBG Mobile, Call of Duty Mobile, Free Fire, Blood Strike, Arena Breakout, Standoff 2, Critical Ops, Fortnite Mobile, Genshin Impact, Honkai Star Rail, Mobile Legends: Bang Bang, League of Legends: Wild Rift, and Pokémon UNITE. Not affiliated with or endorsed by Krafton, Tencent, Activision, Garena, NetEase, MoreFun, Axlebolt, Critical Force, Epic Games, HoYoverse, Moonton, Riot Games, or The Pokémon Company. All device trademarks belong to their respective manufacturers.
           </p>
         </div>
 
@@ -129,7 +129,7 @@ export const Footer = () => {
             <Link href="/privacy-policy" className="hover:text-white transition-colors duration-150">Privacy</Link>
             <Link href="/contact" className="hover:text-white transition-colors duration-150">Submit Benchmark</Link>
           </div>
-          <p className="tabular-nums text-[#a6aebc]">© 2026 PUBGFrames · {DEVICES_DATA.length.toLocaleString()} Devices · {GAMES.length} Games</p>
+          <p className="tabular-nums text-[#a6aebc]">© 2026 Aimrox · {DEVICES_DATA.length.toLocaleString()} Devices · {GAMES.length} Games</p>
         </div>
       </div>
     </footer>

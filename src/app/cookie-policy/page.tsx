@@ -6,7 +6,7 @@ import { getSiteUrl } from '@/lib/siteConfig';
 
 const title = 'Cookie Policy';
 const description =
-  'Learn how PUBGFrames, Google Analytics 4, and Google AdSense partners use cookies and how to manage or opt out of cookie storage.';
+  'Learn how Aimrox, Google Analytics 4, and Google AdSense partners use cookies and how to manage or opt out of cookie storage.';
 
 export const metadata: Metadata = {
   title,
@@ -68,14 +68,14 @@ export default function CookiePolicyPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">1. What cookies and storage we use</h2>
           <p>
-            Cookies are small text files stored in your web browser to preserve interface preferences, remember privacy consent choices, measure site traffic, and deliver relevant advertising. PUBGFrames never stores game passwords or payment credentials.
+            Cookies are small text files stored in your web browser to preserve interface preferences, remember privacy consent choices, measure site traffic, and deliver relevant advertising. Aimrox never stores game passwords or payment credentials.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">2. Google Analytics cookies</h2>
           <p>
-            PUBGFrames uses Google Analytics 4 (GA4) cookies (such as <code className="px-1 py-0.5 rounded bg-[#eef0f3] text-xs">_ga</code>) to measure page performance and discover which smartphone benchmarks players search most. You can disable Google Analytics tracking anytime via the{' '}
+            Aimrox uses Google Analytics 4 (GA4) cookies (such as <code className="px-1 py-0.5 rounded bg-[#eef0f3] text-xs">_ga</code>) to measure page performance and discover which smartphone benchmarks players search most. You can disable Google Analytics tracking anytime via the{' '}
             <a
               href="https://tools.google.com/dlpage/gaoptout"
               target="_blank"
@@ -105,7 +105,7 @@ export default function CookiePolicyPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">4. Managing or blocking cookies</h2>
           <p>
-            You can clear or block cookies through your browser settings (Chrome, Safari, Firefox, Edge, or Android/iOS mobile browsers). Disabling analytics or advertising cookies will not block access to any PUBGFrames FPS lookup tools, comparison charts, or guides.
+            You can clear or block cookies through your browser settings (Chrome, Safari, Firefox, Edge, or Android/iOS mobile browsers). Disabling analytics or advertising cookies will not block access to any Aimrox FPS lookup tools, comparison charts, or guides.
           </p>
         </section>
 

@@ -36,7 +36,7 @@ export default function CompareLayout({ children }: { children: React.ReactNode 
       },
       {
         '@type': 'WebApplication',
-        name: 'PUBGFrames Multi-Game Side-by-Side Phone FPS Comparison Tool',
+        name: 'Aimrox Multi-Game Side-by-Side Phone FPS Comparison Tool',
         url: `${siteUrl}/compare`,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Any',
@@ -47,7 +47,7 @@ export default function CompareLayout({ children }: { children: React.ReactNode 
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'How does the PUBGFrames phone comparison tool score two phones?',
+            name: 'How does the Aimrox phone comparison tool score two phones?',
             acceptedAnswer: {
               '@type': 'Answer',
               text: `It compares graphics-preset FPS across all ${GAMES.length} supported mobile games alongside stability %, thermal risk, chipset throughput, display refresh rate, cooling hardware, gyroscope sensor type, and sustained hourly battery draw side by side.`

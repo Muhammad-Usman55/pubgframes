@@ -8,6 +8,7 @@ import {
 } from './gamePerformance';
 import { getGuidesForGame } from '@/data/guides';
 import { formatDeviceName } from '@/utils/formatDeviceName';
+import { formatBenchmarkSource } from './siteConfig';
 
 export interface GameDeviceFaqItem {
   question: string;
@@ -398,8 +399,9 @@ export function buildGameDeviceInsights(
       ? 'Insufficient Hardware Benchmark Metadata'
       : 'Hardware-Based FPS Model (Estimated)';
 
+  const sourceLabel = formatBenchmarkSource(device.benchmarkSource);
   const provenanceNote = isPubg
-    ? `Manufacturer specs (${device.chipset}, ${ramText}, ${device.displayRefreshRate}Hz, ${device.batteryCapacity} mAh) paired with cataloged PUBG Mobile preset verification (${device.benchmarkSource}, updated ${device.benchmarkDate}).`
+    ? `Manufacturer specs (${device.chipset}, ${ramText}, ${device.displayRefreshRate}Hz, ${device.batteryCapacity} mAh) paired with cataloged PUBG Mobile preset verification (${sourceLabel}, updated ${device.benchmarkDate}).`
     : `Manufacturer specs (${device.chipset}, ${device.gpu}, ${ramText}, ${device.displayRefreshRate}Hz) combined with an uncalibrated Hardware-Based FPS model (${antutuText}, graphics scaling, and mode load). Not an official ${meta.publisher} developer whitelist or hardware frame capture.`;
 
   // Thermal 30m & 60m curves

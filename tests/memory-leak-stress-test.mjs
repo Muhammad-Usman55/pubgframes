@@ -47,7 +47,7 @@ function fetchUrl(path) {
 
 async function runMemoryLeakStressTest() {
   console.log('====================================================');
-  console.log('   PUBGFRAMES MEMORY LEAK & CONCURRENCY STRESS TEST  ');
+  console.log('   AIMROX MEMORY LEAK & CONCURRENCY STRESS TEST      ');
   console.log('====================================================\n');
 
   // Measure initial process memory

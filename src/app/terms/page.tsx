@@ -6,7 +6,7 @@ import { getSiteUrl } from '@/lib/siteConfig';
 
 const title = 'Terms of Service';
 const description =
-  'Terms of Service governing access to PUBGFrames smartphone benchmark tools, multi-game FPS profiles, guides, intellectual property, and acceptable use.';
+  'Terms of Service governing access to Aimrox smartphone benchmark tools, multi-game FPS profiles, guides, intellectual property, and acceptable use.';
 
 export const metadata: Metadata = {
   title,
@@ -68,42 +68,42 @@ export default function TermsPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">1. Acceptance of terms</h2>
           <p>
-            By visiting or using PUBGFrames, you agree to comply with these Terms of Service and all applicable laws. If you do not agree with these terms, please discontinue use of the site.
+            By visiting or using Aimrox, you agree to comply with these Terms of Service and all applicable laws. If you do not agree with these terms, please discontinue use of the site.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">2. Informational &amp; benchmark purpose</h2>
           <p>
-            All smartphone FPS ratings, thermal throttling estimates, battery consumption figures, and hardware comparisons on PUBGFrames are published for educational and reference use before purchasing a device or adjusting official in-game graphics presets. Actual frame rates depend on ambient temperature, OS firmware, battery health, and game patches.
+            All smartphone FPS ratings, thermal throttling estimates, battery consumption figures, and hardware comparisons on Aimrox are published for educational and reference use before purchasing a device or adjusting official in-game graphics presets. Actual frame rates depend on ambient temperature, OS firmware, battery health, and game patches.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">3. Fair play policy (No GFX tools or APK edits)</h2>
           <p>
-            PUBGFrames does not host, sell, distribute, or recommend unauthorized GFX tools, modified APK clients, UserCustom config edits, or third-party scripts that breach any game publisher&apos;s Terms of Service. All tuning advice strictly uses official Android/iOS OS settings and native in-game options.
+            Aimrox does not host, sell, distribute, or recommend unauthorized GFX tools, modified APK clients, UserCustom config edits, or third-party scripts that breach any game publisher&apos;s Terms of Service. All tuning advice strictly uses official Android/iOS OS settings and native in-game options.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">4. Intellectual property &amp; trademarks</h2>
           <p>
-            Original guides, structured benchmark matrices, site layout, and software on PUBGFrames are owned by PUBGFrames and may not be scraped, mirrored, or republished commercially without written permission. Device names, chipset brands, and all referenced mobile game titles and trademarks belong to their respective owners and are used strictly for identification.
+            Original guides, structured benchmark matrices, site layout, and software on Aimrox are owned by Aimrox and may not be scraped, mirrored, or republished commercially without written permission. Device names, chipset brands, and all referenced mobile game titles and trademarks belong to their respective owners and are used strictly for identification.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">5. Advertising &amp; external links</h2>
           <p>
-            PUBGFrames may display third-party advertisements (including Google AdSense) and link to external reference sites. We are not responsible for the content, privacy practices, or availability of third-party websites.
+            Aimrox may display third-party advertisements (including Google AdSense) and link to external reference sites. We are not responsible for the content, privacy practices, or availability of third-party websites.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">6. Limitation of liability</h2>
           <p>
-            PUBGFrames is provided &ldquo;as is&rdquo; without warranties of any kind. In no event shall PUBGFrames be liable for hardware buying decisions, match outcomes, or indirect damages arising from use of the site. For corrections or legal inquiries, please contact us via our{' '}
+            Aimrox is provided &ldquo;as is&rdquo; without warranties of any kind. In no event shall Aimrox be liable for hardware buying decisions, match outcomes, or indirect damages arising from use of the site. For corrections or legal inquiries, please contact us via our{' '}
             <Link href="/contact" className="text-[#1f2de6] hover:underline font-medium">
               Contact page
             </Link>.

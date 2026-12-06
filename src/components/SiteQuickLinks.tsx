@@ -52,7 +52,7 @@ interface SiteQuickLinksProps {
 
 /** Shared internal-link hub connecting tools, brand directories, guides, and reference pages. */
 export function SiteQuickLinks({
-  title = 'Explore PUBGFrames Tools & Guides',
+  title = 'Explore Aimrox Tools & Guides',
   description = 'Navigate directly to our FPS calculator, side-by-side comparison tool, full phone catalog, and optimization guides.',
   excludePath,
   includeInfoPages = false,

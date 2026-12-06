@@ -32,7 +32,7 @@ export default function ContactPage() {
 
       if (!res.ok) {
         const data = (await res.json()) as { error?: string };
-        setSubmitError(data.error || 'Could not send message. Please email lab@pubgframes.com directly.');
+        setSubmitError(data.error || 'Could not send message. Please email contact@aimrox.xyz directly.');
         setSubmitting(false);
         return;
       }
@@ -47,7 +47,7 @@ export default function ContactPage() {
         message: ''
       });
     } catch {
-      setSubmitError('Network error while sending message. Please try again or email lab@pubgframes.com.');
+      setSubmitError('Network error while sending message. Please try again or email contact@aimrox.xyz.');
     } finally {
       setSubmitting(false);
     }
@@ -76,7 +76,7 @@ export default function ContactPage() {
               <CheckCircle2 className="w-12 h-12 text-[#15803d] mx-auto" />
               <h2 className="text-xl font-semibold text-[#0b0c0e]">Message received</h2>
               <p className="text-[15px] text-[#525866] max-w-sm mx-auto">
-                Thank you for helping keep PUBGFrames accurate. Our team reviews hardware logs within 48 hours.
+                Thank you for helping keep Aimrox accurate. Our team reviews hardware logs within 48 hours.
               </p>
               <button
                 type="button"
@@ -186,8 +186,8 @@ export default function ContactPage() {
             <h3 className="font-semibold text-[#0b0c0e]">Direct email</h3>
             <p className="text-[#525866]">For lab corrections, privacy requests, and editorial inquiries:</p>
             <p className="font-medium text-[#0b0c0e]">
-              <a href="mailto:lab@pubgframes.com" className="text-[#1f2de6] hover:underline">
-                lab@pubgframes.com
+              <a href="mailto:contact@aimrox.xyz" className="text-[#1f2de6] hover:underline">
+                contact@aimrox.xyz
               </a>
             </p>
             <p className="text-xs text-[#525866] pt-1">Typical response window: 24–48 hours.</p>

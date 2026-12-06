@@ -189,7 +189,7 @@ export function createDevice(seed: DeviceSeed): DeviceInfo {
     overallGamingRating: seed.overallGamingRating,
     popularityRank: seed.popularityRank ?? 250,
     benchmarkDate: seed.benchmarkDate || '2026-02-01',
-    benchmarkSource: seed.benchmarkSource || 'PUBGFrames Global Hardware Matrix',
+    benchmarkSource: seed.benchmarkSource || 'Aimrox Global Hardware Matrix',
     graphicsModes: {
       Smooth: buildTierSetting('Smooth', seed.maxSupportedFps, baseThermal, seed),
       Balanced: buildTierSetting('Balanced', seed.maxSupportedFps, baseThermal, seed),

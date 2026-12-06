@@ -55,7 +55,7 @@ function resolveGa4ClientId(request?: NextRequest, explicitClientId?: string): s
     return match[1];
   }
 
-  const ua = request?.headers.get('user-agent') || 'pubgframes-server';
+  const ua = request?.headers.get('user-agent') || 'aimrox-server';
   const digest = crypto.createHash('sha256').update(ua).digest();
   const partA = digest.readUInt32BE(0) || 1000000001;
   const partB = digest.readUInt32BE(4) || 1700000001;

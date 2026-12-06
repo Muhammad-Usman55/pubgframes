@@ -3,7 +3,7 @@ import { getSiteUrl } from '@/lib/siteConfig';
 
 const title = 'Contact & Benchmark Submissions';
 const description =
-  'Submit new smartphone FPS test findings, report outdated device data, or contact the PUBGFrames hardware lab and editorial team.';
+  'Submit new smartphone FPS test findings, report outdated device data, or contact the Aimrox hardware lab and editorial team.';
 
 export const metadata: Metadata = {
   title,

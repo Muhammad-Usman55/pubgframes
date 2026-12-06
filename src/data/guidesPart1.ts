@@ -75,7 +75,7 @@ export const GUIDES_PART_1: GuideArticle[] = [
           'Even the fastest phone loses frames if OS background services compete with the game thread. Keep 15–20% internal storage free for shader caching, disable RAM Expansion / Virtual RAM on Android, and run Smooth graphics with Shadows Off regardless of whether your phone unlocks 60, 90, or 120 FPS.'
         ],
         bulletPoints: [
-          'Verify exact regional variant (4G vs 5G, China vs Global) on PUBGFrames Compare before purchasing',
+          'Verify exact regional variant (4G vs 5G, China vs Global) on Aimrox Compare before purchasing',
           'Test gyroscope latency early — physical MEMS hardware gyro avoids vertical recoil drift',
           'Monitor 30-minute thermal stability curves instead of trusting short synthetic burst numbers'
         ]
@@ -172,7 +172,7 @@ export const GUIDES_PART_1: GuideArticle[] = [
         sectionTitle: '4. Stop Thermal Drops Before They Start',
         paragraphs: [
           'Nearly half of "sudden FPS drops after 20 minutes" come from battery and chassis heat rather than software bugs. Playing while plugged into a 45W–120W fast charger adds immediate battery waste heat, pushing the SoC above 43°C twice as quickly.',
-          'Charge to 90%+ before starting ranked squads, trim screen brightness from 100% down to 75–85% indoors, and preview your exact model’s 30–60 minute thermal curve in PUBGFrames FPS Checker.'
+          'Charge to 90%+ before starting ranked squads, trim screen brightness from 100% down to 75–85% indoors, and preview your exact model’s 30–60 minute thermal curve in Aimrox FPS Checker.'
         ]
       }
     ],
@@ -323,7 +323,7 @@ export const GUIDES_PART_1: GuideArticle[] = [
           'Fabrication node matters more than core count clocks. Chips manufactured on TSMC 3nm and 4nm nodes draw noticeably less wattage for a given FPS target than older 6nm or early high-leakage nodes. Lower power draw keeps skin temperatures cooler across multi-hour gaming nights.',
           'For shoppers evaluating Exynos or Tensor models: newer Exynos 2400/2500 chips deliver reliable 60–90 FPS, though sustained thermals under hot summer ambient rooms still favor large vapor-chamber Snapdragon and Dimensity alternatives.'
         ],
-        proTip: 'Remember that identically named phone models (especially 4G vs 5G editions) sometimes use completely different MediaTek and Snapdragon chips — always match the exact variant inside PUBGFrames Compare.'
+        proTip: 'Remember that identically named phone models (especially 4G vs 5G editions) sometimes use completely different MediaTek and Snapdragon chips — always match the exact variant inside Aimrox Compare.'
       },
       {
         sectionTitle: 'Picking the Right SoC Tier for Your Budget',
@@ -381,7 +381,7 @@ export const GUIDES_PART_1: GuideArticle[] = [
           'While basic screen auto-rotation works normally, competitive shooter telemetry collapses immediately: tilting your wrists to lead a moving buggy or pull down a 4x M416 spray shows unmistakable 40–80ms lag followed by overshooting.'
         ],
         bulletPoints: [
-          'Verify physical Hardware Gyro listing on every PUBGFrames device profile before buying a budget phone',
+          'Verify physical Hardware Gyro listing on every Aimrox device profile before buying a budget phone',
           'Watch out for silent hardware cuts on budget 4G/entry editions carrying famous series branding',
           'Pair 90 or 120 FPS with Hardware Gyro for fluid recoil tracking at 100+ meters'
         ],
@@ -606,7 +606,7 @@ export const GUIDES_PART_1: GuideArticle[] = [
         sectionTitle: 'Display Refresh Rate vs Official PUBG Whitelist',
         paragraphs: [
           'Seeing "120Hz AMOLED" printed on a smartphone box frequently leads buyers to assume every mobile game will automatically run at 120 FPS. In practice, high frame rate delivery requires both hardware whitelist activation inside Krafton’s game profile and an operating system willing to let that app swap frames at 120Hz.',
-          'First verify what your exact phone supports in our PUBGFrames FPS Checker. Budget 120Hz phones with entry-level SoCs (such as Helio G85 or Snapdragon 685) run desktop menus smoothly at 120Hz while remaining strictly capped at 40 FPS inside PUBG Mobile.'
+          'First verify what your exact phone supports in our Aimrox FPS Checker. Budget 120Hz phones with entry-level SoCs (such as Helio G85 or Snapdragon 685) run desktop menus smoothly at 120Hz while remaining strictly capped at 40 FPS inside PUBG Mobile.'
         ],
         bulletPoints: [
           'Always switch Graphics strictly to "Smooth" before checking available Frame Rate buttons',

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DEVICES_DATA, getDeviceBySlug, resolveDeviceForBrandRoute } from '@/data/devices';
 import { buildDevicePageInsights } from '@/lib/devicePageInsights';
-import { getSiteUrl } from '@/lib/siteConfig';
+import { formatBenchmarkSource, getSiteUrl } from '@/lib/siteConfig';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 import { GraphicsTier } from '@/types/device';
 import { AdBanner } from '@/components/AdBanner';
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: DeviceDetailProps): Promise<M
   const displayName = formatDeviceName(device.brand, device.model);
   const fpsHeadline = device.maxSupportedFps === 0 ? 'Compatibility' : `${device.maxSupportedFps} FPS`;
 
-  // Budget <= 47 chars before ` | PUBGFrames` (13 chars) -> stays <= 60 chars in SERPs
+  // Budget <= 47 chars before ` | Aimrox` (9 chars) -> stays <= 60 chars in SERPs
   const candidateLong = `${displayName} PUBG ${fpsHeadline} Review`;
   const title = candidateLong.length <= 47 ? candidateLong : `${displayName} PUBG ${fpsHeadline}`;
   const description = `PUBG Mobile FPS on ${displayName} (${device.chipset}, ${device.displayRefreshRate}Hz): ${device.maxSupportedFps === 0 ? 'hardware compatibility notes' : `${device.maxSupportedFps} FPS limits`}, thermal curves, battery draw & best settings.`;
@@ -107,10 +107,10 @@ async function CachedDeviceDetailBody({
         image: `${siteUrl}/opengraph-image`,
         datePublished: device.benchmarkDate,
         dateModified: device.benchmarkDate,
-        author: { '@type': 'Organization', name: 'PUBGFrames' },
+        author: { '@type': 'Organization', name: 'Aimrox' },
         publisher: {
           '@type': 'Organization',
-          name: 'PUBGFrames',
+          name: 'Aimrox',
           logo: { '@type': 'ImageObject', url: `${siteUrl}/icon.svg` }
         },
         about: {
@@ -389,7 +389,7 @@ async function CachedDeviceDetailBody({
           </div>
 
           <div className="p-4 rounded-lg bg-[#e2e5ea] text-[14px] text-[#525866] leading-relaxed">
-            Tested on {device.benchmarkDate} ({device.benchmarkSource}). Frame rates vary with software updates and ambient temperature.
+            Tested on {device.benchmarkDate} ({formatBenchmarkSource(device.benchmarkSource)}). Frame rates vary with software updates and ambient temperature.
           </div>
         </div>
       </div>

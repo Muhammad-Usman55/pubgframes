@@ -119,7 +119,7 @@ function findSchemaTypes(blocks) {
 
 async function runSeoAudit() {
   console.log('==========================================================');
-  console.log('   PUBGFRAMES TECHNICAL SEO & GSC READINESS AUDIT SUITE   ');
+  console.log('   AIMROX TECHNICAL SEO & GSC READINESS AUDIT SUITE       ');
   console.log('==========================================================\n');
 
   // 1. Robots.txt validation
@@ -270,7 +270,7 @@ async function runSeoAudit() {
     check(extractCanonicalPath(res.text) === entry.canonical, `${entry.path} self-canonical is ${entry.canonical}`);
 
     const title = extractTitle(res.text);
-    check(title.length > 10 && !title.includes('| PUBGFrames | PUBGFrames'), `${entry.path} title valid without double branding ("${title}")`);
+    check(title.length > 10 && !title.includes('| Aimrox | Aimrox'), `${entry.path} title valid without double branding ("${title}")`);
 
     const desc = extractMetaDescription(res.text);
     check(desc.length >= 40 && desc.length <= 200, `${entry.path} meta description length OK (${desc.length} chars)`);
@@ -302,7 +302,7 @@ async function runSeoAudit() {
     check(!hasNoindexMeta(res.text), `[${sample.label}] ${route} is indexable`);
 
     const title = extractTitle(res.text);
-    check(title.length <= 68 && !title.includes('| PUBGFrames | PUBGFrames'), `[${sample.label}] ${route} title concise (${title.length} chars)`);
+    check(title.length <= 68 && !title.includes('| Aimrox | Aimrox'), `[${sample.label}] ${route} title concise (${title.length} chars)`);
 
     const blocks = extractJsonLdBlocks(res.text);
     const types = findSchemaTypes(blocks);

@@ -7,7 +7,7 @@ import { DEVICES_DATA, getDeviceBySlug } from '@/data/devices';
 import { buildGameDeviceInsights } from '@/lib/gamePageInsights';
 import { getGamePerformance } from '@/lib/gamePerformance';
 import { formatDeviceName } from '@/utils/formatDeviceName';
-import { getSiteUrl } from '@/lib/siteConfig';
+import { formatBenchmarkSource, getSiteUrl } from '@/lib/siteConfig';
 import { AdBanner } from '@/components/AdBanner';
 import { GameLinks } from '@/components/GameLinks';
 import { GamePerformanceResults } from '@/components/GamePerformanceResults';
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ? 'Compatibility'
         : 'Specs & FPS';
 
-  // Keep under ~47 chars before ` | PUBGFrames` template suffix so rendered SERP titles fit cleanly <= 60 chars
+  // Keep under ~47 chars before ` | Aimrox` template suffix so rendered SERP titles fit cleanly <= 60 chars
   const fullNameTitle = `${name} ${game.name} ${fpsLabel}`;
   const shortTitle = `${name} ${game.shortName} ${fpsLabel}`;
   const title = fullNameTitle.length <= 47 ? fullNameTitle : shortTitle;
@@ -127,10 +127,10 @@ async function CachedGameDeviceBody({
         image: `${siteUrl}/opengraph-image`,
         datePublished: device.benchmarkDate,
         dateModified: device.benchmarkDate,
-        author: { '@type': 'Organization', name: 'PUBGFrames' },
+        author: { '@type': 'Organization', name: 'Aimrox' },
         publisher: {
           '@type': 'Organization',
-          name: 'PUBGFrames',
+          name: 'Aimrox',
           logo: { '@type': 'ImageObject', url: `${siteUrl}/icon.svg` }
         },
         about: {
@@ -311,7 +311,7 @@ async function CachedGameDeviceBody({
           </div>
 
           <div className="p-4 rounded-lg bg-[#e2e5ea] text-[14px] text-[#525866] leading-relaxed">
-            Cataloged on {device.benchmarkDate} ({device.benchmarkSource}). Frame rates vary with software updates and ambient temperature.
+            Cataloged on {device.benchmarkDate} ({formatBenchmarkSource(device.benchmarkSource)}). Frame rates vary with software updates and ambient temperature.
           </div>
         </div>
       </section>

@@ -21,7 +21,7 @@ export function PrivacyPolicyContent() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">1. Information we collect &amp; zero game credentials</h2>
           <p>
-            PUBGFrames operates as an informational smartphone gaming performance reference across PUBG Mobile and 12 additional mobile games. We never ask for, access, store, or process any game Player ID, account password, payment information, or third-party game logins.
+            Aimrox operates as an informational smartphone gaming performance reference across PUBG Mobile and 12 additional mobile games. We never ask for, access, store, or process any game Player ID, account password, payment information, or third-party game logins.
           </p>
           <p>
             When you use our benchmark submission or contact form, we store only the details you voluntarily provide (name, email address, device model, and message) solely to review your request and respond.
@@ -31,7 +31,7 @@ export function PrivacyPolicyContent() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">2. Google AdSense &amp; third-party advertising cookies</h2>
           <p>
-            PUBGFrames may display advertisements served by Google AdSense and its certified ad-technology partners. Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a visitor&apos;s prior visits to PUBGFrames or other websites across the Internet.
+            Aimrox may display advertisements served by Google AdSense and its certified ad-technology partners. Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a visitor&apos;s prior visits to Aimrox or other websites across the Internet.
           </p>
           <p>
             Google&apos;s use of advertising cookies enables Google and its partners to serve personalized ads to visitors based on their browsing history. You may opt out of personalized advertising at any time by visiting{' '}
@@ -96,7 +96,7 @@ export function PrivacyPolicyContent() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">5. Children&apos;s privacy</h2>
           <p>
-            PUBGFrames does not knowingly collect personally identifiable information from children under the age of 13. If you believe a child has submitted personal details through our contact form, please notify us immediately so we can delete those records.
+            Aimrox does not knowingly collect personally identifiable information from children under the age of 13. If you believe a child has submitted personal details through our contact form, please notify us immediately so we can delete those records.
           </p>
         </section>
 
@@ -108,8 +108,8 @@ export function PrivacyPolicyContent() {
               Contact page
             </Link>{' '}
             or email{' '}
-            <a href="mailto:privacy@pubgframes.com" className="font-medium text-[#0b0c0e] hover:underline">
-              privacy@pubgframes.com
+            <a href="mailto:privacy@aimrox.xyz" className="font-medium text-[#0b0c0e] hover:underline">
+              privacy@aimrox.xyz
             </a>.
           </p>
         </section>

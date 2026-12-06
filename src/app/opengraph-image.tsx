@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { DEVICES_DATA } from '@/data/devices';
 import { GAMES } from '@/lib/games';
 
-export const alt = 'PUBGFrames — Multi-Game Mobile FPS & Hardware Telemetry Database';
+export const alt = 'Aimrox — Multi-Game Mobile FPS & Hardware Telemetry Database';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -34,8 +34,8 @@ export default function OpenGraphImage() {
             <circle cx="32" cy="34" r="2.2" fill="#1f2de6" />
           </svg>
           <div style={{ display: 'flex', fontSize: '32px', fontWeight: 700, letterSpacing: '-0.02em' }}>
-            <span>PUBG</span>
-            <span style={{ color: '#60a5fa' }}>Frames</span>
+            <span>Aim</span>
+            <span style={{ color: '#60a5fa' }}>rox</span>
           </div>
         </div>
 

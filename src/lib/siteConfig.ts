@@ -88,5 +88,12 @@ export function getSiteUrl(): string {
     return `https://${vercelPreview}`;
   }
 
-  return 'https://pubgframes.vercel.app';
+  return 'http://www.aimrox.xyz';
+}
+
+/** Normalizes catalog benchmark provenance labels to Aimrox branding. */
+export function formatBenchmarkSource(source?: string | null): string {
+  const clean = (source || '').trim();
+  if (!clean) return 'Aimrox Global Hardware Matrix';
+  return clean.replace(/PUBGFrames/gi, 'Aimrox');
 }

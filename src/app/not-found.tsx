@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 export const metadata: Metadata = {
-  title: 'Page Not Found — PUBGFrames',
+  title: 'Page Not Found — Aimrox',
   description: 'The requested phone benchmark, game page, or guide could not be found.',
   robots: {
     index: false,

@@ -34,8 +34,8 @@ const googleTagId = getGoogleTagId();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'PUBGFrames — Mobile Game FPS Checker & Hardware Database',
-    template: '%s | PUBGFrames'
+    default: 'Aimrox — Mobile Game FPS Checker & Hardware Database',
+    template: '%s | Aimrox'
   },
   description:
     'Look up Verified PUBG Mobile FPS profiles plus Hardware-Based FPS across Call of Duty Mobile, Free Fire, Mobile Legends, Wild Rift, Pokémon UNITE & 2,435+ phones.',
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
     'League of Legends Wild Rift 120 FPS',
     'Pokemon UNITE 60 FPS Checker'
   ],
-  authors: [{ name: 'PUBGFrames Hardware Lab' }],
-  creator: 'PUBGFrames',
-  publisher: 'PUBGFrames',
+  authors: [{ name: 'Aimrox Hardware Lab' }],
+  creator: 'Aimrox',
+  publisher: 'Aimrox',
   formatDetection: {
     email: false,
     address: false,
@@ -67,14 +67,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
-    siteName: 'PUBGFrames',
-    title: 'PUBGFrames — Mobile Game FPS Checker & Hardware Database',
+    siteName: 'Aimrox',
+    title: 'Aimrox — Mobile Game FPS Checker & Hardware Database',
     description:
       'Verified PUBG Mobile FPS profiles plus Hardware-Based FPS across 13 mobile games and 2,435+ phones and tablets.'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PUBGFrames — Mobile Game FPS Checker & Hardware Database',
+    title: 'Aimrox — Mobile Game FPS Checker & Hardware Database',
     description:
       'Verified PUBG FPS profiles plus Hardware-Based FPS across 13 mobile games and 2,435+ devices.'
   },
@@ -134,13 +134,13 @@ export default function RootLayout({
         '@type': 'WebSite',
         '@id': `${siteUrl}/#website`,
         url: siteUrl,
-        name: 'PUBGFrames',
+        name: 'Aimrox',
         description:
           'Multi-game mobile FPS benchmark, thermal stability, and smartphone hardware database for 2,435+ phones and tablets across 13 games',
         publisher: {
           '@type': 'Organization',
           '@id': `${siteUrl}/#organization`,
-          name: 'PUBGFrames',
+          name: 'Aimrox',
           url: siteUrl,
           logo: {
             '@type': 'ImageObject',
@@ -161,7 +161,7 @@ export default function RootLayout({
       {
         '@type': 'WebApplication',
         '@id': `${siteUrl}/#webapp`,
-        name: 'PUBGFrames FPS Checker',
+        name: 'Aimrox FPS Checker',
         url: siteUrl,
         applicationCategory: 'GameApplication',
         operatingSystem: 'Android, iOS',

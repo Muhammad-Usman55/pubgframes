@@ -6,7 +6,7 @@ import { getSiteUrl } from '@/lib/siteConfig';
 
 const title = 'Fair Use & Benchmark Disclaimer';
 const description =
-  'Official legal disclaimer, multi-game trademark notices, and Verified vs. Hardware-Based FPS accuracy statements for PUBGFrames.';
+  'Official legal disclaimer, multi-game trademark notices, and Verified vs. Hardware-Based FPS accuracy statements for Aimrox.';
 
 export const metadata: Metadata = {
   title,
@@ -68,7 +68,7 @@ export default function DisclaimerPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[#0b0c0e]">1. Independent platform statement</h2>
           <p>
-            PUBGFrames is an independent smartphone gaming performance information platform. PUBGFrames is not affiliated, associated, authorized, endorsed by, or in any way officially connected with Krafton, Tencent Games, Level Infinite, Activision, Garena, NetEase Games, MoreFun Studios, Axlebolt, Critical Force, Epic Games, HoYoverse, Moonton, Riot Games, or The Pokémon Company.
+            Aimrox is an independent smartphone gaming performance information platform. Aimrox is not affiliated, associated, authorized, endorsed by, or in any way officially connected with Krafton, Tencent Games, Level Infinite, Activision, Garena, NetEase Games, MoreFun Studios, Axlebolt, Critical Force, Epic Games, HoYoverse, Moonton, Riot Games, or The Pokémon Company.
           </p>
         </section>
 

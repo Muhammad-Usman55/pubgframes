@@ -119,7 +119,7 @@ async function CachedGuideArticleBody({ slug }: { slug: string }) {
         },
         publisher: {
           '@type': 'Organization',
-          name: 'PUBGFrames',
+          name: 'Aimrox',
           logo: {
             '@type': 'ImageObject',
             url: `${siteUrl}/icon.svg`

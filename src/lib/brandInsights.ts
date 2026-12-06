@@ -56,7 +56,7 @@ export function buildBrandGamingSummary(
   const chipText = topChipsets.length > 0 ? ` powered primarily by ${topChipsets.join(', ')}` : '';
   const editorialSummary =
     devices.length < INDEXABLE_BRAND_MIN_DEVICES
-      ? `${brandName} currently has ${devices.length} cataloged ${devices.length === 1 ? 'model' : 'models'} in the PUBGFrames database${chipText}, peaking at ${topFps > 0 ? `${topFps} FPS` : 'basic compatibility'} in ${gameLabel}. Open an individual phone card below for complete preset limits, gyroscope hardware status, and thermal ratings.`
+      ? `${brandName} currently has ${devices.length} cataloged ${devices.length === 1 ? 'model' : 'models'} in the Aimrox database${chipText}, peaking at ${topFps > 0 ? `${topFps} FPS` : 'basic compatibility'} in ${gameLabel}. Open an individual phone card below for complete preset limits, gyroscope hardware status, and thermal ratings.`
       : `${brandName} spans ${devices.length} cataloged smartphones and tablets${chipText}. Across ${gameLabel}, ${highFpsCount} ${brandName} ${highFpsCount === 1 ? 'model supports' : 'models support'} 90–${topFps} FPS smoothness on panels reaching ${maxRefreshHz}Hz, ${coolingSystemsCount} feature dedicated vapor-chamber or active cooling, and ${hardwareGyroCount} carry physical Hardware Gyroscope sensors for low-latency aiming.`;
 
   return {

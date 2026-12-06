@@ -34,7 +34,7 @@ async function fetchRoute(route) {
 
 async function runQA() {
   console.log('====================================================');
-  console.log('   PUBGFRAMES AUTOMATED COMPREHENSIVE QA TEST SUITE  ');
+  console.log('   AIMROX AUTOMATED COMPREHENSIVE QA TEST SUITE      ');
   console.log('====================================================\n');
 
   // 1. Core Pages Verification
@@ -46,7 +46,7 @@ async function runQA() {
     { path: '/fps-checker', checkText: 'FPS' },
     { path: '/guides', checkText: 'Guides' },
     { path: '/guides/best-smartphones-for-pubg-mobile', checkText: 'PUBG' },
-    { path: '/about', checkText: 'PUBGFrames' },
+    { path: '/about', checkText: 'Aimrox' },
     { path: '/contact', checkText: 'Contact' },
     { path: '/disclaimer', checkText: 'Disclaimer' },
     { path: '/games', checkText: 'Choose your game' },

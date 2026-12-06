@@ -3,8 +3,8 @@ import { DEVICES_DATA } from '@/data/devices';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'PUBGFrames — Mobile Gaming FPS & Hardware Database',
-    short_name: 'PUBGFrames',
+    name: 'Aimrox — Mobile Gaming FPS & Hardware Database',
+    short_name: 'Aimrox',
     description:
       `Look up Verified PUBG Mobile FPS profiles plus Hardware-Based FPS across Call of Duty Mobile, Free Fire, Mobile Legends, Wild Rift, Pokémon UNITE & ${DEVICES_DATA.length.toLocaleString()}+ phones.`,
     start_url: '/',

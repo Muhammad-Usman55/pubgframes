@@ -8,7 +8,7 @@ import { SiteQuickLinks } from '@/components/SiteQuickLinks';
 
 const title = 'About Us & Benchmarking Methodology';
 const description =
-  'Learn how PUBGFrames tests and documents Verified PUBG Mobile FPS profiles, Hardware-Based FPS across 13 mobile games, thermal throttling, and editorial standards.';
+  'Learn how Aimrox tests and documents Verified PUBG Mobile FPS profiles, Hardware-Based FPS across 13 mobile games, thermal throttling, and editorial standards.';
 
 export const metadata: Metadata = {
   title,
@@ -62,10 +62,10 @@ export default function AboutPage() {
           <span className="text-[#0b0c0e] font-medium">About</span>
         </nav>
         <h1 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.025em] text-[#0b0c0e] leading-tight">
-          About PUBGFrames
+          About Aimrox
         </h1>
         <p className="text-[17px] text-[#3d4350] leading-relaxed max-w-[58ch]">
-          PUBGFrames is an independent mobile gaming performance publication covering Verified PUBG Mobile FPS profiles alongside Hardware-Based FPS across {GAMES.length} top competitive titles. Our goal is simple: give players honest frame-rate limits, thermal throttling expectations, and side-by-side hardware comparisons before buying a phone or queuing into ranked matches.
+          Aimrox is an independent mobile gaming performance publication covering Verified PUBG Mobile FPS profiles alongside Hardware-Based FPS across {GAMES.length} top competitive titles. Our goal is simple: give players honest frame-rate limits, thermal throttling expectations, and side-by-side hardware comparisons before buying a phone or queuing into ranked matches.
         </p>
       </div>
 
@@ -126,7 +126,7 @@ export default function AboutPage() {
       <div className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea] space-y-3">
         <h2 className="text-xl font-semibold text-[#0b0c0e]">Editorial transparency &amp; corrections</h2>
         <p className="text-[15px] text-[#3d4350] leading-relaxed">
-          PUBGFrames does not accept payment from smartphone brands to inflate FPS ratings, and we never distribute APK patches or GFX tools. Game updates (such as PUBG Mobile 3.x patches) periodically whitelist newer chipsets for 90 or 120 FPS; if you observe a newly unlocked frame rate option on official firmware, submit your findings via our{' '}
+          Aimrox does not accept payment from smartphone brands to inflate FPS ratings, and we never distribute APK patches or GFX tools. Game updates (such as PUBG Mobile 3.x patches) periodically whitelist newer chipsets for 90 or 120 FPS; if you observe a newly unlocked frame rate option on official firmware, submit your findings via our{' '}
           <Link href="/contact" className="text-[#1f2de6] hover:underline font-medium">
             Contact &amp; Benchmark Submissions
           </Link>{' '}

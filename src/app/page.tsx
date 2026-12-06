@@ -14,12 +14,12 @@ export const metadata: Metadata = {
   description:
     'Check Verified PUBG Mobile FPS profiles plus Hardware-Based FPS for COD Mobile, Free Fire, MLBB, Wild Rift & 13 mobile games across 2,435+ phones.',
   openGraph: {
-    title: 'Mobile Game FPS Checkers across 13 Titles | PUBGFrames',
+    title: 'Mobile Game FPS Checkers across 13 Titles | Aimrox',
     description: 'Verified PUBG Mobile profiles plus COD Mobile, Free Fire, Blood Strike, Mobile Legends, Wild Rift, Pokémon UNITE & Genshin Impact Hardware-Based FPS.',
     url: '/'
   },
   twitter: {
-    title: 'Mobile Game FPS Checkers across 13 Titles | PUBGFrames',
+    title: 'Mobile Game FPS Checkers across 13 Titles | Aimrox',
     description: 'Verified PUBG Mobile profiles plus COD Mobile, Free Fire, Blood Strike, Mobile Legends, Wild Rift, Pokémon UNITE & Genshin Impact Hardware-Based FPS.'
   },
   alternates: {

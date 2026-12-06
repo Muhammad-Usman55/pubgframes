@@ -4,7 +4,7 @@ import { getSiteUrl } from '@/lib/siteConfig';
 
 const title = 'Privacy Policy';
 const description =
-  'PUBGFrames Privacy Policy covering Google AdSense cookies, DART opt-out options, analytics telemetry, GDPR/CCPA rights, and zero game-login standards.';
+  'Aimrox Privacy Policy covering Google AdSense cookies, DART opt-out options, analytics telemetry, GDPR/CCPA rights, and zero game-login standards.';
 
 export const metadata: Metadata = {
   title,
