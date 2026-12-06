@@ -8,6 +8,25 @@ const require = createRequire(import.meta.url);
 const projectRoot = process.cwd();
 const srcRoot = path.join(projectRoot, 'src');
 
+// Load .env files in Next.js precedence when run directly via `node` during Hostinger/Node prebuild
+// without overriding variables already injected by the hosting control panel.
+for (const envFile of ['.env.production.local', '.env.production', '.env.local', '.env']) {
+  const fullEnvPath = path.join(projectRoot, envFile);
+  if (!fs.existsSync(fullEnvPath)) continue;
+  const lines = fs.readFileSync(fullEnvPath, 'utf8').split(/\r?\n/);
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eqIndex = line.indexOf('=');
+    if (eqIndex <= 0) continue;
+    const key = line.slice(0, eqIndex).trim();
+    const val = line.slice(eqIndex + 1).trim().replace(/^['"]|['"]$/g, '');
+    if (key && !(key in process.env)) {
+      process.env[key] = val;
+    }
+  }
+}
+
 const originalResolveFilename = Module._resolveFilename;
 Module._resolveFilename = function (request, parent, isMain, options) {
   if (typeof request === 'string' && request.startsWith('@/')) {

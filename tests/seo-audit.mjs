@@ -31,6 +31,7 @@ require.extensions['.ts'] = (mod, filename) =>
 const { DEVICES_DATA, getBrandDirectory } = require('../src/data/devices.ts');
 const { GAMES } = require('../src/lib/games.ts');
 const { INDEXABLE_BRAND_MIN_DEVICES } = require('../src/lib/brandInsights.ts');
+const { getSiteUrl } = require('../src/lib/siteConfig.ts');
 
 const BASE_URL = process.env.TEST_BASE_URL || 'http://127.0.0.1:3100';
 
@@ -129,12 +130,13 @@ async function runSeoAudit() {
   check(/Allow:\s*\//i.test(robots.text), 'robots.txt explicitly sets Allow: /');
   check(/Disallow:\s*\/api\//i.test(robots.text), 'robots.txt blocks /api/ endpoints');
   check(!/Disallow:\s*\/_next\//i.test(robots.text), 'robots.txt does not block /_next/ assets');
+  const expectedSiteUrl = getSiteUrl();
   const expectedRobotsSitemaps = [
-    'https://pubgframes.vercel.app/sitemap-core.xml',
-    'https://pubgframes.vercel.app/devices/sitemap.xml',
-    'https://pubgframes.vercel.app/guides/sitemap.xml',
+    `${expectedSiteUrl}/sitemap-core.xml`,
+    `${expectedSiteUrl}/devices/sitemap.xml`,
+    `${expectedSiteUrl}/guides/sitemap.xml`,
     ...GAMES.filter((g) => g.slug !== 'pubg-mobile').map(
-      (g) => `https://pubgframes.vercel.app/games/sitemaps/${g.slug}.xml`
+      (g) => `${expectedSiteUrl}/games/sitemaps/${g.slug}.xml`
     )
   ];
   for (const sitemapUrl of expectedRobotsSitemaps) {

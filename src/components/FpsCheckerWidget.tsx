@@ -7,6 +7,7 @@ import { ALL_BRANDS, DEVICES_DATA, calculateFps, getThermalThrottledFps } from '
 import { searchDevicesWithFuzzy, prewarmDeviceSearchIndex } from '@/utils/fuzzySearch';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 import { trackSearchQuery } from '@/lib/analytics';
+import { getSiteUrl } from '@/lib/siteConfig';
 import { DeviceInfo, GraphicsTier } from '@/types/device';
 import { FpsGauge } from './FpsGauge';
 import { GamePerformanceResults } from './GamePerformanceResults';
@@ -193,7 +194,7 @@ export const FpsCheckerWidget = ({
     if (!selectedDevice || !selectedFullName) return;
     soundEffects.playClick();
     const shareUrl =
-      typeof window !== 'undefined' ? window.location.origin : 'https://pubgframes.vercel.app';
+      typeof window !== 'undefined' ? window.location.origin : getSiteUrl();
     const presetSummary = game.modes.flatMap((mode) => game.presets.map((preset) => {
       const result = getGamePerformance(selectedDevice, selectedGame, preset, mode);
       const fps = result.fps === null ? 'Estimate unavailable' : result.confidence === 'Unsupported' ? 'Unsupported' : `${result.fps} FPS`;

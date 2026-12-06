@@ -1,8 +1,11 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' as const } : {}),
+  compress: true,
   cacheComponents: true,
   partialPrefetching: true,
+  cacheMaxMemorySize: 32 * 1024 * 1024,
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp']
@@ -47,7 +50,13 @@ const nextConfig: NextConfig = {
           { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
           { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }
         ]
-      }
+      },
+      ...['/icon.svg', '/manifest.webmanifest', '/opengraph-image'].map((source) => ({
+        source,
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }
+        ]
+      }))
     ];
   },
   async redirects() {

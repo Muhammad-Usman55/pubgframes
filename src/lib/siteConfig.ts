@@ -66,14 +66,16 @@ export function getGoogleTagId(): string | null {
 }
 
 export function getSiteUrl(): string {
-  const configured = (
-    (process.env.NEXT_PUBLIC_SITE_URL || '').trim() || readConfigEnv('NEXT_PUBLIC_SITE_URL')
+  const rawConfigured = (
+    (process.env.NEXT_PUBLIC_SITE_URL || '').trim() ||
+    readConfigEnv('NEXT_PUBLIC_SITE_URL') ||
+    readConfigEnv('SITE_URL')
   )
     .replace(/^['"]|['"]$/g, '')
-    .replace(/\/$/, '');
+    .replace(/\/+$/, '');
 
-  if (configured && !configured.includes('localhost')) {
-    return configured;
+  if (rawConfigured && !rawConfigured.includes('localhost')) {
+    return /^https?:\/\//i.test(rawConfigured) ? rawConfigured : `https://${rawConfigured}`;
   }
 
   const vercelProd = readConfigEnv('VERCEL_PROJECT_PRODUCTION_URL');
