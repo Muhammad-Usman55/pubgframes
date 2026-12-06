@@ -65,6 +65,8 @@ export function getGoogleTagId(): string | null {
   return DEFAULT_GOOGLE_TAG_ID;
 }
 
+const DEPRECATED_SITE_HOST_RE = /(?:localhost|127\.0\.0\.1|pubgframes\.vercel\.app)/i;
+
 export function getSiteUrl(): string {
   const rawConfigured = (
     (process.env.NEXT_PUBLIC_SITE_URL || '').trim() ||
@@ -74,21 +76,21 @@ export function getSiteUrl(): string {
     .replace(/^['"]|['"]$/g, '')
     .replace(/\/+$/, '');
 
-  if (rawConfigured && !rawConfigured.includes('localhost')) {
+  if (rawConfigured && !DEPRECATED_SITE_HOST_RE.test(rawConfigured)) {
     return /^https?:\/\//i.test(rawConfigured) ? rawConfigured : `https://${rawConfigured}`;
   }
 
   const vercelProd = readConfigEnv('VERCEL_PROJECT_PRODUCTION_URL');
-  if (vercelProd) {
+  if (vercelProd && !DEPRECATED_SITE_HOST_RE.test(vercelProd)) {
     return `https://${vercelProd}`;
   }
 
   const vercelPreview = readConfigEnv('VERCEL_URL');
-  if (vercelPreview) {
+  if (vercelPreview && !DEPRECATED_SITE_HOST_RE.test(vercelPreview)) {
     return `https://${vercelPreview}`;
   }
 
-  return 'http://www.aimrox.xyz';
+  return 'https://www.aimrox.xyz';
 }
 
 /** Normalizes catalog benchmark provenance labels to Aimrox branding. */

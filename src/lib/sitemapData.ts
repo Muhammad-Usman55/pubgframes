@@ -4,7 +4,7 @@ import { GUIDES_DATA } from '@/data/guides';
 import { GAMES, gameDeviceUrl, type GameSlug } from '@/lib/games';
 import { INDEXABLE_BRAND_MIN_DEVICES } from '@/lib/brandInsights';
 
-export const CATALOG_LAST_MODIFIED_DATE = '2026-12-05';
+export const CATALOG_LAST_MODIFIED_DATE = '2026-12-06';
 const CATALOG_LAST_MODIFIED = new Date(`${CATALOG_LAST_MODIFIED_DATE}T00:00:00.000Z`);
 
 function escapeXml(value: string): string {

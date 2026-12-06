@@ -118,13 +118,14 @@ writePublicFile(
 );
 
 const childSitemapUrls = [
+  `${baseUrl}/sitemap-index.xml`,
   `${baseUrl}/sitemap-core.xml`,
   `${baseUrl}/devices/sitemap.xml`,
   `${baseUrl}/guides/sitemap.xml`,
   ...gameSitemapIndexEntries.map(({ url }) => url)
 ];
 
-// Advertise the 15 non-overlapping category/game sitemaps directly in robots.txt.
+// Advertise the master sitemap index and 15 non-overlapping category/game sitemaps in robots.txt.
 const robotsTxt = [
   'User-agent: *',
   'Allow: /',
