@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp']
   },
+  experimental: {
+    memoryBasedWorkersCount: true,
+    staticGenerationRetryCount: 1,
+    staticGenerationMaxConcurrency: 6,
+    staticGenerationMinPagesPerWorker: 150
+  },
   async headers() {
     const xmlHeaders = [
       { key: 'Content-Type', value: 'application/xml; charset=utf-8' },

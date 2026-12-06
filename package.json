@@ -9,6 +9,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/generate-sitemaps.mjs",
     "build": "next build --webpack",
+    "build:turbo": "next build",
     "start": "next start",
     "lint": "eslint",
     "test:games": "node tests/game-performance.mjs",
