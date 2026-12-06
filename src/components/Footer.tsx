@@ -15,11 +15,11 @@ const FEATURED_DEVICES = [
 
 export const Footer = () => {
   return (
-    <footer className="bg-[#111317] text-[#eef0f3] pt-10 pb-8 sm:pt-14 sm:pb-12 mt-10 sm:mt-16 border-t border-[#1e222b]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-8 sm:space-y-10">
-        <div className="grid grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-8">
+    <footer className="w-full overflow-x-clip bg-[#111317] text-[#eef0f3] pt-10 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:pt-14 lg:pb-12 mt-10 sm:mt-16 border-t border-[#1e222b]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-8 sm:space-y-10 min-w-0">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-4 gap-y-7 sm:gap-8 min-w-0">
           {/* Brand Summary */}
-          <div className="col-span-2 lg:col-span-3 space-y-4">
+          <div className="col-span-2 lg:col-span-3 space-y-4 min-w-0">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" aria-hidden="true">
                 <rect x="2" y="2" width="32" height="32" rx="6" fill="#ffffff" />
@@ -50,7 +50,7 @@ export const Footer = () => {
           </div>
 
           {/* All Supported Games (2-col compact grid) */}
-          <div className="col-span-2 lg:col-span-3 space-y-3">
+          <div className="col-span-2 lg:col-span-3 space-y-3 min-w-0">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-sm sm:text-base font-semibold text-white">
                 All {GAMES.length} Games
@@ -74,7 +74,7 @@ export const Footer = () => {
           </div>
 
           {/* Popular & Latest Flagships */}
-          <div className="col-span-2 sm:col-span-1 lg:col-span-2 space-y-3">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-2 space-y-3 min-w-0">
             <h2 className="text-sm sm:text-base font-semibold text-white">Popular Phones</h2>
             <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2 text-sm text-[#c5cbd4]">
               {FEATURED_DEVICES.map((device) => (
@@ -91,7 +91,7 @@ export const Footer = () => {
           </div>
 
           {/* Tools & Resources */}
-          <div className="col-span-1 lg:col-span-2 space-y-3">
+          <div className="col-span-1 lg:col-span-2 space-y-3 min-w-0">
             <h2 className="text-sm sm:text-base font-semibold text-white">Tools &amp; Guides</h2>
             <ul className="space-y-2 text-sm text-[#c5cbd4]">
               <li><Link href="/games" className="hover:text-white transition-colors duration-150 inline-block py-0.5">Games Directory</Link></li>
@@ -104,7 +104,7 @@ export const Footer = () => {
           </div>
 
           {/* Info & Legal */}
-          <div className="col-span-1 lg:col-span-2 space-y-3">
+          <div className="col-span-1 lg:col-span-2 space-y-3 min-w-0">
             <h2 className="text-sm sm:text-base font-semibold text-white">Information</h2>
             <ul className="space-y-2 text-sm text-[#c5cbd4]">
               <li><Link href="/about" className="hover:text-white transition-colors duration-150 inline-block py-0.5">About Us</Link></li>
@@ -125,8 +125,8 @@ export const Footer = () => {
         </div>
 
         {/* Bottom row */}
-        <div className="pt-2 border-t border-[#1e222b] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#c5cbd4]">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div className="pt-4 border-t border-[#1e222b] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs sm:text-sm text-[#c5cbd4]">
+          <div className="hidden sm:flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="/about" className="hover:text-white transition-colors duration-150">About</Link>
             <Link href="/games" className="hover:text-white transition-colors duration-150">Games</Link>
             <Link href="/devices" className="hover:text-white transition-colors duration-150">Database</Link>
@@ -135,7 +135,7 @@ export const Footer = () => {
             <Link href="/privacy-policy" className="hover:text-white transition-colors duration-150">Privacy</Link>
             <Link href="/contact" className="hover:text-white transition-colors duration-150">Submit Benchmark</Link>
           </div>
-          <p className="tabular-nums">© 2026 PUBGFrames · {DEVICES_DATA.length.toLocaleString()} Devices · {GAMES.length} Games</p>
+          <p className="tabular-nums text-[#a6aebc]">© 2026 PUBGFrames · {DEVICES_DATA.length.toLocaleString()} Devices · {GAMES.length} Games</p>
         </div>
       </div>
     </footer>
