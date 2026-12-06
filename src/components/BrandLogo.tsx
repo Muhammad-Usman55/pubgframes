@@ -6,14 +6,14 @@ interface BrandLogoProps {
 
 /** Shared PUBGFrames precision FPS tachometer & high-frame-rate emblem + wordmark. */
 export function BrandLogo({ variant = 'light', size = 'md', showTagline = false }: BrandLogoProps) {
-  const iconSize = size === 'sm' ? 'w-7 h-7' : 'w-8 h-8';
+  const iconSize = size === 'sm' ? 'w-7 h-7' : 'w-8 h-8 sm:w-9 sm:h-9';
   const wordmarkColor = variant === 'dark' ? 'text-white' : 'text-[#0b0c0e]';
   const subtextColor = variant === 'dark' ? 'text-[#93c5fd]' : 'text-[#3d4350]';
   const borderStroke = variant === 'dark' ? '#2e3852' : '#1f2937';
 
   return (
-    <span className="inline-flex items-center gap-2.5 shrink-0">
-      <svg viewBox="0 0 64 64" className={iconSize} fill="none" aria-hidden="true">
+    <span className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0">
+      <svg viewBox="0 0 64 64" className={`${iconSize} rounded-lg`} fill="none" aria-hidden="true">
         {/* Stealth Obsidian Badge */}
         <rect x="2" y="2" width="60" height="60" rx="16" fill="#0d1017" />
         <rect
@@ -72,7 +72,7 @@ export function BrandLogo({ variant = 'light', size = 'md', showTagline = false 
       </svg>
 
       <span className="flex flex-col leading-none">
-        <span className={`text-xl font-semibold tracking-[-0.025em] ${wordmarkColor}`}>
+        <span className={`text-[18px] sm:text-xl font-semibold tracking-[-0.025em] ${wordmarkColor}`}>
           PUBG<span className={variant === 'dark' ? 'text-[#60a5fa]' : 'text-[#1f2de6]'}>Frames</span>
         </span>
         {showTagline && (
