@@ -35,7 +35,7 @@ export function resolveAdSenseSlot(slot?: string): string | null {
 }
 
 const DEFAULT_GA_MEASUREMENT_ID = 'G-FEZB4X2HVC';
-const DEFAULT_GOOGLE_SITE_VERIFICATION = '1_eR-BQXU2XK2n7seIS1-BRwE6GLcvwSDC5us33FzOc';
+const DEPRECATED_VERCEL_GSC_TOKEN = '1_eR-BQXU2XK2n7seIS1-BRwE6GLcvwSDC5us33FzOc';
 const DEFAULT_GOOGLE_TAG_ID = 'GTM-M75M9WZM';
 
 export function getGaMeasurementId(): string | null {
@@ -49,10 +49,10 @@ export function getGoogleSiteVerification(): string | null {
   const rawGoogleVerification =
     (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '').trim().replace(/^['"]|['"]$/g, '') ||
     readConfigEnv('NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION');
-  if (rawGoogleVerification.length >= 10) {
+  if (rawGoogleVerification.length >= 10 && rawGoogleVerification !== DEPRECATED_VERCEL_GSC_TOKEN) {
     return rawGoogleVerification;
   }
-  return DEFAULT_GOOGLE_SITE_VERIFICATION;
+  return null;
 }
 
 export function getGoogleTagId(): string | null {
