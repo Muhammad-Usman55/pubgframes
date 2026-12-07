@@ -97,6 +97,18 @@ const nextConfig: NextConfig = {
 
     return [
       {
+        source: '/',
+        has: [{ type: 'host', value: '.*\\.vercel\\.app' }],
+        destination: 'https://www.aimrox.xyz/',
+        permanent: true
+      },
+      {
+        source: '/:path+',
+        has: [{ type: 'host', value: '.*\\.vercel\\.app' }],
+        destination: 'https://www.aimrox.xyz/:path+',
+        permanent: true
+      },
+      {
         source: '/games/sitemap.xml',
         destination: '/sitemap-index.xml',
         permanent: true
