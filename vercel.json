@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://www.aimrox.xyz/:path*",
+      "statusCode": 301
+    }
+  ]
+}
