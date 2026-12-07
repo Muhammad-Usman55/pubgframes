@@ -1,8 +1,13 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
-      "destination": "https://www.aimrox.xyz/:path*",
+      "source": "/",
+      "destination": "https://www.aimrox.xyz/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path+",
+      "destination": "https://www.aimrox.xyz/:path+",
       "statusCode": 301
     }
   ]
