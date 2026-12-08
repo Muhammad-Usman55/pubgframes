@@ -32,7 +32,9 @@ const nextConfig: NextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }
         ]
       },
-      ...['/sitemap.xml', '/sitemap-index.xml'].map((source) => ({ source, headers: xmlHeaders })),
+      ...['/sitemap.xml', '/sitemap-index.xml', '/sitemap-core.xml', '/devices/sitemap.xml', '/guides/sitemap.xml', '/games/sitemaps/:slug'].map(
+        (source) => ({ source, headers: xmlHeaders })
+      ),
       {
         source: '/robots.txt',
         headers: [
@@ -108,27 +110,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/games/sitemap.xml',
-        destination: '/sitemap.xml',
-        permanent: true
-      },
-      {
-        source: '/sitemap-core.xml',
-        destination: '/sitemap.xml',
-        permanent: true
-      },
-      {
-        source: '/devices/sitemap.xml',
-        destination: '/sitemap.xml',
-        permanent: true
-      },
-      {
-        source: '/guides/sitemap.xml',
-        destination: '/sitemap.xml',
-        permanent: true
-      },
-      {
-        source: '/games/sitemaps/:slug',
-        destination: '/sitemap.xml',
+        destination: '/sitemap-index.xml',
         permanent: true
       },
       ...brandAliases.flatMap(([alias, target]) => [

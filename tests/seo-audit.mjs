@@ -131,23 +131,43 @@ async function runSeoAudit() {
   check(/Disallow:\s*\/api\//i.test(robots.text), 'robots.txt blocks /api/ endpoints');
   check(!/Disallow:\s*\/_next\//i.test(robots.text), 'robots.txt does not block /_next/ assets');
   const expectedSiteUrl = getSiteUrl();
-  check(
-    robots.text.includes(`Sitemap: ${expectedSiteUrl}/sitemap.xml`),
-    'robots.txt advertises unified /sitemap.xml'
-  );
+  const expectedRobotsSitemaps = [
+    `${expectedSiteUrl}/sitemap-core.xml`,
+    `${expectedSiteUrl}/devices/sitemap.xml`,
+    `${expectedSiteUrl}/guides/sitemap.xml`,
+    ...GAMES.filter((g) => g.slug !== 'pubg-mobile').map(
+      (g) => `${expectedSiteUrl}/games/sitemaps/${g.slug}.xml`
+    )
+  ];
+  for (const sitemapUrl of expectedRobotsSitemaps) {
+    check(
+      robots.text.includes(`Sitemap: ${sitemapUrl}`),
+      `robots.txt advertises ${new URL(sitemapUrl).pathname}`
+    );
+  }
   check(
     !robots.text.includes('/games/sitemap.xml'),
-    'robots.txt no longer advertises legacy /games/sitemap.xml'
+    'robots.txt no longer advertises legacy monolithic /games/sitemap.xml'
   );
 
-  // 2. Unified XML Sitemap & Index Validation
-  console.log('\n--- 2. Unified XML Sitemap & Index Validation ---');
+  // 2. Sharded XML Sitemap Index & Child Validation
+  console.log('\n--- 2. XML Sitemap Index & Sharded Sitemaps ---');
   const sitemapIndex = await fetchRaw('/sitemap-index.xml');
   check(sitemapIndex.status === 200, '/sitemap-index.xml returns HTTP 200');
   const indexLocs = [...sitemapIndex.text.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) =>
     new URL(m[1]).pathname
   );
-  check(indexLocs.includes('/sitemap.xml'), 'sitemap-index includes /sitemap.xml');
+  check(indexLocs.includes('/sitemap-core.xml'), 'sitemap-index includes /sitemap-core.xml');
+  check(indexLocs.includes('/devices/sitemap.xml'), 'sitemap-index includes /devices/sitemap.xml');
+  check(indexLocs.includes('/guides/sitemap.xml'), 'sitemap-index includes /guides/sitemap.xml');
+
+  const estimatedGames = GAMES.filter((g) => g.slug !== 'pubg-mobile');
+  for (const game of estimatedGames) {
+    check(
+      indexLocs.includes(`/games/sitemaps/${game.slug}.xml`),
+      `sitemap-index includes shard /games/sitemaps/${game.slug}.xml`
+    );
+  }
 
   const missingAntutuDevices = DEVICES_DATA.filter((d) => !d.antutuScore || d.antutuScore <= 0);
   const missingAntutuPaths = new Set(
@@ -156,63 +176,66 @@ async function runSeoAudit() {
   const tinyBrands = getBrandDirectory().filter((b) => b.count < INDEXABLE_BRAND_MIN_DEVICES);
   const tinyBrandSlugs = new Set(tinyBrands.map((b) => b.brandSlug));
 
-  const unifiedRes = await fetchRaw('/sitemap.xml');
-  check(unifiedRes.status === 200, 'Unified /sitemap.xml returns HTTP 200');
-  const contentType = unifiedRes.headers.get('content-type') || '';
-  check(/xml/i.test(contentType), `Unified /sitemap.xml serves XML content-type (${contentType})`);
-
-  const locs = [...unifiedRes.text.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  const byteSize = Buffer.byteLength(unifiedRes.text, 'utf8');
-  check(locs.length > 30000 && locs.length <= 50000, `/sitemap.xml URL count (${locs.length}) within <=50,000 limit`);
-  check(byteSize < 50 * 1024 * 1024, `/sitemap.xml uncompressed size (${byteSize} bytes) < 50MB`);
-
   const allSitemapUrls = new Set();
   const distinctDeviceLastmods = new Set();
-  let duplicatesInSitemap = 0;
-  let leakedPubgDupes = 0;
-  let leakedMissingAntutu = 0;
-  let leakedTinyBrandHubs = 0;
 
-  for (const loc of locs) {
-    if (allSitemapUrls.has(loc)) duplicatesInSitemap++;
-    allSitemapUrls.add(loc);
-    const pathname = new URL(loc).pathname;
-    if (pathname.startsWith('/pubg-mobile/devices') || pathname === '/pubg-mobile/fps-checker') {
-      leakedPubgDupes++;
-    }
-    const parts = pathname.split('/').filter(Boolean);
-    if (parts[0] === 'devices' && parts.length === 2 && tinyBrandSlugs.has(parts[1])) {
-      leakedTinyBrandHubs++;
-    }
-    if (parts.length === 3 && parts[1] === 'devices' && tinyBrandSlugs.has(parts[2])) {
-      leakedTinyBrandHubs++;
-    }
-    if (parts.length === 4 && parts[1] === 'devices' && missingAntutuPaths.has(`${parts[2]}/${parts[3]}`)) {
-      leakedMissingAntutu++;
-    }
-  }
+  for (const shardPath of indexLocs) {
+    const shardRes = await fetchRaw(shardPath);
+    check(shardRes.status === 200, `Child sitemap ${shardPath} returns HTTP 200`);
+    const contentType = shardRes.headers.get('content-type') || '';
+    check(/xml/i.test(contentType), `Child sitemap ${shardPath} serves XML content-type (${contentType})`);
 
-  check(duplicatesInSitemap === 0, '/sitemap.xml has 0 duplicate URLs across global sitemap set');
-  check(leakedPubgDupes === 0, '/sitemap.xml excludes duplicate /pubg-mobile/devices* URLs');
-  check(leakedMissingAntutu === 0, `/sitemap.xml excludes ${missingAntutuPaths.size} low-data noindex devices`);
-  check(leakedTinyBrandHubs === 0, `/sitemap.xml excludes ${tinyBrandSlugs.size} thin (<3 devices) brand hubs`);
+    const locs = [...shardRes.text.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    const byteSize = Buffer.byteLength(shardRes.text, 'utf8');
+    check(locs.length > 0 && locs.length <= 50000, `${shardPath} URL count (${locs.length}) within <=50,000 limit`);
+    check(byteSize < 50 * 1024 * 1024, `${shardPath} uncompressed size (${byteSize} bytes) < 50MB`);
 
-  for (const game of GAMES.filter((g) => g.slug !== 'pubg-mobile')) {
-    check(
-      unifiedRes.text.includes(`/${game.slug}/devices/`),
-      `/sitemap.xml covers all device URLs for ${game.slug}`
-    );
-  }
+    let duplicatesInShard = 0;
+    let leakedPubgDupes = 0;
+    let leakedMissingAntutu = 0;
+    let leakedTinyBrandHubs = 0;
 
-  for (const lm of unifiedRes.text.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) {
-    distinctDeviceLastmods.add(lm[1].slice(0, 10));
+    for (const loc of locs) {
+      if (allSitemapUrls.has(loc)) duplicatesInShard++;
+      allSitemapUrls.add(loc);
+      const pathname = new URL(loc).pathname;
+      if (pathname.startsWith('/pubg-mobile/devices') || pathname === '/pubg-mobile/fps-checker') {
+        leakedPubgDupes++;
+      }
+      if (shardPath === '/devices/sitemap.xml') {
+        const parts = pathname.split('/').filter(Boolean); // ['devices', brand]
+        if (parts.length === 2 && tinyBrandSlugs.has(parts[1])) {
+          leakedTinyBrandHubs++;
+        }
+      }
+      if (shardPath.startsWith('/games/sitemaps/')) {
+        const parts = pathname.split('/').filter(Boolean); // [game, 'devices', brand, model?]
+        if (parts.length === 3 && tinyBrandSlugs.has(parts[2])) {
+          leakedTinyBrandHubs++;
+        }
+        if (parts.length === 4 && missingAntutuPaths.has(`${parts[2]}/${parts[3]}`)) {
+          leakedMissingAntutu++;
+        }
+      }
+    }
+
+    check(duplicatesInShard === 0, `${shardPath} has 0 duplicate URLs across global sitemap set`);
+    check(leakedPubgDupes === 0, `${shardPath} excludes duplicate /pubg-mobile/devices* URLs`);
+    check(leakedMissingAntutu === 0, `${shardPath} excludes ${missingAntutuPaths.size} low-data noindex devices`);
+    check(leakedTinyBrandHubs === 0, `${shardPath} excludes ${tinyBrandSlugs.size} thin (<3 devices) brand hubs`);
+
+    if (shardPath === '/devices/sitemap.xml') {
+      for (const lm of shardRes.text.matchAll(/<lastmod>(.*?)<\/lastmod>/g)) {
+        distinctDeviceLastmods.add(lm[1].slice(0, 10));
+      }
+    }
   }
 
   check(
     distinctDeviceLastmods.size > 1,
-    `Unified /sitemap.xml uses varied per-device <lastmod> dates (${distinctDeviceLastmods.size} distinct dates)`
+    `Device sitemaps use varied per-device <lastmod> dates (${distinctDeviceLastmods.size} distinct dates)`
   );
-  console.log(`  INFO: Total canonical sitemap URLs verified in /sitemap.xml: ${allSitemapUrls.size}`);
+  console.log(`  INFO: Total canonical sitemap URLs verified across ${indexLocs.length} shards: ${allSitemapUrls.size}`);
 
   // 3. Stratified Sample Selection
   const flagship = DEVICES_DATA.find((d) => !d.isUnsupportedHardware && d.antutuScore && d.maxSupportedFps >= 90) ?? DEVICES_DATA[0];
@@ -340,7 +363,7 @@ async function runSeoAudit() {
     { from: '/privacy', to: '/privacy-policy' },
     { from: '/devices/pixel', to: '/devices/google' },
     { from: `/devices/pixel/${googleDevice.slug}`, to: `/devices/google/${googleDevice.slug}` },
-    { from: '/games/sitemap.xml', to: '/sitemap.xml' }
+    { from: '/games/sitemap.xml', to: '/sitemap-index.xml' }
   ];
   for (const r of redirects) {
     const res = await fetchRaw(r.from, { redirect: 'manual' });

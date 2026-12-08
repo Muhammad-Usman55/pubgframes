@@ -2,4 +2,19 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://www.aimrox.xyz/sitemap.xml
+Sitemap: https://www.aimrox.xyz/sitemap-index.xml
+Sitemap: https://www.aimrox.xyz/sitemap-core.xml
+Sitemap: https://www.aimrox.xyz/devices/sitemap.xml
+Sitemap: https://www.aimrox.xyz/guides/sitemap.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/call-of-duty-mobile.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/free-fire.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/blood-strike.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/arena-breakout.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/standoff-2.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/critical-ops.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/fortnite-mobile.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/genshin-impact.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/honkai-star-rail.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/mobile-legends-bang-bang.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/league-of-legends-wild-rift.xml
+Sitemap: https://www.aimrox.xyz/games/sitemaps/pokemon-unite.xml

@@ -51,11 +51,13 @@ require.extensions['.ts'] = function (mod, filename) {
 };
 
 const { getSiteUrl } = require(path.join(srcRoot, 'lib', 'siteConfig.ts'));
+const { GAMES } = require(path.join(srcRoot, 'lib', 'games.ts'));
 const {
   CATALOG_LAST_MODIFIED_DATE,
   getCoreSitemapEntries,
   getDevicesSitemapEntries,
   getGuidesSitemapEntries,
+  getGameSitemapEntries,
   getAllSitemapEntries,
   buildUrlsetXml,
   buildSitemapIndexXml
@@ -65,7 +67,16 @@ const baseUrl = getSiteUrl();
 const coreEntries = getCoreSitemapEntries(baseUrl);
 const devicesCatalogEntries = getDevicesSitemapEntries(baseUrl);
 const guidesCatalogEntries = getGuidesSitemapEntries(baseUrl);
-const allEntries = getAllSitemapEntries(baseUrl);
+
+// Primary `/sitemap.xml` focuses on concise core + guides + PUBG devices (~2.6K URLs, <550 KB),
+// while `/sitemap-index.xml` indexes every sharded sub-sitemap including all 12 per-game sitemaps.
+const rootSummaryEntries = [...coreEntries, ...guidesCatalogEntries, ...devicesCatalogEntries];
+const seenRoot = new Set();
+const dedupedRootEntries = rootSummaryEntries.filter((entry) => {
+  if (seenRoot.has(entry.url)) return false;
+  seenRoot.add(entry.url);
+  return true;
+});
 
 function writePublicFile(relativePath, contents) {
   const fullPath = path.join(projectRoot, 'public', relativePath);
@@ -73,57 +84,61 @@ function writePublicFile(relativePath, contents) {
   fs.writeFileSync(fullPath, contents, 'utf8');
 }
 
-function removePublicPath(relativePath) {
-  const fullPath = path.join(projectRoot, 'public', relativePath);
-  if (fs.existsSync(fullPath)) {
-    fs.rmSync(fullPath, { recursive: true, force: true });
-  }
+// Clean up deprecated monolithic games sitemap if present (migrated to /games/sitemaps/<game>.xml)
+const legacyGamesSitemapPath = path.join(projectRoot, 'public', 'games', 'sitemap.xml');
+if (fs.existsSync(legacyGamesSitemapPath)) {
+  fs.unlinkSync(legacyGamesSitemapPath);
 }
 
-// Remove legacy split sitemap files so every crawler fetches the single unified /sitemap.xml
-for (const legacyPath of [
-  'sitemap-core.xml',
-  path.join('devices', 'sitemap.xml'),
-  path.join('guides', 'sitemap.xml'),
-  path.join('games', 'sitemap.xml'),
-  path.join('games', 'sitemaps')
-]) {
-  removePublicPath(legacyPath);
-}
+writePublicFile('sitemap.xml', buildUrlsetXml(dedupedRootEntries));
+writePublicFile('sitemap-core.xml', buildUrlsetXml(coreEntries));
+writePublicFile('devices/sitemap.xml', buildUrlsetXml(devicesCatalogEntries));
+writePublicFile('guides/sitemap.xml', buildUrlsetXml(guidesCatalogEntries));
 
-// Cleanly remove empty `public/devices`, `public/guides`, `public/games` folders if nothing else remains inside them
-for (const dirName of ['devices', 'guides', 'games']) {
-  const fullDir = path.join(projectRoot, 'public', dirName);
-  if (fs.existsSync(fullDir) && fs.readdirSync(fullDir).length === 0) {
-    fs.rmdirSync(fullDir);
-  }
-}
+const nonPubgGames = GAMES.filter((game) => game.slug !== 'pubg-mobile');
+const gameSitemapIndexEntries = nonPubgGames.map((game) => {
+  const gameEntries = getGameSitemapEntries(baseUrl, game.slug);
+  const relPath = `games/sitemaps/${game.slug}.xml`;
+  writePublicFile(relPath, buildUrlsetXml(gameEntries));
+  return {
+    url: `${baseUrl}/${relPath}`,
+    lastModified: CATALOG_LAST_MODIFIED_DATE,
+    count: gameEntries.length
+  };
+});
 
-// Primary unified `/sitemap.xml` includes core + guides + PUBG devices + all 12 non-PUBG games (~32.1K URLs, well within 50K / 50MB limits)
-writePublicFile('sitemap.xml', buildUrlsetXml(allEntries));
-
-// Keep `/sitemap-index.xml` pointing cleanly to `/sitemap.xml` for backwards compatibility with prior GSC submissions
 writePublicFile(
   'sitemap-index.xml',
-  buildSitemapIndexXml([{ url: `${baseUrl}/sitemap.xml`, lastModified: CATALOG_LAST_MODIFIED_DATE }])
+  buildSitemapIndexXml([
+    { url: `${baseUrl}/sitemap-core.xml`, lastModified: CATALOG_LAST_MODIFIED_DATE },
+    { url: `${baseUrl}/devices/sitemap.xml`, lastModified: CATALOG_LAST_MODIFIED_DATE },
+    { url: `${baseUrl}/guides/sitemap.xml`, lastModified: CATALOG_LAST_MODIFIED_DATE },
+    ...gameSitemapIndexEntries.map(({ url, lastModified }) => ({ url, lastModified }))
+  ])
 );
 
+const childSitemapUrls = [
+  `${baseUrl}/sitemap-index.xml`,
+  `${baseUrl}/sitemap-core.xml`,
+  `${baseUrl}/devices/sitemap.xml`,
+  `${baseUrl}/guides/sitemap.xml`,
+  ...gameSitemapIndexEntries.map(({ url }) => url)
+];
+
+// Advertise the master sitemap index and 15 non-overlapping category/game sitemaps in robots.txt.
 const robotsTxt = [
   'User-agent: *',
   'Allow: /',
   'Disallow: /api/',
   '',
-  `Sitemap: ${baseUrl}/sitemap.xml`,
+  ...childSitemapUrls.map((url) => `Sitemap: ${url}`),
   ''
 ].join('\n');
 
 writePublicFile('robots.txt', robotsTxt);
 
-const nonPubgCount = allEntries.length - new Set([
-  ...coreEntries.map((e) => e.url),
-  ...devicesCatalogEntries.map((e) => e.url),
-  ...guidesCatalogEntries.map((e) => e.url)
-]).size;
+const allEntries = getAllSitemapEntries(baseUrl);
+const totalGameUrls = gameSitemapIndexEntries.reduce((sum, item) => sum + item.count, 0);
 console.log(
-  `Generated unified sitemap for ${baseUrl}: total=${allEntries.length}, core=${coreEntries.length}, devices=${devicesCatalogEntries.length}, guides=${guidesCatalogEntries.length}, additionalGames=${nonPubgCount}`
+  `Generated sharded sitemaps for ${baseUrl}: total=${allEntries.length}, core=${coreEntries.length}, devices=${devicesCatalogEntries.length}, guides=${guidesCatalogEntries.length}, gameShards=${gameSitemapIndexEntries.length} (${totalGameUrls} URLs)`
 );
