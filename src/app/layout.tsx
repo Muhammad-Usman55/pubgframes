@@ -148,14 +148,6 @@ export default function RootLayout({
             width: 512,
             height: 512
           }
-        },
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: {
-            '@type': 'EntryPoint',
-            urlTemplate: `${siteUrl}/devices?q={search_term_string}`
-          },
-          'query-input': 'required name=search_term_string'
         }
       },
       {
