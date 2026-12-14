@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { GAMES, getGame, gameDeviceUrl } from '@/lib/games';
 import { formatGameConfidenceLabel, getGamePerformance } from '@/lib/gamePerformance';
 import { DEVICES_DATA, getBrandDirectory } from '@/data/devices';
-import { buildBrandGamingSummary, INDEXABLE_BRAND_MIN_DEVICES } from '@/lib/brandInsights';
+import { buildBrandGamingSummary, INDEXABLE_BRAND_MIN_DEVICES, isDeviceGameIndexable } from '@/lib/brandInsights';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { GameLinks } from '@/components/GameLinks';
@@ -70,13 +70,14 @@ async function CachedGameBrandBody({
   const brandSummary = buildBrandGamingSummary(brand.brand, devices, game.slug);
   const siteUrl = getSiteUrl();
 
-  const currentIdx = brandDirectory.findIndex((entry) => entry.brandSlug === brand.brandSlug);
+  const indexableBrands = brandDirectory.filter((entry) => entry.count >= INDEXABLE_BRAND_MIN_DEVICES);
+  const currentIdx = indexableBrands.findIndex((entry) => entry.brandSlug === brand.brandSlug);
   const otherBrands =
-    brandDirectory.length <= 1
+    indexableBrands.length <= 1
       ? []
-      : Array.from({ length: Math.min(8, brandDirectory.length - 1) }, (_, offset) => {
-          const idx = ((currentIdx >= 0 ? currentIdx : 0) + offset + 1) % brandDirectory.length;
-          return brandDirectory[idx];
+      : Array.from({ length: Math.min(8, indexableBrands.length - 1) }, (_, offset) => {
+          const idx = ((currentIdx >= 0 ? currentIdx : 0) + offset + 1) % indexableBrands.length;
+          return indexableBrands[idx];
         }).filter((entry) => entry.brandSlug !== brand.brandSlug);
 
   const jsonLd = {
@@ -156,6 +157,8 @@ async function CachedGameBrandBody({
         {devices.map((device) => {
           const result = getGamePerformance(device, game.slug, game.presets[0], game.modes[0]);
           const deviceUrl = gameDeviceUrl(game.slug, device);
+          const deviceRel = !isDeviceGameIndexable(device, game.slug) ? 'nofollow' : undefined;
+
           return (
             <div
               key={device.slug}
@@ -171,7 +174,7 @@ async function CachedGameBrandBody({
 
                 <div>
                   <h2 className="text-lg font-semibold text-[#0b0c0e] leading-snug">
-                    <Link prefetch={false} href={deviceUrl} className="hover:text-[#1f2de6]">
+                    <Link prefetch={false} href={deviceUrl} rel={deviceRel} className="hover:text-[#1f2de6]">
                       {formatDeviceName(device.brand, device.model)}
                     </Link>
                   </h2>
@@ -203,7 +206,7 @@ async function CachedGameBrandBody({
                 >
                   Compare
                 </Link>
-                <Link prefetch={false} href={deviceUrl} className="text-[#1f2de6] font-medium hover:underline">
+                <Link prefetch={false} href={deviceUrl} rel={deviceRel} className="text-[#1f2de6] font-medium hover:underline">
                   View {game.shortName} page →
                 </Link>
               </div>

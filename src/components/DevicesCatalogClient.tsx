@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { DEVICES_DATA, ALL_BRANDS, getBrandDirectory } from '@/data/devices';
 import { GAMES, getGame, gameDeviceUrl, type GameSlug } from '@/lib/games';
 import { getDeviceGameMaxFps, getGamePerformance, formatGameConfidenceLabel } from '@/lib/gamePerformance';
+import { isDeviceGameIndexable } from '@/lib/brandInsights';
 import { DeviceInfo } from '@/types/device';
 import { scoreDeviceRelevance, prewarmDeviceSearchIndex } from '@/utils/fuzzySearch';
 import { formatDeviceName } from '@/utils/formatDeviceName';
@@ -396,6 +397,7 @@ export function DevicesCatalogClient({
           const detailUrl = isPubg && allowGameSwitch
             ? `/devices/${device.brandSlug}/${device.slug}`
             : gameDeviceUrl(selectedGame, device);
+          const detailRel = !isDeviceGameIndexable(device, selectedGame) ? 'nofollow' : undefined;
 
           return (
             <div
@@ -426,7 +428,7 @@ export function DevicesCatalogClient({
 
                 <div>
                   <h3 className="text-xl font-semibold text-[#0b0c0e] leading-snug">
-                    <Link href={detailUrl} className="hover:text-[#1f2de6]">
+                    <Link href={detailUrl} rel={detailRel} className="hover:text-[#1f2de6]">
                       {formatDeviceName(device.brand, device.model)}
                     </Link>
                   </h3>
@@ -462,6 +464,7 @@ export function DevicesCatalogClient({
 
                 <Link
                   href={detailUrl}
+                  rel={detailRel}
                   className="text-[#1f2de6] font-medium hover:underline"
                 >
                   View specs

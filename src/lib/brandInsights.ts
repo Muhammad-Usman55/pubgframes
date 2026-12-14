@@ -21,6 +21,14 @@ export function isBrandIndexable(brandSlug: string): boolean {
   return getDevicesByBrand(brandSlug).length >= INDEXABLE_BRAND_MIN_DEVICES;
 }
 
+export function isDeviceGameIndexable(
+  device: { antutuScore?: number },
+  gameSlug: GameSlug
+): boolean {
+  if (gameSlug === 'pubg-mobile') return true;
+  return typeof device.antutuScore === 'number' && Number.isFinite(device.antutuScore) && device.antutuScore > 0;
+}
+
 export function buildBrandGamingSummary(
   brandName: string,
   devices: DeviceInfo[],

@@ -6,6 +6,7 @@ import { DEVICES_DATA, getBrandDirectory } from '@/data/devices';
 import { GAMES, getGame, gameDeviceUrl, type GameSlug } from '@/lib/games';
 import { getGamePerformance, formatGameConfidenceLabel } from '@/lib/gamePerformance';
 import { formatDeviceName } from '@/utils/formatDeviceName';
+import { INDEXABLE_BRAND_MIN_DEVICES } from '@/lib/brandInsights';
 import { soundEffects } from '@/utils/soundEffects';
 import { ArrowUpRight, Cpu, Gauge } from 'lucide-react';
 
@@ -126,6 +127,7 @@ export const Hero = () => {
                     key={brand.brandSlug}
                     href={`/devices/${brand.brandSlug}`}
                     prefetch={false}
+                    rel={brand.count < INDEXABLE_BRAND_MIN_DEVICES ? 'nofollow' : undefined}
                     onClick={() => soundEffects.playClick()}
                     className="rounded-md bg-[#e2e5ea] px-2.5 py-1 text-sm font-medium text-[#0b0c0e] transition-colors hover:bg-[#d4d8df] sm:px-3 sm:py-1.5 sm:text-base"
                   >

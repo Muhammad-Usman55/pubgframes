@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GAMES, getGame } from '@/lib/games';
 import { DEVICES_DATA, getBrandDirectory } from '@/data/devices';
+import { INDEXABLE_BRAND_MIN_DEVICES } from '@/lib/brandInsights';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { GameLinks } from '@/components/GameLinks';
 import { GameFpsChecker } from '@/components/GameFpsChecker';
@@ -83,6 +84,7 @@ export default async function DevicesPage({ params }: Props) {
           {brands.map((brand) => (
             <Link
               prefetch={false}
+              rel={brand.count < INDEXABLE_BRAND_MIN_DEVICES ? 'nofollow' : undefined}
               className="rounded-lg border border-[#e2e5ea] bg-white p-4 hover:border-[#1f2de6] transition-colors"
               key={brand.brandSlug}
               href={`/${game.slug}/devices/${brand.brandSlug}`}

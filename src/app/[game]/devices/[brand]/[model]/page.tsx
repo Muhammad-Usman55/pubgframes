@@ -7,6 +7,7 @@ import { DEVICES_DATA, getDeviceBySlug } from '@/data/devices';
 import { buildGameDeviceInsights } from '@/lib/gamePageInsights';
 import { getGamePerformance } from '@/lib/gamePerformance';
 import { formatDeviceName } from '@/utils/formatDeviceName';
+import { isDeviceGameIndexable } from '@/lib/brandInsights';
 import { formatBenchmarkSource, getSiteUrl } from '@/lib/siteConfig';
 import { AdBanner } from '@/components/AdBanner';
 import { GameLinks } from '@/components/GameLinks';
@@ -513,6 +514,7 @@ async function CachedGameDeviceBody({
             <Link
               key={otherGame.slug}
               prefetch={false}
+              rel={!isDeviceGameIndexable(device, otherGame.slug) ? 'nofollow' : undefined}
               href={gameDeviceUrl(otherGame.slug, device)}
               className="px-3.5 py-2 rounded-md bg-[#f6f7f9] hover:bg-[#eef0f3] border border-[#e2e5ea] text-[14px] font-medium text-[#0b0c0e] transition-colors"
             >

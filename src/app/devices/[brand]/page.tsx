@@ -74,13 +74,14 @@ async function CachedBrandCatalogBody({ canonicalBrandSlug }: { canonicalBrandSl
   const brandName = devices[0].brand;
   const brandSummary = buildBrandGamingSummary(brandName, devices, 'pubg-mobile');
   const brandDirectory = getBrandDirectory();
-  const currentIndex = brandDirectory.findIndex((entry) => entry.brandSlug === canonicalBrandSlug);
+  const indexableBrandDirectory = brandDirectory.filter((entry) => entry.count >= INDEXABLE_BRAND_MIN_DEVICES);
+  const currentIndex = indexableBrandDirectory.findIndex((entry) => entry.brandSlug === canonicalBrandSlug);
   const otherBrands =
-    brandDirectory.length <= 1
+    indexableBrandDirectory.length <= 1
       ? []
-      : Array.from({ length: Math.min(8, brandDirectory.length - 1) }, (_, offset) => {
-          const idx = ((currentIndex >= 0 ? currentIndex : 0) + offset + 1) % brandDirectory.length;
-          return brandDirectory[idx];
+      : Array.from({ length: Math.min(8, indexableBrandDirectory.length - 1) }, (_, offset) => {
+          const idx = ((currentIndex >= 0 ? currentIndex : 0) + offset + 1) % indexableBrandDirectory.length;
+          return indexableBrandDirectory[idx];
         }).filter((entry) => entry.brandSlug !== canonicalBrandSlug);
 
   const siteUrl = getSiteUrl();
