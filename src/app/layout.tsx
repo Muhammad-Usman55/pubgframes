@@ -39,22 +39,6 @@ export const metadata: Metadata = {
   },
   description:
     'Look up Verified PUBG Mobile FPS profiles plus Hardware-Based FPS across Call of Duty Mobile, Free Fire, Mobile Legends, Wild Rift, Pokémon UNITE & 2,435+ phones.',
-  keywords: [
-    'PUBG FPS Checker',
-    'PUBG Mobile FPS Calculator',
-    'Call of Duty Mobile FPS Checker',
-    'Free Fire FPS Checker',
-    'Blood Strike FPS Checker',
-    'Arena Breakout FPS Checker',
-    'Fortnite Mobile FPS Checker',
-    'Genshin Impact Mobile FPS',
-    'Honkai Star Rail Mobile FPS',
-    'Standoff 2 120 FPS Phones',
-    'Critical Ops FPS Checker',
-    'Mobile Legends Bang Bang FPS',
-    'League of Legends Wild Rift 120 FPS',
-    'Pokemon UNITE 60 FPS Checker'
-  ],
   authors: [{ name: 'Aimrox Hardware Lab' }],
   creator: 'Aimrox',
   publisher: 'Aimrox',
@@ -211,7 +195,7 @@ export default function RootLayout({
         {adSenseClientId && (
           <Script
             id="adsense-loader"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adSenseClientId}`}
             crossOrigin="anonymous"
           />

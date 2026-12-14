@@ -7,12 +7,12 @@ function readConfigEnv(name: string): string {
 const DEFAULT_ADSENSE_CLIENT_ID = 'ca-pub-1672363375576063';
 
 const ADSENSE_SLOT_ENV_MAP: Record<string, string> = {
-  pubgframes_home_top: 'NEXT_PUBLIC_ADSENSE_SLOT_HOME_TOP',
-  pubgframes_home_mid: 'NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID',
-  pubgframes_compare_bottom: 'NEXT_PUBLIC_ADSENSE_SLOT_COMPARE',
-  pubgframes_devices_catalog: 'NEXT_PUBLIC_ADSENSE_SLOT_DEVICES',
-  pubgframes_guide_mid: 'NEXT_PUBLIC_ADSENSE_SLOT_GUIDE',
-  pubgframes_device_default: 'NEXT_PUBLIC_ADSENSE_SLOT_DEVICE'
+  aimrox_home_top: 'NEXT_PUBLIC_ADSENSE_SLOT_HOME_TOP',
+  aimrox_home_mid: 'NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID',
+  aimrox_compare_bottom: 'NEXT_PUBLIC_ADSENSE_SLOT_COMPARE',
+  aimrox_devices_catalog: 'NEXT_PUBLIC_ADSENSE_SLOT_DEVICES',
+  aimrox_guide_mid: 'NEXT_PUBLIC_ADSENSE_SLOT_GUIDE',
+  aimrox_device_default: 'NEXT_PUBLIC_ADSENSE_SLOT_DEVICE'
 };
 
 export function getAdSenseClientId(): string | null {
@@ -30,12 +30,11 @@ export function resolveAdSenseSlot(slot?: string): string | null {
   const exactEnvKey = ADSENSE_SLOT_ENV_MAP[slot];
   const candidate =
     (exactEnvKey ? readConfigEnv(exactEnvKey) : '') ||
-    readConfigEnv(ADSENSE_SLOT_ENV_MAP.pubgframes_device_default);
+    readConfigEnv(ADSENSE_SLOT_ENV_MAP.aimrox_device_default);
   return /^\d+$/.test(candidate) ? candidate : null;
 }
 
 const DEFAULT_GA_MEASUREMENT_ID = 'G-FEZB4X2HVC';
-const DEPRECATED_VERCEL_GSC_TOKEN = '1_eR-BQXU2XK2n7seIS1-BRwE6GLcvwSDC5us33FzOc';
 const DEFAULT_GOOGLE_TAG_ID = 'GTM-M75M9WZM';
 
 export function getGaMeasurementId(): string | null {
@@ -49,10 +48,7 @@ export function getGoogleSiteVerification(): string | null {
   const rawGoogleVerification =
     (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '').trim().replace(/^['"]|['"]$/g, '') ||
     readConfigEnv('NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION');
-  if (rawGoogleVerification.length >= 10 && rawGoogleVerification !== DEPRECATED_VERCEL_GSC_TOKEN) {
-    return rawGoogleVerification;
-  }
-  return null;
+  return rawGoogleVerification.length >= 10 ? rawGoogleVerification : null;
 }
 
 export function getGoogleTagId(): string | null {
@@ -65,7 +61,7 @@ export function getGoogleTagId(): string | null {
   return DEFAULT_GOOGLE_TAG_ID;
 }
 
-const DEPRECATED_SITE_HOST_RE = /(?:localhost|127\.0\.0\.1|pubgframes\.vercel\.app)/i;
+const DEPRECATED_SITE_HOST_RE = /(?:localhost|127\.0\.0\.1|\.vercel\.app)/i;
 
 export function getSiteUrl(): string {
   const rawConfigured = (
@@ -78,16 +74,6 @@ export function getSiteUrl(): string {
 
   if (rawConfigured && !DEPRECATED_SITE_HOST_RE.test(rawConfigured)) {
     return /^https?:\/\//i.test(rawConfigured) ? rawConfigured : `https://${rawConfigured}`;
-  }
-
-  const vercelProd = readConfigEnv('VERCEL_PROJECT_PRODUCTION_URL');
-  if (vercelProd && !DEPRECATED_SITE_HOST_RE.test(vercelProd)) {
-    return `https://${vercelProd}`;
-  }
-
-  const vercelPreview = readConfigEnv('VERCEL_URL');
-  if (vercelPreview && !DEPRECATED_SITE_HOST_RE.test(vercelPreview)) {
-    return `https://${vercelPreview}`;
   }
 
   return 'https://www.aimrox.xyz';

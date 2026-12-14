@@ -384,7 +384,7 @@ export function DevicesCatalogClient({
       </div>
 
       {/* Advertisement */}
-      <AdBanner format="leaderboard" slot={`pubgframes_devices_${selectedGame}`} />
+      <AdBanner format="leaderboard" slot={`aimrox_devices_${selectedGame}`} />
 
       {/* Device Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">

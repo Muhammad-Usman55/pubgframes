@@ -307,53 +307,6 @@ export function buildDevicePageInsights(
         }
       ];
 
-  const ramText = device.ramOptions?.length > 0 ? device.ramOptions.join(' / ') : 'standard RAM';
-  const antutuText = device.antutuScore
-    ? `, scoring roughly ${device.antutuScore.toLocaleString()} in AnTuTu benchmarks`
-    : '';
-
-  const analysisParagraphs: string[] = isUnsupported
-    ? [
-        `Released in ${device.releaseYear}, the ${displayName} relies on ${device.chipset} with ${device.gpu} graphics and ${ramText}. This hardware sits below PUBG Mobile’s minimum performance baseline for stable 3D battle royale play.`,
-        `On devices in this class, frame drops, texture pop-in, and overheating happen even on the lowest Smooth preset. Upgrading to a modern 60 FPS or 90 FPS Hardware Gyro device ensures reliable squad fights.`
-      ]
-    : [
-        `Powered by the ${device.chipset} and ${device.gpu} GPU (${ramText})${antutuText}, the ${displayName} supports up to ${device.maxSupportedFps} FPS in PUBG Mobile. Paired with its ${device.displayRefreshRate}Hz ${device.screenSize} panel, Smooth mode delivers ${smooth.confidenceLevel === 'Verified' ? 'verified' : 'tested'} ${smooth.estimatedFps} FPS with a ${smooth.fpsMin}–${smooth.fpsMax} FPS range and ${smooth.stabilityScore}% frame stability.`,
-        `For cooling, the ${displayName} relies on a ${device.coolingSystem}, keeping Smooth mode thermal risk ${smooth.thermalRisk.toLowerCase()} (~${smooth.batteryDrainPerHour}% battery drain per hour from its ${device.batteryCapacity.toLocaleString()} mAh cell). Higher graphical presets shift GPU load quickly: ${getHigherTierSummary(device)}`,
-        `Input and control precision benefit from ${device.gyroscope}${device.maxSupportedFps >= 90 ? ' and high-refresh frame delivery, reducing motion blur during close-quarters peeking and fast 180-degree turns' : '. Keeping Auto-Adjust Graphics turned off and maintaining 15–20% free storage further reduces late-zone hitching'}.`
-      ];
-
-  const faqs: DeviceFaqItem[] = [
-    {
-      question: `Does ${displayName} support 90 FPS or 120 FPS in PUBG Mobile?`,
-      answer: isUnsupported
-        ? `No, ${displayName} is hardware-unsupported for reliable PUBG Mobile gameplay and does not unlock 60, 90, or 120 FPS modes.`
-        : device.maxSupportedFps >= 120
-          ? `Yes, ${displayName} supports up to 120 FPS (Extreme+) under Smooth graphics, with a ${smooth.confidenceLevel === 'Verified' ? 'verified' : 'tested'} ${smooth.estimatedFps} FPS average (${smooth.fpsMin}–${smooth.fpsMax} FPS).`
-          : device.maxSupportedFps >= 90
-            ? `${displayName} supports up to 90 FPS (Extreme) on Smooth graphics, while 120 FPS remains locked. Smooth 90 FPS averages ${smooth.estimatedFps} FPS with ${smooth.stabilityScore}% stability.`
-            : `${displayName} caps at ${device.maxSupportedFps} FPS on Smooth graphics — 90 FPS and 120 FPS modes are locked for the ${device.chipset} chipset.`
-    },
-    {
-      question: `What are the best PUBG Mobile graphics settings for ${displayName}?`,
-      answer: isUnsupported
-        ? `PUBG Mobile cannot maintain smooth frame rates on ${displayName}; consider a device supporting at least Smooth + 60 FPS.`
-        : `Set Graphics to Smooth, Frame Rate to ${primaryFpsOption}, Style to Colorful, and turn Auto-Adjust Graphics off. ${hd?.supported ? `HD mode also supports up to ${hd.estimatedFps} FPS for casual matches, though Smooth yields lower heat.` : 'Higher presets like HD add extra thermal strain with minimal competitive gain.'}`
-    },
-    {
-      question: `Does ${displayName} have a hardware gyroscope and heat issues in PUBG?`,
-      answer: isUnsupported
-        ? `${displayName} lists ${device.gyroscope} and lacks modern thermal headroom for extended 3D battle royale play.`
-        : `${displayName} features ${device.gyroscope} alongside a ${device.coolingSystem}. In Smooth mode, thermal load is rated ${smooth.thermalRisk}${smooth.thermalRisk === 'Low' ? ', holding consistent frame rates well over long sessions.' : ' — removing thick cases and lowering brightness indoors helps minimize late-match throttling.'}`
-    },
-    {
-      question: `How long does ${displayName} battery last while playing PUBG Mobile?`,
-      answer: isUnsupported
-        ? `${displayName} carries a ${device.batteryCapacity.toLocaleString()} mAh battery, though PUBG Mobile is not recommended on this hardware.`
-        : `With a ${device.batteryCapacity.toLocaleString()} mAh battery and an estimated ${smooth.batteryDrainPerHour}%/hr drain in Smooth mode, ${displayName} delivers roughly ${estimatedHours ?? '4–5'} hours of continuous gameplay per full charge.`
-    }
-  ];
-
   const { sameBrandPeers, sameTierPeers } = pickRelatedDevices(device, allDevices);
   const recommendedGuides = selectRelevantGuides(device, isTablet);
 
@@ -365,6 +318,19 @@ export function buildDevicePageInsights(
         ? 'Catalog-Verified Profile & Community Benchmarks'
         : 'Catalog-Verified PUBG Mobile Profile'
       : 'Estimated PUBG Profile';
+
+  const minRamGb = (device.ramOptions || [])
+    .map((opt) => {
+      const n = Number.parseFloat(opt);
+      return /mb/i.test(opt) ? n / 1024 : n;
+    })
+    .filter((n) => Number.isFinite(n) && n > 0)
+    .reduce((min, val) => (min === 0 || val < min ? val : min), 0);
+
+  const ramText = device.ramOptions?.length > 0 ? device.ramOptions.join(' / ') : 'standard RAM';
+  const antutuText = device.antutuScore
+    ? `, scoring roughly ${device.antutuScore.toLocaleString()} in AnTuTu benchmarks`
+    : '';
 
   const sourceLabel = formatBenchmarkSource(device.benchmarkSource);
   const provenanceNote = `Manufacturer specs (${device.chipset}, ${device.gpu}, ${ramText}, ${device.displayRefreshRate}Hz, ${device.batteryCapacity} mAh) combined with ${sourceLabel} (logged ${device.benchmarkDate}).`;
@@ -413,6 +379,62 @@ export function buildDevicePageInsights(
   } else {
     bottleneckLabel = 'SoC Client FPS Whitelist Cap';
   }
+
+  const smoothFrameTimeMs =
+    !isUnsupported && smooth?.estimatedFps > 0 ? (1000 / smooth.estimatedFps).toFixed(1) : null;
+  const panelRefreshNote =
+    device.displayRefreshRate > device.maxSupportedFps
+      ? `Its ${device.displayRefreshRate}Hz ${device.screenSize} screen retains extra refresh headroom above the ${device.maxSupportedFps} FPS game cap.`
+      : device.displayRefreshRate <= device.maxSupportedFps && device.displayRefreshRate >= 90
+        ? `Its ${device.displayRefreshRate}Hz ${device.screenSize} display matches PUBG Mobile's ${device.maxSupportedFps} FPS ceiling 1:1 for minimal frame persistence.`
+        : `Visual motion is naturally capped at ${device.displayRefreshRate} refreshes per second (${(1000 / Math.max(30, device.displayRefreshRate)).toFixed(1)} ms scan interval) by the ${device.screenSize} screen.`;
+  const ramGuidance =
+    minRamGb > 0 && minRamGb < 6
+      ? `With ${ramText}, clearing background apps and disabling RAM-expansion swap before Erangel ranked queues helps prevent late-zone texture hitches.`
+      : `With ${ramText}, system memory stays comfortably above PUBG Mobile's asset-streaming threshold even with voice chat or screen recording active.`;
+
+  const analysisParagraphs: string[] = isUnsupported
+    ? [
+        `Released in ${device.releaseYear}, the ${displayName} relies on ${device.chipset} with ${device.gpu} graphics and ${ramText}. This hardware sits below PUBG Mobile’s minimum 64-bit / 3GB+ RAM baseline for stable 3D battle royale play.`,
+        `On devices in this class, frame drops, texture pop-in, and rapid chassis warming happen even on the lowest Smooth preset. Upgrading to a modern 60 FPS or 90 FPS Hardware Gyro device ensures reliable squad fights.`
+      ]
+    : [
+        `Released in ${device.releaseYear} with ${device.chipset} and ${device.gpu} (${ramText})${antutuText}, the ${displayName} supports up to ${device.maxSupportedFps} FPS in PUBG Mobile. Smooth mode delivers ${smooth.confidenceLevel === 'Verified' ? 'verified' : 'tested'} ${smooth.estimatedFps} FPS (~${smoothFrameTimeMs} ms avg frame time, ${smooth.fpsMin}–${smooth.fpsMax} FPS range) at ${smooth.stabilityScore}% frame stability. ${panelRefreshNote}`,
+        `Under sustained ranked play, ${device.coolingSystem} keeps Smooth mode thermal risk ${smooth.thermalRisk.toLowerCase()}, projecting ~${curve30.throttledFps} FPS at 30 minutes (~${curve30.temperature}°C chassis) and ~${curve60.throttledFps} FPS at 60 minutes. Higher visual presets raise GPU shader pressure quickly: ${getHigherTierSummary(device)}`,
+        `Battery endurance in Smooth mode averages ~${smooth.batteryDrainPerHour}%/hr (~${mahPer30m ? `${mahPer30m.toLocaleString()} mAh per 30-minute match` : 'standard match draw'}) from its ${device.batteryCapacity.toLocaleString()} mAh battery, yielding roughly ${estimatedHours ?? '4–5'} hours per full charge. ${ramGuidance}`,
+        `For gunplay consistency, ${device.gyroscope}${isHardwareGyro ? ' tracks tight recoil sprays and quick micro-adjustments cleanly without virtual-sensor lag' : ' introduces subtle axis lag on fast sweeps, favoring thumb ADS or Scope-On sensitivity'}${sameBrandPeers[0] ? ` — compared with ${formatDeviceName(sameBrandPeers[0].brand, sameBrandPeers[0].model)} (${sameBrandPeers[0].maxSupportedFps} FPS cap), players get clearer insight into where ${device.brand} sits in this bracket` : ''}.`
+      ];
+
+  const faqs: DeviceFaqItem[] = [
+    {
+      question: `Does ${displayName} support 90 FPS or 120 FPS in PUBG Mobile?`,
+      answer: isUnsupported
+        ? `No, ${displayName} is hardware-unsupported for reliable PUBG Mobile gameplay and does not unlock 60, 90, or 120 FPS modes.`
+        : device.maxSupportedFps >= 120
+          ? `Yes, ${displayName} supports up to 120 FPS (Extreme+) under Smooth graphics, with a ${smooth.confidenceLevel === 'Verified' ? 'verified' : 'tested'} ${smooth.estimatedFps} FPS average (${smooth.fpsMin}–${smooth.fpsMax} FPS).`
+          : device.maxSupportedFps >= 90
+            ? `${displayName} supports up to 90 FPS (Extreme) on Smooth graphics, while 120 FPS remains locked. Smooth 90 FPS averages ${smooth.estimatedFps} FPS with ${smooth.stabilityScore}% stability.`
+            : `${displayName} caps at ${device.maxSupportedFps} FPS on Smooth graphics — 90 FPS and 120 FPS modes are locked for the ${device.chipset} chipset.`
+    },
+    {
+      question: `What are the best PUBG Mobile graphics settings for ${displayName}?`,
+      answer: isUnsupported
+        ? `PUBG Mobile cannot maintain smooth frame rates on ${displayName}; consider a device supporting at least Smooth + 60 FPS.`
+        : `Set Graphics to Smooth, Frame Rate to ${primaryFpsOption}, Style to Colorful, and turn Auto-Adjust Graphics off. ${hd?.supported ? `HD mode also supports up to ${hd.estimatedFps} FPS for casual matches, though Smooth yields lower heat.` : 'Higher presets like HD add extra thermal strain with minimal competitive gain.'}`
+    },
+    {
+      question: `Does ${displayName} have a hardware gyroscope and heat issues in PUBG?`,
+      answer: isUnsupported
+        ? `${displayName} lists ${device.gyroscope} and lacks modern thermal headroom for extended 3D battle royale play.`
+        : `${displayName} features ${device.gyroscope} alongside a ${device.coolingSystem}. In Smooth mode, thermal load is rated ${smooth.thermalRisk}${smooth.thermalRisk === 'Low' ? ', holding consistent frame rates well over long sessions.' : ' — removing thick cases and lowering brightness indoors helps minimize late-match throttling.'}`
+    },
+    {
+      question: `How long does ${displayName} battery last while playing PUBG Mobile?`,
+      answer: isUnsupported
+        ? `${displayName} carries a ${device.batteryCapacity.toLocaleString()} mAh battery, though PUBG Mobile is not recommended on this hardware.`
+        : `With a ${device.batteryCapacity.toLocaleString()} mAh battery and an estimated ${smooth.batteryDrainPerHour}%/hr drain in Smooth mode, ${displayName} delivers roughly ${estimatedHours ?? '4–5'} hours of continuous gameplay per full charge.`
+    }
+  ];
 
   const limitations: string[] = [];
   if (isUnsupported) {

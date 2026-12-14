@@ -39,7 +39,7 @@ export default function HomePage() {
 
       {/* Top Advertisement Slot */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pb-8 sm:pb-4">
-        <AdBanner format="leaderboard" slot="pubgframes_home_top" />
+        <AdBanner format="leaderboard" slot="aimrox_home_top" />
       </div>
 
       {/* Inverted High-Contrast Telemetry Chapter */}
@@ -53,7 +53,7 @@ export default function HomePage() {
 
       {/* Mid-Page Advertisement Slot */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <AdBanner format="horizontal-strip" slot="pubgframes_home_mid" />
+        <AdBanner format="horizontal-strip" slot="aimrox_home_mid" />
       </div>
 
       {/* Verified Performance Leaderboard */}

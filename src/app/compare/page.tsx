@@ -679,7 +679,7 @@ function CompareContent() {
         </div>
       </div>
 
-      <AdBanner format="leaderboard" slot="pubgframes_compare_bottom" />
+      <AdBanner format="leaderboard" slot="aimrox_compare_bottom" />
 
       <section className="rounded-lg bg-[#ffffff] border border-[#e2e5ea] p-6 sm:p-8 space-y-5">
         <h2 className="text-xl font-semibold text-[#0b0c0e]">What matters most when comparing gaming phones</h2>

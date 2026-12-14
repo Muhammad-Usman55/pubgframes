@@ -4,9 +4,10 @@ import { sendGa4MeasurementEvent } from '@/lib/gaMeasurementProtocol';
 import { getSiteUrl } from '@/lib/siteConfig';
 import { createAdminClient } from '@/utils/supabase/admin';
 
-const VISITOR_COOKIE_NAME = 'pf_vid';
+const VISITOR_COOKIE_NAME = 'aimrox_vid';
+const LEGACY_VISITOR_COOKIE_NAME = 'pf_vid';
 const PATH_DEDUP_WINDOW_MS = 30 * 60 * 1000;
-const BOT_UA_PATTERN = /bot|crawler|spider|slurp|headless|lighthouse|bingpreview|googleother/i;
+const BOT_UA_PATTERN = /bot|crawler|spider|slurp|headless|lighthouse|bingpreview|googleother|google-inspectiontool|mediapartners-google|adsbot-google|pagespeed|gtmetrix/i;
 
 function resolveServerVisitorId(request: NextRequest, bodyVisitorId?: string): string {
   const fromBody = (bodyVisitorId || '').trim();
@@ -14,7 +15,11 @@ function resolveServerVisitorId(request: NextRequest, bodyVisitorId?: string): s
     return fromBody;
   }
 
-  const fromCookie = (request.cookies.get(VISITOR_COOKIE_NAME)?.value || '').trim();
+  const fromCookie = (
+    request.cookies.get(VISITOR_COOKIE_NAME)?.value ||
+    request.cookies.get(LEGACY_VISITOR_COOKIE_NAME)?.value ||
+    ''
+  ).trim();
   if (/^[a-zA-Z0-9_-]{8,48}$/.test(fromCookie)) {
     return fromCookie;
   }
@@ -69,7 +74,7 @@ export async function POST(request: NextRequest) {
       }
 
       const visitorId = resolveServerVisitorId(request, body.visitorId);
-      const taggedUserAgent = `pf_vid:${visitorId}|${rawUa}`.slice(0, 200);
+      const taggedUserAgent = `aimrox_vid:${visitorId}|${rawUa}`.slice(0, 200);
 
       if (!sb) {
         const res = NextResponse.json({ ok: true, persisted: 'none' });
@@ -82,7 +87,7 @@ export async function POST(request: NextRequest) {
         .from('analytics_page_views')
         .select('id')
         .eq('path', cleanPath)
-        .like('user_agent', `pf_vid:${visitorId}|%`)
+        .like('user_agent', `aimrox_vid:${visitorId}|%`)
         .gte('timestamp', cutoffIso)
         .limit(1);
 

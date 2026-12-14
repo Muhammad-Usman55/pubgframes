@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { GAMES, getGame, gameDeviceUrl } from '@/lib/games';
 import { formatGameConfidenceLabel, getGamePerformance } from '@/lib/gamePerformance';
-import { DEVICES_DATA, getBrandDirectory } from '@/data/devices';
+import { getBrandDirectory, getDevicesByBrand } from '@/data/devices';
 import { buildBrandGamingSummary, INDEXABLE_BRAND_MIN_DEVICES, isDeviceGameIndexable } from '@/lib/brandInsights';
 import { formatDeviceName } from '@/utils/formatDeviceName';
 import { getSiteUrl } from '@/lib/siteConfig';
@@ -66,7 +66,7 @@ async function CachedGameBrandBody({
   cacheLife('days');
 
   const { game, brand, brandDirectory } = resolve(gameSlug, brandSlug);
-  const devices = DEVICES_DATA.filter((device) => device.brandSlug === brand.brandSlug);
+  const devices = getDevicesByBrand(brand.brandSlug);
   const brandSummary = buildBrandGamingSummary(brand.brand, devices, game.slug);
   const siteUrl = getSiteUrl();
 
@@ -82,12 +82,22 @@ async function CachedGameBrandBody({
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-      { '@type': 'ListItem', position: 2, name: game.name, item: `${siteUrl}/${game.slug}` },
-      { '@type': 'ListItem', position: 3, name: 'Devices', item: `${siteUrl}/${game.slug}/devices` },
-      { '@type': 'ListItem', position: 4, name: brand.brand, item: `${siteUrl}/${game.slug}/devices/${brand.brandSlug}` }
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: game.name, item: `${siteUrl}/${game.slug}` },
+          { '@type': 'ListItem', position: 3, name: 'Devices', item: `${siteUrl}/${game.slug}/devices` },
+          { '@type': 'ListItem', position: 4, name: brand.brand, item: `${siteUrl}/${game.slug}/devices/${brand.brandSlug}` }
+        ]
+      },
+      {
+        '@type': 'CollectionPage',
+        name: `${brand.brand} ${game.name} FPS – All Devices`,
+        url: `${siteUrl}/${game.slug}/devices/${brand.brandSlug}`,
+        description: `Browse ${devices.length} ${brand.brand} devices tested or hardware-modeled for ${game.name} FPS, thermals, and gyroscope support.`
+      }
     ]
   };
 

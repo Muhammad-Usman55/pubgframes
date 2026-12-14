@@ -481,6 +481,18 @@ export function buildGameDeviceInsights(
   }
 
   const peerComparisons = buildPeerComparisons(device, gameSlug, lowPerf.fps, sameBrandPeers, similarTierPeers);
+  const refreshScanMs = (1000 / Math.max(30, device.displayRefreshRate)).toFixed(1);
+  const lowFrameTimeMs = lowPerf.fps && lowPerf.fps > 0 ? (1000 / lowPerf.fps).toFixed(1) : null;
+  const panelFitNote =
+    lowPerf.fps && lowPerf.fps > 0
+      ? device.displayRefreshRate > lowPerf.fps
+        ? `Your ${device.displayRefreshRate}Hz ${device.screenSize} panel (${refreshScanMs} ms scan interval) has headroom above this ${lowPerf.fps} FPS output.`
+        : `This ${lowPerf.fps} FPS target saturates the ${device.displayRefreshRate}Hz ${device.screenSize} panel (${refreshScanMs} ms refresh window) for synchronized motion.`
+      : `Display scan interval sits at ${refreshScanMs} ms on the ${device.displayRefreshRate}Hz ${device.screenSize} panel.`;
+  const ramSessionNote =
+    minRamGb > 0 && minRamGb < 6
+      ? `On ${ramText} variants, close background launchers and social overlays before queuing so asset streaming stays stutter-free.`
+      : `With ${ramText}, memory capacity supports background voice chat cleanly without starving ${game.shortName} texture streaming.`;
 
   // Build game-specific analysis paragraphs without generic cookie-cutter clones
   let headlineBadge = lowPerf.fps === null ? 'Estimate N/A' : `${lowPerf.fps} FPS Est.`;
@@ -506,9 +518,9 @@ export function buildGameDeviceInsights(
             `${displayName} runs ${device.chipset} with ${ramText} and ${device.displayRefreshRate}Hz screen, but lacks catalog benchmark metadata for automated Call of Duty Mobile FPS projection.`
           ]
         : [
-            `Primary bottleneck classification: ${bottleneckLabel}. In compact 5v5 Multiplayer maps, ${displayName} (${device.chipset}, ${ramText}) projects ${mpLow.fps} FPS (${mpLow.min}–${mpLow.max} FPS range, ~${(1000 / Math.max(1, mpLow.fps)).toFixed(1)}ms avg frame time) at Low quality with ${mpLow.stability}% stability. Moving to 100-player Battle Royale drops headroom to roughly ${brLow.fps ?? mpLow.fps} FPS due to continuous terrain streaming.`,
+            `Primary bottleneck classification: ${bottleneckLabel}. In compact 5v5 Multiplayer maps, ${displayName} (${device.chipset}, ${ramText}) projects ${mpLow.fps} FPS (${mpLow.min}–${mpLow.max} FPS range, ~${(1000 / Math.max(1, mpLow.fps)).toFixed(1)} ms avg frame time) at Low quality with ${mpLow.stability}% stability. Moving to 100-player Battle Royale drops headroom to roughly ${brLow.fps ?? mpLow.fps} FPS due to continuous terrain streaming. ${panelFitNote}`,
             `${mpHigh.fps ? `Raising graphics to High shifts Multiplayer output to ~${mpHigh.fps} FPS (${mpHigh.thermalRisk?.toLowerCase()} thermal risk), whereas Low keeps fast hardpoint rotations and smoke fights crisp.` : `Staying on Low presets minimizes shader load in ranked matches.`} ${thermalSummary}`,
-            `${batterySummary} Aiming input relies on ${device.gyroscope}${isHardwareGyro ? ', which handles rapid ADS tracking cleanly' : ' (consider thumb ADS over always-on gyro due to sensor lag)'}.`
+            `${batterySummary} Aiming input relies on ${device.gyroscope}${isHardwareGyro ? ', which handles rapid ADS tracking cleanly' : ' (consider thumb ADS over always-on gyro due to sensor lag)'}. ${ramSessionNote}`
           ];
 
     recommendedSettings =
@@ -591,9 +603,9 @@ export function buildGameDeviceInsights(
           `In this tier (${bottleneckLabel}), hot-drops and final-zone smokes cause severe stuttering even at Smooth graphics.`
         ]
       : [
-          `Primary bottleneck classification: ${bottleneckLabel}. Pairing ${device.chipset} (${device.gpu}, ${ramText}) with a ${device.displayRefreshRate}Hz ${device.screenSize} screen delivers ${smooth.fps ?? device.maxSupportedFps} FPS on Smooth graphics (${smooth.min}–${smooth.max} FPS, ${smooth.stability}% stability, ~${(1000 / Math.max(1, smooth.fps ?? 30)).toFixed(1)}ms frame time).`,
+          `Primary bottleneck classification: ${bottleneckLabel}. Pairing ${device.chipset} (${device.gpu}, ${ramText}) with a ${device.displayRefreshRate}Hz ${device.screenSize} screen delivers ${smooth.fps ?? device.maxSupportedFps} FPS on Smooth graphics (${smooth.min}–${smooth.max} FPS, ${smooth.stability}% stability, ~${(1000 / Math.max(1, smooth.fps ?? 30)).toFixed(1)} ms frame time). ${panelFitNote}`,
           `${hd.fps ? `Enabling HD presets lowers throughput to ${hd.fps} FPS while adding lighting shaders; competitive players stay on Smooth for faster target acquisition.` : `Presets above Smooth/Balanced remain restricted on this chipset to control GPU thermals.`} ${thermalSummary}`,
-          `${batterySummary} Gyroscope control relies on ${device.gyroscope}, where ${isHardwareGyro ? 'low-latency MEMS hardware supports full always-on recoil compensation' : 'software emulation favors thumb ADS or scope-on tuning'}.`
+          `${batterySummary} Gyroscope control relies on ${device.gyroscope}, where ${isHardwareGyro ? 'low-latency MEMS hardware supports full always-on recoil compensation' : 'software emulation favors thumb ADS or scope-on tuning'}. ${ramSessionNote}`
         ];
 
     recommendedSettings = isPubgUnsupported
@@ -687,9 +699,9 @@ export function buildGameDeviceInsights(
           `Because we avoid fabricated benchmark estimates without chipset throughput data, performance tiers for ${game.name} are marked unavailable until verified telemetry is added.`
         ]
       : [
-          `Primary bottleneck classification: ${bottleneckLabel}. In ${profile.workloadDescription}, ${displayName} pairs ${device.chipset} (${device.gpu}, ${ramText}) with a ${device.displayRefreshRate}Hz display to project ${lowPerf.fps} FPS (${lowPerf.min}–${lowPerf.max} FPS range, ${lowPerf.stability}% stability) on ${lowPreset}. ${profile.presetTip}`,
+          `Primary bottleneck classification: ${bottleneckLabel}. In ${profile.workloadDescription}, ${displayName} pairs ${device.chipset} (${device.gpu}, ${ramText}) with a ${device.displayRefreshRate}Hz display to project ${lowPerf.fps} FPS (${lowPerf.min}–${lowPerf.max} FPS range, ~${lowFrameTimeMs} ms frame pacing, ${lowPerf.stability}% stability) on ${lowPreset}. ${panelFitNote} ${profile.presetTip}`,
           `Switching up to ${highPreset} shifts the modeled output to ${highPerf.fps} FPS (${highPerf.min}–${highPerf.max} FPS, ${highPerf.thermalRisk?.toLowerCase()} thermal load) — a ${Math.max(0, (lowPerf.fps ?? 0) - (highPerf.fps ?? 0))} FPS trade-off for higher shadows and shaders. ${thermalSummary}`,
-          `${batterySummary} ${peerComparisons[0] ? `Compared with sibling ${peerComparisons[0].name}: ${peerComparisons[0].deltaText}.` : ''}`
+          `${batterySummary} ${ramSessionNote}${peerComparisons[0] ? ` Compared with sibling ${peerComparisons[0].name}: ${peerComparisons[0].deltaText}.` : ''}`
         ];
 
   faqs = [

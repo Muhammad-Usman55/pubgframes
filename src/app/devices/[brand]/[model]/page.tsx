@@ -236,7 +236,7 @@ async function CachedDeviceDetailBody({
         </div>
       )}
 
-      <AdBanner format="leaderboard" slot={`pubgframes_device_${device.brandSlug}`} />
+      <AdBanner format="leaderboard" slot={`aimrox_device_${device.brandSlug}`} />
 
       {/* 5 Graphics Modes Breakdown */}
       <div className="space-y-4">

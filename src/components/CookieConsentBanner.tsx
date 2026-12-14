@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
-const CONSENT_STORAGE_KEY = 'pubgframes_cookie_consent_v1';
+const CONSENT_STORAGE_KEY = 'aimrox_cookie_consent_v1';
+const LEGACY_CONSENT_STORAGE_KEY = 'pubgframes_cookie_consent_v1';
 
 type ConsentDecision = 'accepted' | 'essential';
 
@@ -24,8 +25,10 @@ export function CookieConsentBanner() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(CONSENT_STORAGE_KEY) as ConsentDecision | null;
+      const saved = (window.localStorage.getItem(CONSENT_STORAGE_KEY) ||
+        window.localStorage.getItem(LEGACY_CONSENT_STORAGE_KEY)) as ConsentDecision | null;
       if (saved === 'accepted' || saved === 'essential') {
+        window.localStorage.setItem(CONSENT_STORAGE_KEY, saved);
         applyGoogleConsent(saved);
         return;
       }

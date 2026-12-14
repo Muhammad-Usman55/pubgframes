@@ -239,7 +239,7 @@ async function CachedGameDeviceBody({
         </div>
       </div>
 
-      <AdBanner format="leaderboard" slot={`pubgframes_${game.slug}_${device.brandSlug}`} />
+      <AdBanner format="leaderboard" slot={`aimrox_${game.slug}_${device.brandSlug}`} />
 
       {/* Dedicated All Graphics Presets & Game Modes Breakdown */}
       <section className="p-6 sm:p-8 rounded-lg bg-[#ffffff] border border-[#e2e5ea]">

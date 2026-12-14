@@ -14,7 +14,6 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  keywords: ['PUBG FPS Calculator', 'PUBG Mobile FPS Checker', 'Test PUBG FPS', 'Can my phone run 90 FPS PUBG'],
   alternates: {
     canonical: '/fps-checker'
   },

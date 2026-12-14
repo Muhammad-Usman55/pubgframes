@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   compress: true,
   cacheComponents: true,
   partialPrefetching: true,
-  cacheMaxMemorySize: 32 * 1024 * 1024,
+  cacheMaxMemorySize: 64 * 1024 * 1024,
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp']
@@ -50,7 +50,7 @@ const nextConfig: NextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }
         ]
       },
-      ...['/icon.svg', '/manifest.webmanifest', '/opengraph-image'].map((source) => ({
+      ...['/icon.svg', '/icon.png', '/apple-touch-icon.png', '/favicon.ico', '/manifest.webmanifest', '/opengraph-image'].map((source) => ({
         source,
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }

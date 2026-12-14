@@ -356,7 +356,7 @@ async function CachedGuideArticleBody({ slug }: { slug: string }) {
         </section>
       )}
 
-      <AdBanner format="in-feed" slot="pubgframes_guide_mid" />
+      <AdBanner format="in-feed" slot="aimrox_guide_mid" />
 
       <div className="p-6 sm:p-8 rounded-lg bg-[#111317] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>

@@ -15,6 +15,10 @@ export const metadata: Metadata = {
     title: `${GAMES.length} Mobile Game FPS Checkers — Aimrox`,
     description: `Dedicated frame rate tools and ${DEVICES_DATA.length.toLocaleString()}+ device pages across PUBG, COD Mobile, Free Fire, Blood Strike, Mobile Legends, Wild Rift, Pokémon UNITE, Fortnite & Genshin Impact.`,
     url: '/games'
+  },
+  twitter: {
+    title: `${GAMES.length} Mobile Game FPS Checkers — Aimrox`,
+    description: `Dedicated frame rate tools and ${DEVICES_DATA.length.toLocaleString()}+ device pages across all ${GAMES.length} supported mobile games.`
   }
 };
 

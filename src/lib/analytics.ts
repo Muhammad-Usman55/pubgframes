@@ -1,6 +1,8 @@
-const VISITOR_ID_KEY = 'pubgframes_visitor_id';
-const VISITOR_COOKIE_NAME = 'pf_vid';
-const SESSION_SEEN_PATHS_KEY = 'pubgframes_session_paths_v1';
+const VISITOR_ID_KEY = 'aimrox_visitor_id';
+const LEGACY_VISITOR_ID_KEY = 'pubgframes_visitor_id';
+const VISITOR_COOKIE_NAME = 'aimrox_vid';
+const LEGACY_VISITOR_COOKIE_NAME = 'pf_vid';
+const SESSION_SEEN_PATHS_KEY = 'aimrox_session_paths_v1';
 const PATH_DEDUP_WINDOW_MS = 30 * 60 * 1000;
 
 const CRAWLER_UA_PATTERN =
@@ -32,7 +34,9 @@ function detectVisitorRegion(): string {
 
 function readVisitorCookie(): string {
   if (typeof document === 'undefined') return '';
-  const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${VISITOR_COOKIE_NAME}=([^;]+)`));
+  const match =
+    document.cookie.match(new RegExp(`(?:^|;\\s*)${VISITOR_COOKIE_NAME}=([^;]+)`)) ||
+    document.cookie.match(new RegExp(`(?:^|;\\s*)${LEGACY_VISITOR_COOKIE_NAME}=([^;]+)`));
   return match?.[1] ? decodeURIComponent(match[1]) : '';
 }
 
@@ -45,7 +49,10 @@ function persistVisitorCookie(id: string) {
 function getOrCreateVisitorId(): string {
   if (typeof window === 'undefined') return '';
   try {
-    const existing = localStorage.getItem(VISITOR_ID_KEY) || readVisitorCookie();
+    const existing =
+      localStorage.getItem(VISITOR_ID_KEY) ||
+      localStorage.getItem(LEGACY_VISITOR_ID_KEY) ||
+      readVisitorCookie();
     if (existing && /^[a-zA-Z0-9_-]{8,48}$/.test(existing)) {
       localStorage.setItem(VISITOR_ID_KEY, existing);
       persistVisitorCookie(existing);
