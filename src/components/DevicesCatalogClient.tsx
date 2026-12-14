@@ -23,7 +23,8 @@ function CatalogQuerySync({
   onLoaded: (params: { game?: GameSlug; q: string; brand: string; fps: FpsFilterValue; gaming: boolean }) => void;
 }) {
   const searchParams = useSearchParams();
-  const q = searchParams.get('q') || '';
+  const rawQ = searchParams.get('q') || '';
+  const q = rawQ.trim() === '{search_term_string}' ? '' : rawQ;
   const brand = searchParams.get('brand') || 'All';
   const fpsRaw = searchParams.get('fps') || 'All';
   const gaming = searchParams.get('gaming') === '1';

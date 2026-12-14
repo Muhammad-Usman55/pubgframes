@@ -29,7 +29,8 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' }
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' }
         ]
       },
       ...['/sitemap.xml', '/sitemap-index.xml', '/sitemap-core.xml', '/devices/sitemap.xml', '/guides/sitemap.xml', '/games/sitemaps/:slug'].map(
@@ -95,19 +96,23 @@ const nextConfig: NextConfig = {
       ['goldiran', 'gplus']
     ];
 
+    const redirectToCanonicalHosts = ['^aimrox\\.xyz(?::\\d+)?$', '.*\\.vercel\\.app(?::\\d+)?$'];
+
     return [
-      {
-        source: '/',
-        has: [{ type: 'host', value: '.*\\.vercel\\.app' }],
-        destination: 'https://www.aimrox.xyz/',
-        permanent: true
-      },
-      {
-        source: '/:path+',
-        has: [{ type: 'host', value: '.*\\.vercel\\.app' }],
-        destination: 'https://www.aimrox.xyz/:path+',
-        permanent: true
-      },
+      ...redirectToCanonicalHosts.flatMap((hostPattern) => [
+        {
+          source: '/',
+          has: [{ type: 'host', value: hostPattern }],
+          destination: 'https://www.aimrox.xyz/',
+          permanent: true
+        },
+        {
+          source: '/:path+',
+          has: [{ type: 'host', value: hostPattern }],
+          destination: 'https://www.aimrox.xyz/:path+',
+          permanent: true
+        }
+      ]),
       {
         source: '/games/sitemap.xml',
         destination: '/sitemap-index.xml',
