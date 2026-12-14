@@ -130,6 +130,7 @@ const robotsTxt = [
   'User-agent: *',
   'Allow: /',
   'Disallow: /api/',
+  'Disallow: /compare?*',
   '',
   ...childSitemapUrls.map((url) => `Sitemap: ${url}`),
   ''

@@ -94,7 +94,7 @@ export default async function GamePage({ params }: Props) {
         <Link className="font-semibold text-[#1f2de6] underline" href={`/${game.slug}/fps-checker`}>
           Dedicated FPS calculator →
         </Link>
-        <Link className="font-semibold text-[#1f2de6] underline" href={`/compare?game=${game.slug}`}>
+        <Link className="font-semibold text-[#1f2de6] underline" rel="nofollow" href={`/compare?game=${game.slug}`}>
           Compare phones in {game.shortName} →
         </Link>
       </div>

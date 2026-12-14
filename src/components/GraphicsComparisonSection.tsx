@@ -350,6 +350,7 @@ export const GraphicsComparisonSection = ({
             </Link>
             <Link
               href={`/compare?game=${selectedGame}`}
+              rel="nofollow"
               onClick={() => soundEffects.playClick()}
               className="text-sm font-medium text-[#3d4350] hover:text-[#0b0c0e] underline underline-offset-4"
             >

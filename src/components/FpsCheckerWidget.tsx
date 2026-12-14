@@ -851,6 +851,7 @@ Check yours at ${shareUrl}${gameDeviceUrl(selectedGame, selectedDevice)}`;
                   </Link>
                   <Link
                     href={`/compare?game=${selectedGame}`}
+                    rel="nofollow"
                     onClick={() => soundEffects.playClick()}
                     className="text-sm font-medium text-[#0b0c0e] bg-[#ffffff] hover:bg-[#e2e5ea] px-3.5 py-2 rounded-md transition-colors duration-150"
                   >

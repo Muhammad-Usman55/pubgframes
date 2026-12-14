@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /compare?*
 
 Sitemap: https://www.aimrox.xyz/sitemap-index.xml
 Sitemap: https://www.aimrox.xyz/sitemap-core.xml

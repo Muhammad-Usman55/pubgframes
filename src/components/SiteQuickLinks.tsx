@@ -102,6 +102,7 @@ export function SiteQuickLinks({
           <Link
             key={item.href}
             href={item.href}
+            rel={item.href.includes('?') ? 'nofollow' : undefined}
             className="px-3.5 py-2 rounded-md bg-[#f6f7f9] hover:bg-[#eef0f3] border border-[#e2e5ea] text-[14px] font-medium text-[#0b0c0e] transition-colors"
           >
             {item.label}

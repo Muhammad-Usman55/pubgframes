@@ -102,7 +102,7 @@ export default async function CheckerPage({ params }: Props) {
         <Link className="inline-block font-medium text-[#1f2de6] underline" href={`/${game.slug}/devices`}>
           View all {game.name} device pages →
         </Link>
-        <Link className="inline-block font-medium text-[#1f2de6] underline" href={`/compare?game=${game.slug}`}>
+        <Link className="inline-block font-medium text-[#1f2de6] underline" rel="nofollow" href={`/compare?game=${game.slug}`}>
           Compare two phones in {game.shortName} →
         </Link>
       </div>
